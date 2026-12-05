@@ -2,392 +2,562 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LouisLiao Piano 鋼琴編曲</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LouisLiao Piano 鋼琴編曲，提供客製化樂譜製作、Synthesia 鋼琴教學與示範演奏。">
+<title>LouisLiao Piano 鋼琴編曲</title>
 
-  <style>
-    * { box-sizing: border-box; }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      background: #fff;
-      color: #1f2937;
-      font-family: -apple-system, BlinkMacSystemFont,
-        "PingFang TC", "Noto Sans TC", Arial, sans-serif;
-    }
+body {
+  margin: 0;
+  background: #fff;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "PingFang TC", "Noto Sans TC", Arial, sans-serif;
+}
 
-    /* 整體版面 */
-    .site-container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+.site-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
 
-    /* 品牌橫幅 */
-    .site-banner {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin: 30px auto;
-    }
+/* 品牌橫幅 */
+.site-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 30px auto;
+}
 
-    /* 導覽列 */
-    .site-nav {
-      border-top: 1px solid #777;
-      border-bottom: 1px solid #777;
-      margin: 28px 0 38px;
-    }
+/* 頂部導覽 */
+.site-nav {
+  border-top: 1px solid #777;
+  border-bottom: 1px solid #777;
+  margin: 28px 0 38px;
+}
 
-    .nav-list {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px 30px;
-      list-style: none;
-      margin: 0;
-      padding: 12px;
-    }
+.nav-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+}
 
-    .nav-list a,
-    .nav-list summary {
-      display: block;
-      padding: 9px 4px;
-      font-size: 17px;
-      color: #333;
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+.nav-list a,
+.nav-list summary {
+  display: block;
+  padding: 9px 4px;
+  font-size: 17px;
+  color: #333;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
 
-    .nav-list a:hover,
-    .nav-list summary:hover {
-      color: #986b30;
-    }
+.nav-list a:hover,
+.nav-list summary:hover {
+  color: #986b30;
+}
 
-    .nav-list details {
-      position: relative;
-    }
+.nav-list details {
+  position: relative;
+}
 
-    .nav-list summary {
-      list-style: none;
-    }
+.nav-list summary {
+  list-style: none;
+}
 
-    .nav-list summary::-webkit-details-marker {
-      display: none;
-    }
+.nav-list summary::-webkit-details-marker {
+  display: none;
+}
 
-    .nav-list summary::after {
-      content: " ▾";
-      font-size: 13px;
-    }
+.nav-list summary::after {
+  content: " ▾";
+  font-size: 13px;
+}
 
-    .nav-dropdown {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      z-index: 10;
-      min-width: 200px;
-      padding: 7px;
-      background: #fff;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      box-shadow: 0 8px 20px rgba(0,0,0,.12);
-    }
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 200px;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
 
-    .nav-dropdown a,
-    .nav-dropdown span {
-      display: block;
-      padding: 10px;
-      font-size: 15px;
-      white-space: normal;
-    }
+.nav-dropdown a,
+.nav-dropdown span {
+  display: block;
+  padding: 10px;
+  font-size: 15px;
+  white-space: normal;
+}
 
-    .nav-dropdown span {
-      color: #888;
-    }
+.nav-dropdown span {
+  color: #888;
+}
 
-    /* 品牌介紹卡片 */
-    .ll-card {
-      --gold1: #d9a441;
-      --gold2: #a8742a;
-      --silver1: #f0f0f0;
-      --silver2: #c9c9c9;
-      --blackish: #3a3a3a;
+/* 品牌介紹卡片 */
+.ll-card {
+  --gold1: #d9a441;
+  --gold2: #a8742a;
+  --silver1: #f0f0f0;
+  --silver2: #c9c9c9;
+  --blackish: #3a3a3a;
 
-      background: #fffaf3;
-      border: 2px solid #8B5E24;
-      border-radius: 18px;
-      padding: 20px;
-      max-width: 780px;
-      margin: 0 auto 45px;
-      text-align: center;
-      box-shadow: 0 6px 16px rgba(0,0,0,.06);
-    }
+  background: #fffaf3;
+  border: 2px solid #8B5E24;
+  border-radius: 18px;
+  padding: 20px;
+  max-width: 780px;
+  margin: 0 auto 45px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,.06);
+}
 
-    .ll-card h2 {
-      font-size: 24px;
-      margin: 0 0 12px;
-      font-weight: 900;
-      color: #1f2937;
-    }
+.ll-card h2 {
+  font-size: 24px;
+  margin: 0 0 12px;
+  font-weight: 900;
+}
 
-    .ll-card p {
-      line-height: 1.8;
-    }
+.ll-card p {
+  line-height: 1.8;
+}
 
-    .ll-features {
-      text-align: left;
-      max-width: 620px;
-      margin: 0 auto;
-      padding: 0;
-      list-style: none;
-      line-height: 1.8;
-    }
+.ll-features {
+  text-align: left;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  line-height: 1.8;
+}
 
-    /* 功能按鈕 */
-    .ll-btn-row {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin: 18px 0;
-    }
+/* 三個功能按鈕 */
+.ll-btn-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
 
-    .ll-btn {
-      flex: 1 1 200px;
-      max-width: 220px;
-      height: 52px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
-      border-radius: 14px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all .25s ease;
-      box-shadow: 0 6px 14px rgba(0,0,0,.15);
-      color: #fff !important;
-      border: 2px solid transparent;
-    }
+.ll-btn {
+  flex: 1 1 200px;
+  max-width: 220px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  border-radius: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .25s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,.15);
+  color: #fff !important;
+  border: 2px solid transparent;
+}
 
-    .ll-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 20px rgba(0,0,0,.25);
-    }
+.ll-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.25);
+}
 
-    .ll-btn--yt {
-      background: linear-gradient(180deg,#ff0000,#cc0000);
-    }
+.ll-btn--yt {
+  background: linear-gradient(180deg,#ff0000,#cc0000);
+}
 
-    .ll-btn--silver {
-      background: linear-gradient(
-        135deg,
-        var(--silver1),
-        var(--silver2) 40%,
-        var(--blackish) 100%
-      );
-      color: #111 !important;
-    }
+.ll-btn--silver {
+  background: linear-gradient(
+    135deg,
+    var(--silver1),
+    var(--silver2) 40%,
+    var(--blackish) 100%
+  );
+  color: #111 !important;
+}
 
-    .ll-btn--silver:visited {
-      color: #111 !important;
-    }
+.ll-btn--silver:visited {
+  color: #111 !important;
+}
 
-    .ll-btn--gold {
-      background: linear-gradient(
-        180deg,var(--gold1),var(--gold2)
-      );
-    }
+.ll-btn--gold {
+  background: linear-gradient(
+    180deg,var(--gold1),var(--gold2)
+  );
+}
 
-    /* 工作室圖片 */
-    .studio-image {
-      display: block;
-      width: 100%;
-      max-width: 680px;
-      height: auto;
-      margin: 0 auto;
-      border-radius: 12px;
-      box-shadow: 0 6px 14px rgba(0,0,0,.1);
-    }
+.studio-image {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.1);
+}
 
-    /* 手機版 */
-    @media (max-width: 600px) {
-      .site-container {
-        padding: 0 12px;
-      }
+/* 頁尾 */
+.site-footer {
+  margin-top: 65px;
+  padding: 0 0 35px;
+  color: #333;
+}
 
-      .site-banner {
-        margin: 15px auto 22px;
-      }
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
 
-      .site-nav {
-        margin: 20px 0 28px;
-      }
+.footer-heading {
+  font-size: 16px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #999;
+  margin: 0 0 18px;
+}
 
-      .nav-list {
-        gap: 0 15px;
-        padding: 8px 4px;
-      }
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
 
-      .nav-list a,
-      .nav-list summary {
-        font-size: 14px;
-      }
+.footer-links a {
+  color: #333;
+  text-decoration: none;
+}
 
-      .nav-dropdown {
-        min-width: 170px;
-      }
+.footer-links a:hover {
+  color: #986b30;
+  text-decoration: underline;
+}
 
-      .nav-list li:last-child .nav-dropdown {
-        left: auto;
-        right: 0;
-      }
+.footer-pending {
+  color: #777;
+  font-size: 14px;
+}
 
-      .ll-card {
-        padding: 18px 15px;
-        margin-bottom: 30px;
-      }
+.footer-social {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
 
-      .ll-card h2 {
-        font-size: 21px;
-      }
+.footer-social a {
+  color: #8955a2;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+}
 
-      .ll-btn {
-        flex: 1 1 100%;
-        max-width: 100%;
-      }
-    }
-  </style>
+.footer-social a:hover {
+  text-decoration: underline;
+}
+
+.footer-copyright {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin-top: 65px;
+}
+
+/* LINE 浮動客服 */
+.line-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #06C755;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(0,0,0,.20);
+  z-index: 9999;
+  transition: transform .2s ease;
+}
+
+.line-float:hover {
+  transform: scale(1.08);
+}
+
+.line-float:focus-visible {
+  outline: 3px solid #173b75;
+  outline-offset: 4px;
+}
+
+.line-float span {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -.5px;
+}
+
+/* 手機版 */
+@media (max-width: 600px) {
+  .site-container {
+    padding: 0 12px;
+  }
+
+  .site-banner {
+    margin: 15px auto 22px;
+  }
+
+  .site-nav {
+    margin: 20px 0 28px;
+  }
+
+  .nav-list {
+    gap: 0 15px;
+    padding: 8px 4px;
+  }
+
+  .nav-list a,
+  .nav-list summary {
+    font-size: 14px;
+  }
+
+  .nav-dropdown {
+    min-width: 170px;
+  }
+
+  .nav-list li:last-child .nav-dropdown {
+    left: auto;
+    right: 0;
+  }
+
+  .ll-card {
+    padding: 18px 15px;
+    margin-bottom: 30px;
+  }
+
+  .ll-card h2 {
+    font-size: 21px;
+  }
+
+  .ll-btn {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .site-footer {
+    margin-top: 45px;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-copyright {
+    margin-top: 45px;
+  }
+
+  .line-float {
+    right: 16px;
+    bottom: 18px;
+    width: 56px;
+    height: 56px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <div class="site-container">
+<div class="site-container">
 
-    <!-- 品牌橫幅 -->
-    <header>
-      <img
-        src="/images/官網首頁縮圖.webp"
-        alt="LouisLiao Piano 鋼琴編曲品牌橫幅"
-        class="site-banner"
-      >
-    </header>
+  <!-- 品牌橫幅 -->
+  <header>
+    <img
+      src="/images/官網首頁縮圖.webp"
+      alt="LouisLiao Piano 鋼琴編曲品牌橫幅"
+      class="site-banner"
+    >
+  </header>
 
-    <!-- 四個導覽選單 -->
-    <nav class="site-nav" aria-label="主要導覽">
-      <ul class="nav-list">
+  <!-- 導覽選單 -->
+  <nav class="site-nav" aria-label="主要導覽">
+    <ul class="nav-list">
+      <li>
+        <a href="/" aria-current="page">
+          <strong>首頁</strong>
+        </a>
+      </li>
 
+      <li>
+        <details>
+          <summary>製作樂譜服務</summary>
+          <div class="nav-dropdown">
+            <a href="https://louisliaopiano.com/pages/scoreservice">
+              製作樂譜服務介紹
+            </a>
+            <a href="https://louisliaopiano.com/pages/pianocustscore">
+              客製化樂譜服務
+            </a>
+          </div>
+        </details>
+      </li>
+
+      <li>
+        <a
+          href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
+          target="_blank"
+          rel="noopener noreferrer">
+          YT頻道
+        </a>
+      </li>
+
+      <li>
+        <details>
+          <summary>樂譜合作平台</summary>
+          <div class="nav-dropdown">
+            <span>合作平台頁面建置中</span>
+          </div>
+        </details>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- 首頁品牌介紹 -->
+    <section class="ll-card">
+
+      <h2>LouisLiao Piano 鋼琴編曲</h2>
+
+      <p>
+        用 Synthesia 教學＋大眾友善編曲，帶你彈喜歡的歌。
+      </p>
+
+      <ul class="ll-features">
         <li>
-          <a href="/" aria-current="page">
-            <strong>首頁</strong>
-          </a>
+          🎵 主打 <strong>華語流行</strong>
+          與 <strong>熱門動漫</strong>
         </li>
-
         <li>
-          <details>
-            <summary>製作樂譜服務</summary>
-            <div class="nav-dropdown">
-              <a href="https://louisliaopiano.com/pages/scoreservice">
-                製作樂譜服務介紹
-              </a>
-              <a href="https://louisliaopiano.com/pages/pianocustscore">
-                客製化樂譜服務
-              </a>
-            </div>
-          </details>
+          💻 <strong>Synthesia</strong>
+          動畫示範，學習更直觀
         </li>
-
         <li>
-          <a href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
-             target="_blank"
-             rel="noopener noreferrer">
-            YT頻道
-          </a>
+          ⭐ 難度設計
+          <strong>適合一般大眾</strong>
         </li>
-
-        <li>
-          <details>
-            <summary>樂譜合作平台</summary>
-            <div class="nav-dropdown">
-              <span>合作平台頁面建置中</span>
-            </div>
-          </details>
-        </li>
-
       </ul>
-    </nav>
 
-    <main>
+      <div class="ll-btn-row">
+        <a
+          href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ll-btn ll-btn--yt">
+          ▶ 訂閱 YouTube 頻道
+        </a>
 
-      <!-- 首頁品牌介紹 -->
-      <section class="ll-card">
+        <a
+          href="https://louisliaopiano.com/pages/scoreservice"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ll-btn ll-btn--silver">
+          🎼 製作樂譜服務
+        </a>
 
-        <h2>LouisLiao Piano 鋼琴編曲</h2>
+        <a
+          href="https://lin.ee/aAgocM5"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ll-btn ll-btn--gold">
+          ✦ 路易斯 Line 客服
+        </a>
+      </div>
 
-        <p>
-          用 Synthesia 教學＋大眾友善編曲，帶你彈喜歡的歌。
-        </p>
+      <!-- 工作室照片 -->
+      <img
+        src="/images/工作室封面.jpeg"
+        alt="LouisLiao Studio"
+        class="studio-image"
+      >
 
-        <ul class="ll-features">
-          <li>
-            🎵 主打 <strong>華語流行</strong>
-            與 <strong>熱門動漫</strong>
-          </li>
-          <li>
-            💻 <strong>Synthesia</strong>
-            動畫示範，學習更直觀
-          </li>
-          <li>
-            ⭐ 難度設計
-            <strong>適合一般大眾</strong>
-          </li>
-        </ul>
+    </section>
+  </main>
 
-        <!-- 三個功能按鈕 -->
-        <div class="ll-btn-row">
+  <!-- 網站頁尾 -->
+  <footer class="site-footer">
+    <div class="footer-columns">
 
-          <a
-            href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="ll-btn ll-btn--yt"
-          >
-            ▶ 訂閱 YouTube 頻道
-          </a>
-
-          <a
-            href="https://louisliaopiano.com/pages/scoreservice"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="ll-btn ll-btn--silver"
-          >
-            🎼 製作樂譜服務
-          </a>
-
+      <section aria-label="快速連結">
+        <h2 class="footer-heading">快速連結</h2>
+        <div class="footer-links">
           <a
             href="https://lin.ee/aAgocM5"
             target="_blank"
-            rel="noopener noreferrer"
-            class="ll-btn ll-btn--gold"
-          >
-            ✦ 路易斯 Line 客服
+            rel="noopener noreferrer">
+            路易斯Line客服
           </a>
-
+          <span class="footer-pending">
+            WeChat客服（連結待設定）
+          </span>
+          <span class="footer-pending">
+            聯繫信箱（信箱待設定）
+          </span>
         </div>
-
-        <!-- 工作室照片 -->
-        <img
-          src="/images/工作室封面.jpeg"
-          alt="LouisLiao Studio"
-          class="studio-image"
-        >
-
       </section>
 
-    </main>
-  </div>
+      <section aria-label="關注我們">
+        <h2 class="footer-heading">關注我們</h2>
+        <div class="footer-social">
+          <span class="footer-pending">Facebook</span>
+          <span class="footer-pending">Instagram</span>
+          <a
+            href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
+            target="_blank"
+            rel="noopener noreferrer">
+            ▶ YouTube
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="footer-copyright">
+      © 2026 LouisLiao Piano 鋼琴編曲
+    </div>
+  </footer>
+
+</div>
+
+<!-- LINE 浮動客服按鈕 -->
+<a
+  href="https://lin.ee/aAgocM5"
+  class="line-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="聯絡路易斯 LINE 客服"
+  title="路易斯 LINE 客服"
+>
+  <span>LINE</span>
+</a>
+
 </body>
 </html>
