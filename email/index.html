@@ -8,23 +8,18 @@
 <title>聯絡信箱｜LouisLiao Piano</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #ffffff;
+  background: #fff;
   color: #1f2937;
   font-family: -apple-system, BlinkMacSystemFont,
     "PingFang TC", "Noto Sans TC", Arial, sans-serif;
 }
 
-button {
-  font: inherit;
-}
+button { font: inherit; }
 
-/* 整體網站 */
 .site-container {
   width: 100%;
   max-width: 1200px;
@@ -40,7 +35,7 @@ button {
   margin: 30px auto;
 }
 
-/* 頂部導覽列 */
+/* 導覽選單 */
 .site-nav {
   border-top: 1px solid #777;
   border-bottom: 1px solid #777;
@@ -53,17 +48,17 @@ button {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 30px;
-  list-style: none;
-  margin: 0;
   padding: 12px;
+  margin: 0;
+  list-style: none;
 }
 
 .nav-list a,
 .nav-list summary {
   display: block;
   padding: 9px 4px;
-  color: #333;
   font-size: 17px;
+  color: #333;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
@@ -74,13 +69,8 @@ button {
   color: #986b30;
 }
 
-.nav-list details {
-  position: relative;
-}
-
-.nav-list summary {
-  list-style: none;
-}
+.nav-list details { position: relative; }
+.nav-list summary { list-style: none; }
 
 .nav-list summary::-webkit-details-marker {
   display: none;
@@ -95,7 +85,7 @@ button {
   position: absolute;
   top: 100%;
   left: 0;
-  z-index: 10;
+  z-index: 20;
   min-width: 200px;
   padding: 7px;
   background: #fff;
@@ -112,17 +102,12 @@ button {
   white-space: normal;
 }
 
-.nav-dropdown span {
-  color: #888;
-}
+.nav-dropdown span { color: #888; }
 
 /* 聯絡信箱卡片 */
 .ll-mailcard {
   --ink: #1f2937;
-  --muted: #6b7280;
   --paper: #fffaf3;
-  --gold1: #d9a441;
-  --gold2: #a8742a;
   --gold-bd: #8B5E24;
 
   color: var(--ink);
@@ -175,7 +160,7 @@ button {
   line-height: 1.7;
 }
 
-/* 一鍵複製 */
+/* 複製信箱按鈕 */
 .copy-btn {
   display: block;
   margin: 12px auto 20px;
@@ -187,40 +172,32 @@ button {
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: background .2s;
 }
 
-.copy-btn:hover {
-  background: #503b91;
-}
+.copy-btn:hover { background: #503b91; }
 
-/* 黑金 LINE 客服 */
-.ll-mailcard .support-btn {
+/* 黑金 LINE 客服按鈕 */
+.support-btn {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 12px 20px;
   border-radius: 14px;
   font-weight: 800;
-  text-decoration: none !important;
-  background: linear-gradient(
-    135deg,
-    #111 0%,
-    #444 100%
-  );
-  color: #fff !important;
+  text-decoration: none;
+  background: linear-gradient(135deg,#111,#444);
+  color: #fff;
   box-shadow: 0 6px 14px rgba(0,0,0,.25);
-  transition: .25s;
+  transition: transform .25s;
   width: fit-content;
   min-width: 220px;
 }
 
-.ll-mailcard .support-btn:hover {
-  transform: translateY(-2px) scale(1.02);
-  filter: brightness(1.08);
+.support-btn:hover {
+  transform: translateY(-2px);
 }
 
-.ll-mailcard .support-btn .arrow {
+.support-btn .arrow {
   display: grid;
   place-items: center;
   min-width: 34px;
@@ -231,12 +208,9 @@ button {
   font-weight: 900;
 }
 
-.ll-mailcard .flash-gold {
+.flash-gold {
   background: linear-gradient(
-    90deg,
-    #facc15,
-    #fef3c7,
-    #facc15
+    90deg,#facc15,#fef3c7,#facc15
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -247,12 +221,10 @@ button {
 }
 
 @keyframes shine {
-  to {
-    background-position: 200% center;
-  }
+  to { background-position: 200% center; }
 }
 
-/* 網站統一頁尾 */
+/* 統一網站頁尾 */
 .site-footer {
   margin-top: 65px;
   padding: 0 0 35px;
@@ -298,23 +270,50 @@ button {
   text-decoration: underline;
 }
 
+/* 彩色社群圖示 */
 .footer-social {
   display: flex;
-  gap: 18px;
   align-items: center;
   flex-wrap: wrap;
+  gap: 14px;
 }
 
-.footer-social a {
-  color: #8955a2;
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: #fff;
   text-decoration: none;
-  font-size: 15px;
-  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,.12);
+  transition: transform .2s ease;
 }
 
-.footer-social a:hover {
-  text-decoration: underline;
+.social-icon:hover {
+  transform: translateY(-3px);
 }
+
+.social-icon svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+}
+
+.social-fb { background: #1877f2; }
+
+.social-ig {
+  background: linear-gradient(
+    135deg,
+    #f58529 0%,
+    #dd2a7b 45%,
+    #8134af 75%,
+    #515bd4 100%
+  );
+}
+
+.social-yt { background: #ff0000; }
 
 .footer-copyright {
   text-align: center;
@@ -323,12 +322,12 @@ button {
   margin-top: 65px;
 }
 
-/* 微信 QR Code 彈出視窗 */
+/* 微信 QR Code 視窗 */
 .wechat-dialog {
   border: none;
   border-radius: 16px;
   padding: 24px;
-  width: min(92vw, 420px);
+  width: min(92vw,420px);
   max-height: 90vh;
   overflow-y: auto;
   box-shadow: 0 18px 70px rgba(0,0,0,.25);
@@ -365,7 +364,7 @@ button {
   cursor: pointer;
 }
 
-/* 右下角 LINE 浮動客服 */
+/* LINE 浮動客服 */
 .line-float {
   position: fixed;
   right: 24px;
@@ -381,7 +380,7 @@ button {
   text-decoration: none;
   box-shadow: 0 5px 18px rgba(0,0,0,.20);
   z-index: 9999;
-  transition: transform .2s;
+  transition: transform .2s ease;
 }
 
 .line-float:hover {
@@ -393,7 +392,6 @@ button {
   font-weight: 900;
 }
 
-/* 鍵盤操作 */
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
@@ -403,18 +401,9 @@ summary:focus-visible {
 
 /* 手機版 */
 @media (max-width: 600px) {
-
-  .site-container {
-    padding: 0 12px;
-  }
-
-  .site-banner {
-    margin: 15px auto 22px;
-  }
-
-  .site-nav {
-    margin: 20px 0 28px;
-  }
+  .site-container { padding: 0 12px; }
+  .site-banner { margin: 15px auto 22px; }
+  .site-nav { margin: 20px 0 28px; }
 
   .nav-list {
     gap: 0 15px;
@@ -426,9 +415,7 @@ summary:focus-visible {
     font-size: 14px;
   }
 
-  .nav-dropdown {
-    min-width: 170px;
-  }
+  .nav-dropdown { min-width: 170px; }
 
   .nav-list li:last-child .nav-dropdown {
     left: auto;
@@ -448,24 +435,20 @@ summary:focus-visible {
     font-size: 20px;
   }
 
-  .ll-mailcard .support-btn {
+  .support-btn {
     width: 100%;
     justify-content: center;
     gap: 8px;
   }
 
-  .site-footer {
-    margin-top: 45px;
-  }
+  .site-footer { margin-top: 45px; }
 
   .footer-columns {
     grid-template-columns: 1fr;
     gap: 35px;
   }
 
-  .footer-copyright {
-    margin-top: 45px;
-  }
+  .footer-copyright { margin-top: 45px; }
 
   .line-float {
     right: 16px;
@@ -476,20 +459,15 @@ summary:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ll-mailcard .flash-gold {
-    animation: none;
-  }
-
-  .line-float,
-  .ll-mailcard .support-btn {
-    transition: none;
-  }
+  .flash-gold { animation: none; }
+  .social-icon,
+  .support-btn,
+  .line-float { transition: none; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="site-container">
 
   <!-- 品牌橫幅 -->
@@ -501,10 +479,9 @@ summary:focus-visible {
     >
   </header>
 
-  <!-- 上方導覽列 -->
+  <!-- 導覽選單 -->
   <nav class="site-nav" aria-label="主要導覽">
     <ul class="nav-list">
-
       <li>
         <a href="/">首頁</a>
       </li>
@@ -513,15 +490,12 @@ summary:focus-visible {
         <details>
           <summary>製作樂譜服務</summary>
           <div class="nav-dropdown">
-
             <a href="https://louisliaopiano.com/pages/scoreservice">
               製作樂譜服務介紹
             </a>
-
             <a href="https://louisliaopiano.com/pages/pianocustscore">
               客製化樂譜服務
             </a>
-
           </div>
         </details>
       </li>
@@ -543,20 +517,16 @@ summary:focus-visible {
           </div>
         </details>
       </li>
-
     </ul>
   </nav>
 
-  <!-- 聯絡信箱主內容 -->
+  <!-- 聯絡信箱 -->
   <main>
-
     <section class="ll-mailcard">
-
       <div class="card">
 
         <h1 class="h1">聯絡信箱</h1>
 
-        <!-- 點擊即可選取信箱 -->
         <input
           class="input"
           id="email-address"
@@ -573,7 +543,6 @@ summary:focus-visible {
           也可以直接按下方按鈕複製。
         </p>
 
-        <!-- 一鍵複製按鈕 -->
         <button
           type="button"
           class="copy-btn"
@@ -585,10 +554,9 @@ summary:focus-visible {
           class="meta"
           id="copy-status"
           role="status"
-          aria-live="polite">
-        </p>
+          aria-live="polite"></p>
 
-        <!-- 黑金客服按鈕 -->
+        <!-- 黑金 LINE 客服按鈕 -->
         <a
           class="support-btn"
           href="https://lin.ee/aAgocM5"
@@ -598,29 +566,22 @@ summary:focus-visible {
           <span class="flash-gold">
             🎧 路易斯 LINE 客服
           </span>
-
           <span class="arrow">↗</span>
-
         </a>
 
       </div>
-
     </section>
-
   </main>
 
-  <!-- 完整網站頁尾 -->
+  <!-- 統一網站頁尾 -->
   <footer class="site-footer">
-
     <div class="footer-columns">
 
       <!-- 快速連結 -->
       <section aria-label="快速連結">
-
         <h2 class="footer-heading">快速連結</h2>
 
         <div class="footer-links">
-
           <a
             href="https://lin.ee/aAgocM5"
             target="_blank"
@@ -628,53 +589,78 @@ summary:focus-visible {
             路易斯Line客服
           </a>
 
-          <button
-            type="button"
-            onclick="openWeChat()">
-            WeChat客服（查看 QR Code）
+          <button type="button" onclick="openWeChat()">
+            WeChat客服
           </button>
 
-          <a href="/email/">
-            聯繫信箱
-          </a>
-
+          <a href="/email/">聯繫信箱</a>
         </div>
-
       </section>
 
       <!-- 關注我們 -->
       <section aria-label="關注我們">
-
         <h2 class="footer-heading">關注我們</h2>
 
         <div class="footer-social">
 
+          <!-- Facebook -->
           <a
+            class="social-icon social-fb"
             href="https://www.facebook.com/louis.liaopiano"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Facebook">
-            ⓕ Facebook
+            aria-label="Facebook"
+            title="Facebook">
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <path fill="#fff"
+                d="M13.5 21V13.8H16.2L16.6 10.8H13.5V8.9C13.5 8 13.8 7.4 15 7.4H16.7V4.7C16.4 4.7 15.5 4.6 14.4 4.6C12.1 4.6 10.5 6 10.5 8.5V10.8H8V13.8H10.5V21H13.5Z"/>
+            </svg>
           </a>
 
+          <!-- Instagram -->
           <a
+            class="social-icon social-ig"
             href="https://www.instagram.com/louisliaopiano/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram">
-            ◎ Instagram
+            aria-label="Instagram"
+            title="Instagram">
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 aria-hidden="true">
+              <rect x="4.2" y="4.2"
+                    width="15.6" height="15.6"
+                    rx="4.5"
+                    stroke="white"
+                    stroke-width="2"/>
+              <circle cx="12" cy="12" r="3.6"
+                      stroke="white"
+                      stroke-width="2"/>
+              <circle cx="17.2" cy="6.9"
+                      r="1.2" fill="white"/>
+            </svg>
           </a>
 
+          <!-- YouTube -->
           <a
+            class="social-icon social-yt"
             href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="YouTube">
-            ▶ YouTube
+            aria-label="YouTube"
+            title="YouTube">
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <rect x="2" y="5.5"
+                    width="20" height="13"
+                    rx="4" fill="white"/>
+              <path d="M10 9L16 12L10 15Z"
+                    fill="#ff0000"/>
+            </svg>
           </a>
 
         </div>
-
       </section>
 
     </div>
@@ -682,19 +668,17 @@ summary:focus-visible {
     <div class="footer-copyright">
       © 2026 LouisLiao Piano 鋼琴編曲
     </div>
-
   </footer>
 
 </div>
 
-<!-- 微信 QR Code 彈出視窗 -->
+<!-- 微信 QR Code -->
 <dialog
   class="wechat-dialog"
   id="wechat-dialog"
   aria-label="WeChat 客服 QR Code">
 
   <h2>LouisLiao Piano 微信客服</h2>
-
   <p>掃描 QR Code，加我為好友</p>
 
   <img
@@ -708,7 +692,6 @@ summary:focus-visible {
     onclick="closeWeChat()">
     關閉
   </button>
-
 </dialog>
 
 <!-- 右下角 LINE 浮動客服 -->
@@ -719,13 +702,11 @@ summary:focus-visible {
   rel="noopener noreferrer"
   aria-label="聯絡路易斯 LINE 客服"
   title="路易斯 LINE 客服">
-
   <span>LINE</span>
-
 </a>
 
 <script>
-/* 電子信箱一鍵複製 */
+/* 複製電子信箱 */
 async function copyEmail() {
   const email =
     document.getElementById("email-address");
@@ -740,16 +721,15 @@ async function copyEmail() {
     email.focus();
     email.select();
     status.textContent =
-      "已選取電子信箱，請按 Command + C 複製。";
+      "已選取電子信箱，請手動複製。";
   }
 }
 
-/* 開啟微信 QR Code */
+/* 微信 QR Code */
 function openWeChat() {
   document.getElementById("wechat-dialog").showModal();
 }
 
-/* 關閉微信 QR Code */
 function closeWeChat() {
   document.getElementById("wechat-dialog").close();
 }
