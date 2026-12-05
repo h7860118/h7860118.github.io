@@ -1,38 +1,78 @@
+<section class="ll-card">
+	<style>
+		.ll-card {
+			--gold1: #d9a441;--gold2: #a8742a; --silver1: #f0f0f0;--silver2: #c9c9c9;--blackish: #3a3a3a; background: #fffaf3;border: 2px solid #8B5E24; border-radius: 18px;padding: 20px;max-width: 780px;margin: auto; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", Arial, sans-serif; box-shadow: 0 6px 16px rgba(0, 0, 0, .06);text-align: center
+		}
+		
+		.ll-card h2 {
+			font-size: 24px;margin: 0 0 12px;font-weight: 900;color: #1f2937
+		}
+		
+		.ll-btn-row {
+			display: flex;gap: 14px;justify-content: center; flex-wrap: wrap;margin: 18px 0
+		}
+		
+		.ll-btn {
+			flex: 1 1 200px;max-width: 220px;height: 52px; display: inline-flex;align-items: center;justify-content: center; font-weight: 800;font-size: 15px;border-radius: 14px; text-decoration: none;cursor: pointer; transition: all .25s ease;box-shadow: 0 6px 14px rgba(0, 0, 0, .15); color: #fff !important;border: 2px solid transparent;
+		}
+		
+		.ll-btn:visited {
+			color: #fff !important
+		}
+		
+		.ll-btn:hover {
+			transform: translateY(-3px);box-shadow: 0 10px 20px rgba(0, 0, 0, .25)
+		}
+		/* YouTube 紅白 */
+		
+		.ll-btn--yt {
+			background: linear-gradient(180deg, #ff0000, #cc0000)
+		}
+		
+		.ll-btn--yt:hover {
+			background: linear-gradient(180deg, #ff3333, #b30000)
+		}
+		/* 樂譜服務 銀黑 */
+		
+		.ll-btn--silver {
+			background: linear-gradient(135deg, var(--silver1), var(--silver2) 40%, var(--blackish) 100%); color: #111 !important
+		}
+		
+		.ll-btn--silver:visited {
+			color: #111 !important
+		}
+		
+		.ll-btn--silver:hover {
+			background: linear-gradient(135deg, #fff, var(--silver1) 35%, #2e2e2e 100%); color: #000 !important
+		}
+		/* Line 客服 金色 */
+		
+		.ll-btn--gold {
+			background: linear-gradient(180deg, var(--gold1), var(--gold2))
+		}
+		
+		.ll-btn--gold:hover {
+			background: linear-gradient(180deg, #f1c451, #946424)
+		}
 
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LouisLiao Piano 鋼琴編曲</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #faf8f5;
-      color: #17253d;
-      text-align: center;
-    }
-    header {
-      background: #182746;
-      color: white;
-      padding: 70px 20px;
-    }
-    main { padding: 48px 20px; }
-    a { color: #234b87; }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>LouisLiao Piano</h1>
-    <p>鋼琴編曲・客製化樂譜製作</p>
-  </header>
-  <main>
-    <h2>歡迎來到 LouisLiao Piano</h2>
-    <p>新版官方網站建置測試中</p>
-    <a href="https://louisliaopiano.com/">
-      前往目前的官方網站
-    </a>
-  </main>
-</body>
-</html>
+	</style>
+
+	<h2>LouisLiao Piano 鋼琴編曲</h2>
+
+	<p>用 Synthesia 教學＋大眾友善編曲，帶你彈喜歡的歌。</p>
+
+	<ul style="text-align:left;max-width:620px;margin:0 auto;padding:0;list-style:none;line-height:1.8;">
+		<li>🎵 主打 <strong>華語流行</strong> 與 <strong>熱門動漫</strong></li>
+		<li>💻 <strong>Synthesia</strong> 動畫示範，學習更直觀</li>
+		<li>⭐ 難度設計 <strong>適合一般大眾</strong></li>
+	</ul>
+
+	<!-- 三顆等寬按鈕 -->
+	<div class="ll-btn-row">
+		<a href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲" target="_blank" rel="noopener" class="ll-btn ll-btn--yt">▶ 訂閱 YouTube 頻道</a>
+		<a href="https://louisliaopiano.com/pages/scoreservice" target="_blank" rel="noopener" class="ll-btn ll-btn--silver">🎼 製作樂譜服務</a>
+		<a href="https://lin.ee/aAgocM5" target="_blank" rel="noopener" class="ll-btn ll-btn--gold">✦ 路易斯 Line 客服</a>
+	</div>
+
+	<img src="https://cdn.store-assets.com/s/715447/f/8582396.jpeg" alt="LouisLiao Studio" style="width:100%;max-width:680px;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.1);">
+</section>
