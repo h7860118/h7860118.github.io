@@ -7,25 +7,106 @@
   <title>LouisLiao Piano 鋼琴編曲</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: #ffffff;
+      background: #fff;
       color: #1f2937;
       font-family: -apple-system, BlinkMacSystemFont,
         "PingFang TC", "Noto Sans TC", Arial, sans-serif;
+    }
+
+    /* 整體版面 */
+    .site-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
     /* 品牌橫幅 */
     .site-banner {
       display: block;
       width: 100%;
-      max-width: 1200px;
       height: auto;
       margin: 30px auto;
+    }
+
+    /* 導覽列 */
+    .site-nav {
+      border-top: 1px solid #777;
+      border-bottom: 1px solid #777;
+      margin: 28px 0 38px;
+    }
+
+    .nav-list {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 30px;
+      list-style: none;
+      margin: 0;
+      padding: 12px;
+    }
+
+    .nav-list a,
+    .nav-list summary {
+      display: block;
+      padding: 9px 4px;
+      font-size: 17px;
+      color: #333;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-list a:hover,
+    .nav-list summary:hover {
+      color: #986b30;
+    }
+
+    .nav-list details {
+      position: relative;
+    }
+
+    .nav-list summary {
+      list-style: none;
+    }
+
+    .nav-list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .nav-list summary::after {
+      content: " ▾";
+      font-size: 13px;
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 10;
+      min-width: 200px;
+      padding: 7px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    }
+
+    .nav-dropdown a,
+    .nav-dropdown span {
+      display: block;
+      padding: 10px;
+      font-size: 15px;
+      white-space: normal;
+    }
+
+    .nav-dropdown span {
+      color: #888;
     }
 
     /* 品牌介紹卡片 */
@@ -41,9 +122,9 @@
       border-radius: 18px;
       padding: 20px;
       max-width: 780px;
-      margin: 0 auto 40px;
+      margin: 0 auto 45px;
       text-align: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, .06);
+      box-shadow: 0 6px 16px rgba(0,0,0,.06);
     }
 
     .ll-card h2 {
@@ -57,7 +138,16 @@
       line-height: 1.8;
     }
 
-    /* 三個按鈕 */
+    .ll-features {
+      text-align: left;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+      line-height: 1.8;
+    }
+
+    /* 功能按鈕 */
     .ll-btn-row {
       display: flex;
       gap: 14px;
@@ -79,30 +169,20 @@
       text-decoration: none;
       cursor: pointer;
       transition: all .25s ease;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, .15);
+      box-shadow: 0 6px 14px rgba(0,0,0,.15);
       color: #fff !important;
       border: 2px solid transparent;
     }
 
-    .ll-btn:visited {
-      color: #fff !important;
-    }
-
     .ll-btn:hover {
       transform: translateY(-3px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, .25);
+      box-shadow: 0 10px 20px rgba(0,0,0,.25);
     }
 
-    /* YouTube 紅色按鈕 */
     .ll-btn--yt {
-      background: linear-gradient(180deg, #ff0000, #cc0000);
+      background: linear-gradient(180deg,#ff0000,#cc0000);
     }
 
-    .ll-btn--yt:hover {
-      background: linear-gradient(180deg, #ff3333, #b30000);
-    }
-
-    /* 樂譜服務銀黑按鈕 */
     .ll-btn--silver {
       background: linear-gradient(
         135deg,
@@ -117,34 +197,13 @@
       color: #111 !important;
     }
 
-    .ll-btn--silver:hover {
-      background: linear-gradient(
-        135deg,
-        #fff,
-        var(--silver1) 35%,
-        #2e2e2e 100%
-      );
-      color: #000 !important;
-    }
-
-    /* LINE 金色按鈕 */
     .ll-btn--gold {
       background: linear-gradient(
-        180deg,
-        var(--gold1),
-        var(--gold2)
+        180deg,var(--gold1),var(--gold2)
       );
     }
 
-    .ll-btn--gold:hover {
-      background: linear-gradient(
-        180deg,
-        #f1c451,
-        #946424
-      );
-    }
-
-    /* 工作室照片 */
+    /* 工作室圖片 */
     .studio-image {
       display: block;
       width: 100%;
@@ -152,18 +211,45 @@
       height: auto;
       margin: 0 auto;
       border-radius: 12px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, .1);
+      box-shadow: 0 6px 14px rgba(0,0,0,.1);
     }
 
     /* 手機版 */
     @media (max-width: 600px) {
+      .site-container {
+        padding: 0 12px;
+      }
+
       .site-banner {
-        margin: 15px auto 25px;
+        margin: 15px auto 22px;
+      }
+
+      .site-nav {
+        margin: 20px 0 28px;
+      }
+
+      .nav-list {
+        gap: 0 15px;
+        padding: 8px 4px;
+      }
+
+      .nav-list a,
+      .nav-list summary {
+        font-size: 14px;
+      }
+
+      .nav-dropdown {
+        min-width: 170px;
+      }
+
+      .nav-list li:last-child .nav-dropdown {
+        left: auto;
+        right: 0;
       }
 
       .ll-card {
-        margin: 0 15px 30px;
         padding: 18px 15px;
+        margin-bottom: 30px;
       }
 
       .ll-card h2 {
@@ -179,91 +265,129 @@
 </head>
 
 <body>
+  <div class="site-container">
 
-  <!-- 首頁品牌橫幅：新版 WebP 圖片 -->
-  <header>
-    <img
-      src="/images/官網首頁縮圖.webp"
-      alt="LouisLiao Piano 鋼琴編曲品牌橫幅"
-      class="site-banner"
-    >
-  </header>
-
-  <main>
-
-    <!-- 品牌介紹 -->
-    <section class="ll-card">
-
-      <h2>LouisLiao Piano 鋼琴編曲</h2>
-
-      <p>
-        用 Synthesia 教學＋大眾友善編曲，帶你彈喜歡的歌。
-      </p>
-
-      <ul style="
-        text-align:left;
-        max-width:620px;
-        margin:0 auto;
-        padding:0;
-        list-style:none;
-        line-height:1.8;
-      ">
-        <li>
-          🎵 主打 <strong>華語流行</strong>
-          與 <strong>熱門動漫</strong>
-        </li>
-        <li>
-          💻 <strong>Synthesia</strong>
-          動畫示範，學習更直觀
-        </li>
-        <li>
-          ⭐ 難度設計
-          <strong>適合一般大眾</strong>
-        </li>
-      </ul>
-
-      <!-- 三個功能按鈕 -->
-      <div class="ll-btn-row">
-
-        <a
-          href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="ll-btn ll-btn--yt"
-        >
-          ▶ 訂閱 YouTube 頻道
-        </a>
-
-        <a
-          href="https://louisliaopiano.com/pages/scoreservice"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="ll-btn ll-btn--silver"
-        >
-          🎼 製作樂譜服務
-        </a>
-
-        <a
-          href="https://lin.ee/aAgocM5"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="ll-btn ll-btn--gold"
-        >
-          ✦ 路易斯 Line 客服
-        </a>
-
-      </div>
-
-      <!-- GitHub 工作室圖片 -->
+    <!-- 品牌橫幅 -->
+    <header>
       <img
-        src="/images/工作室封面.jpeg"
-        alt="LouisLiao Studio"
-        class="studio-image"
+        src="/images/官網首頁縮圖.webp"
+        alt="LouisLiao Piano 鋼琴編曲品牌橫幅"
+        class="site-banner"
       >
+    </header>
 
-    </section>
+    <!-- 四個導覽選單 -->
+    <nav class="site-nav" aria-label="主要導覽">
+      <ul class="nav-list">
 
-  </main>
+        <li>
+          <a href="/" aria-current="page">
+            <strong>首頁</strong>
+          </a>
+        </li>
 
+        <li>
+          <details>
+            <summary>製作樂譜服務</summary>
+            <div class="nav-dropdown">
+              <a href="https://louisliaopiano.com/pages/scoreservice">
+                製作樂譜服務介紹
+              </a>
+              <a href="https://louisliaopiano.com/pages/pianocustscore">
+                客製化樂譜服務
+              </a>
+            </div>
+          </details>
+        </li>
+
+        <li>
+          <a href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
+             target="_blank"
+             rel="noopener noreferrer">
+            YT頻道
+          </a>
+        </li>
+
+        <li>
+          <details>
+            <summary>樂譜合作平台</summary>
+            <div class="nav-dropdown">
+              <span>合作平台頁面建置中</span>
+            </div>
+          </details>
+        </li>
+
+      </ul>
+    </nav>
+
+    <main>
+
+      <!-- 首頁品牌介紹 -->
+      <section class="ll-card">
+
+        <h2>LouisLiao Piano 鋼琴編曲</h2>
+
+        <p>
+          用 Synthesia 教學＋大眾友善編曲，帶你彈喜歡的歌。
+        </p>
+
+        <ul class="ll-features">
+          <li>
+            🎵 主打 <strong>華語流行</strong>
+            與 <strong>熱門動漫</strong>
+          </li>
+          <li>
+            💻 <strong>Synthesia</strong>
+            動畫示範，學習更直觀
+          </li>
+          <li>
+            ⭐ 難度設計
+            <strong>適合一般大眾</strong>
+          </li>
+        </ul>
+
+        <!-- 三個功能按鈕 -->
+        <div class="ll-btn-row">
+
+          <a
+            href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ll-btn ll-btn--yt"
+          >
+            ▶ 訂閱 YouTube 頻道
+          </a>
+
+          <a
+            href="https://louisliaopiano.com/pages/scoreservice"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ll-btn ll-btn--silver"
+          >
+            🎼 製作樂譜服務
+          </a>
+
+          <a
+            href="https://lin.ee/aAgocM5"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ll-btn ll-btn--gold"
+          >
+            ✦ 路易斯 Line 客服
+          </a>
+
+        </div>
+
+        <!-- 工作室照片 -->
+        <img
+          src="/images/工作室封面.jpeg"
+          alt="LouisLiao Studio"
+          class="studio-image"
+        >
+
+      </section>
+
+    </main>
+  </div>
 </body>
 </html>
