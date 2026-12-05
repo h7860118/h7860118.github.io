@@ -21,10 +21,10 @@
 
     /* 首頁品牌橫幅 */
     .site-banner {
+      display: block;
       width: 100%;
       max-width: 1200px;
       height: auto;
-      display: block;
       margin: 30px auto;
     }
 
@@ -57,7 +57,7 @@
       line-height: 1.8;
     }
 
-    /* 三個按鈕 */
+    /* 三個功能按鈕 */
     .ll-btn-row {
       display: flex;
       gap: 14px;
@@ -102,7 +102,7 @@
       background: linear-gradient(180deg, #ff3333, #b30000);
     }
 
-    /* 樂譜服務 銀黑 */
+    /* 製作樂譜服務 銀黑 */
     .ll-btn--silver {
       background: linear-gradient(
         135deg,
@@ -129,11 +129,19 @@
 
     /* LINE 客服金色 */
     .ll-btn--gold {
-      background: linear-gradient(180deg, var(--gold1), var(--gold2));
+      background: linear-gradient(
+        180deg,
+        var(--gold1),
+        var(--gold2)
+      );
     }
 
     .ll-btn--gold:hover {
-      background: linear-gradient(180deg, #f1c451, #946424);
+      background: linear-gradient(
+        180deg,
+        #f1c451,
+        #946424
+      );
     }
 
     /* 工作室圖片 */
@@ -172,7 +180,7 @@
 
 <body>
 
-  <!-- 首頁星空琴鍵橫幅 -->
+  <!-- 首頁品牌橫幅 -->
   <header>
     <img
       src="/images/官網首頁縮圖.png"
@@ -214,7 +222,7 @@
         </li>
       </ul>
 
-      <!-- 三個功能按鈕 -->
+      <!-- 三個按鈕 -->
       <div class="ll-btn-row">
 
         <a
@@ -246,9 +254,9 @@
 
       </div>
 
-      <!-- 工作室照片 -->
+      <!-- 工作室照片：GitHub 圖片空間 -->
       <img
-        src="https://cdn.store-assets.com/s/715447/f/8582396.jpeg"
+        src="/images/工作室封面.jpeg"
         alt="LouisLiao Studio"
         class="studio-image"
       >
