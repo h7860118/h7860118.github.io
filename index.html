@@ -8,9 +8,7 @@
 <title>LouisLiao Piano 鋼琴編曲</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -20,14 +18,15 @@ body {
     "PingFang TC", "Noto Sans TC", Arial, sans-serif;
 }
 
+a { color: inherit; }
+button { font: inherit; }
+
 .site-container {
-  width: 100%;
   max-width: 1200px;
   margin: auto;
   padding: 0 20px;
 }
 
-/* 品牌橫幅 */
 .site-banner {
   display: block;
   width: 100%;
@@ -35,7 +34,7 @@ body {
   margin: 30px auto;
 }
 
-/* 頂部導覽 */
+/* 導覽列 */
 .site-nav {
   border-top: 1px solid #777;
   border-bottom: 1px solid #777;
@@ -48,8 +47,8 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 30px;
-  margin: 0;
   padding: 12px;
+  margin: 0;
   list-style: none;
 }
 
@@ -111,7 +110,7 @@ body {
   color: #888;
 }
 
-/* 品牌介紹卡片 */
+/* 品牌介紹 */
 .ll-card {
   --gold1: #d9a441;
   --gold2: #a8742a;
@@ -120,7 +119,7 @@ body {
   --blackish: #3a3a3a;
 
   background: #fffaf3;
-  border: 2px solid #8B5E24;
+  border: 2px solid #8b5e24;
   border-radius: 18px;
   padding: 20px;
   max-width: 780px;
@@ -148,7 +147,7 @@ body {
   line-height: 1.8;
 }
 
-/* 三個功能按鈕 */
+/* 三個按鈕 */
 .ll-btn-row {
   display: flex;
   gap: 14px;
@@ -169,7 +168,7 @@ body {
   border-radius: 14px;
   text-decoration: none;
   cursor: pointer;
-  transition: all .25s ease;
+  transition: all .25s;
   box-shadow: 0 6px 14px rgba(0,0,0,.15);
   color: #fff !important;
   border: 2px solid transparent;
@@ -242,24 +241,25 @@ body {
   align-items: flex-start;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-links button {
   color: #333;
   text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-links button:hover {
   color: #986b30;
   text-decoration: underline;
 }
 
-.footer-pending {
-  color: #777;
-  font-size: 14px;
-}
-
 .footer-social {
   display: flex;
-  gap: 16px;
+  gap: 18px;
   align-items: center;
   flex-wrap: wrap;
 }
@@ -267,6 +267,9 @@ body {
 .footer-social a {
   color: #8955a2;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 15px;
   font-weight: 600;
 }
@@ -290,7 +293,7 @@ body {
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  background: #06C755;
+  background: #06c755;
   color: #fff;
   display: flex;
   align-items: center;
@@ -298,22 +301,52 @@ body {
   text-decoration: none;
   box-shadow: 0 5px 18px rgba(0,0,0,.20);
   z-index: 9999;
-  transition: transform .2s ease;
+  transition: transform .2s;
 }
 
 .line-float:hover {
   transform: scale(1.08);
 }
 
-.line-float:focus-visible {
-  outline: 3px solid #173b75;
-  outline-offset: 4px;
-}
-
 .line-float span {
   font-size: 15px;
   font-weight: 900;
-  letter-spacing: -.5px;
+}
+
+/* 微信 QR Code 彈出視窗 */
+.wechat-dialog {
+  border: 0;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: min(92vw,470px);
+  box-shadow: 0 18px 70px rgba(0,0,0,.25);
+  text-align: center;
+}
+
+.wechat-dialog::backdrop {
+  background: rgba(0,0,0,.55);
+}
+
+.wechat-dialog img {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 14px auto;
+}
+
+.wechat-dialog button {
+  border: 1px solid #ddd;
+  background: #f7f7f7;
+  padding: 9px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #173b75;
+  outline-offset: 3px;
 }
 
 /* 手機版 */
@@ -387,6 +420,7 @@ body {
 </head>
 
 <body>
+
 <div class="site-container">
 
   <!-- 品牌橫幅 -->
@@ -398,9 +432,10 @@ body {
     >
   </header>
 
-  <!-- 導覽選單 -->
+  <!-- 上方導覽列 -->
   <nav class="site-nav" aria-label="主要導覽">
     <ul class="nav-list">
+
       <li>
         <a href="/" aria-current="page">
           <strong>首頁</strong>
@@ -438,11 +473,13 @@ body {
           </div>
         </details>
       </li>
+
     </ul>
   </nav>
 
   <main>
-    <!-- 首頁品牌介紹 -->
+
+    <!-- 品牌介紹卡片 -->
     <section class="ll-card">
 
       <h2>LouisLiao Piano 鋼琴編曲</h2>
@@ -466,7 +503,9 @@ body {
         </li>
       </ul>
 
+      <!-- 功能按鈕 -->
       <div class="ll-btn-row">
+
         <a
           href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
           target="_blank"
@@ -490,6 +529,7 @@ body {
           class="ll-btn ll-btn--gold">
           ✦ 路易斯 Line 客服
         </a>
+
       </div>
 
       <!-- 工作室照片 -->
@@ -504,37 +544,65 @@ body {
 
   <!-- 網站頁尾 -->
   <footer class="site-footer">
+
     <div class="footer-columns">
 
       <section aria-label="快速連結">
+
         <h2 class="footer-heading">快速連結</h2>
+
         <div class="footer-links">
+
           <a
             href="https://lin.ee/aAgocM5"
             target="_blank"
             rel="noopener noreferrer">
             路易斯Line客服
           </a>
-          <span class="footer-pending">
-            WeChat客服（連結待設定）
-          </span>
-          <span class="footer-pending">
-            聯繫信箱（信箱待設定）
-          </span>
+
+          <button
+            type="button"
+            onclick="document.getElementById('wechat-dialog').showModal()">
+            WeChat客服（查看 QR Code）
+          </button>
+
+          <a href="/email/">
+            聯繫信箱
+          </a>
+
         </div>
       </section>
 
       <section aria-label="關注我們">
+
         <h2 class="footer-heading">關注我們</h2>
+
         <div class="footer-social">
-          <span class="footer-pending">Facebook</span>
-          <span class="footer-pending">Instagram</span>
+
+          <a
+            href="https://www.facebook.com/louis.liaopiano"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook">
+            ⓕ Facebook
+          </a>
+
+          <a
+            href="https://www.instagram.com/louisliaopiano/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram">
+            ◎ Instagram
+          </a>
+
           <a
             href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
             target="_blank"
-            rel="noopener noreferrer">
+            rel="noopener noreferrer"
+            aria-label="YouTube">
             ▶ YouTube
           </a>
+
         </div>
       </section>
 
@@ -543,9 +611,32 @@ body {
     <div class="footer-copyright">
       © 2026 LouisLiao Piano 鋼琴編曲
     </div>
+
   </footer>
 
 </div>
+
+<!-- 微信 QR Code 彈出視窗 -->
+<dialog
+  class="wechat-dialog"
+  id="wechat-dialog"
+  aria-label="WeChat 客服 QR Code"
+>
+  <h2>LouisLiao Piano 微信客服</h2>
+
+  <p>掃描 QR Code，加我為好友</p>
+
+  <img
+    src="/images/微信封面.JPG"
+    alt="LouisLiao Piano 微信加好友 QR Code"
+  >
+
+  <button
+    type="button"
+    onclick="document.getElementById('wechat-dialog').close()">
+    關閉
+  </button>
+</dialog>
 
 <!-- LINE 浮動客服按鈕 -->
 <a
