@@ -14,14 +14,19 @@
 
 body {
   margin: 0;
-  background: #fff;
+  background: #ffffff;
   color: #1f2937;
   font-family: -apple-system, BlinkMacSystemFont,
     "PingFang TC", "Noto Sans TC", Arial, sans-serif;
 }
 
-/* 整體版面 */
+button {
+  font: inherit;
+}
+
+/* 整體網站 */
 .site-container {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
@@ -48,17 +53,17 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 30px;
+  list-style: none;
   margin: 0;
   padding: 12px;
-  list-style: none;
 }
 
 .nav-list a,
 .nav-list summary {
   display: block;
   padding: 9px 4px;
-  font-size: 17px;
   color: #333;
+  font-size: 17px;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
@@ -111,7 +116,7 @@ body {
   color: #888;
 }
 
-/* 原版信箱卡片 */
+/* 聯絡信箱卡片 */
 .ll-mailcard {
   --ink: #1f2937;
   --muted: #6b7280;
@@ -121,6 +126,7 @@ body {
   --gold-bd: #8B5E24;
 
   color: var(--ink);
+  width: 100%;
   max-width: 620px;
   margin: 30px 0 70px;
 }
@@ -139,7 +145,6 @@ body {
   margin: 0 0 10px;
 }
 
-/* Email 輸入框 */
 .ll-mailcard .input {
   display: block;
   margin: 12px auto;
@@ -170,13 +175,13 @@ body {
   line-height: 1.7;
 }
 
-/* 一鍵複製按鈕 */
+/* 一鍵複製 */
 .copy-btn {
   display: block;
   margin: 12px auto 20px;
   padding: 11px 25px;
   background: #6a4dbc;
-  color: white;
+  color: #fff;
   border: none;
   border-radius: 12px;
   font-size: 15px;
@@ -189,12 +194,7 @@ body {
   background: #503b91;
 }
 
-.copy-btn:focus-visible {
-  outline: 3px solid #a78bfa;
-  outline-offset: 3px;
-}
-
-/* 黑金 LINE 客服按鈕 */
+/* 黑金 LINE 客服 */
 .ll-mailcard .support-btn {
   display: flex;
   justify-content: space-between;
@@ -252,17 +252,120 @@ body {
   }
 }
 
-/* 頁尾 */
+/* 網站統一頁尾 */
 .site-footer {
   margin-top: 65px;
-  padding: 30px 0;
-  border-top: 1px solid #ddd;
+  padding: 0 0 35px;
+  color: #333;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-heading {
+  font-size: 16px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #999;
+  margin: 0 0 18px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-links a,
+.footer-links button {
+  color: #333;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 15px;
+  text-align: left;
+}
+
+.footer-links a:hover,
+.footer-links button:hover {
+  color: #986b30;
+  text-decoration: underline;
+}
+
+.footer-social {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-social a {
+  color: #8955a2;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.footer-social a:hover {
+  text-decoration: underline;
+}
+
+.footer-copyright {
   text-align: center;
   color: #777;
   font-size: 13px;
+  margin-top: 65px;
 }
 
-/* 浮動 LINE 客服 */
+/* 微信 QR Code 彈出視窗 */
+.wechat-dialog {
+  border: none;
+  border-radius: 16px;
+  padding: 24px;
+  width: min(92vw, 420px);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 18px 70px rgba(0,0,0,.25);
+  text-align: center;
+}
+
+.wechat-dialog::backdrop {
+  background: rgba(0,0,0,.55);
+}
+
+.wechat-dialog h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.wechat-dialog p {
+  font-size: 14px;
+  color: #666;
+}
+
+.wechat-dialog img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 14px auto;
+}
+
+.wechat-close {
+  padding: 10px 26px;
+  border: 1px solid #ccc;
+  background: #f7f7f7;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* 右下角 LINE 浮動客服 */
 .line-float {
   position: fixed;
   right: 24px;
@@ -276,10 +379,8 @@ body {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  box-shadow: 0 5px 18px rgba(0,0,0,.2);
+  box-shadow: 0 5px 18px rgba(0,0,0,.20);
   z-index: 9999;
-  font-size: 15px;
-  font-weight: 900;
   transition: transform .2s;
 }
 
@@ -287,8 +388,22 @@ body {
   transform: scale(1.08);
 }
 
+.line-float span {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* 鍵盤操作 */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #173b75;
+  outline-offset: 4px;
+}
+
 /* 手機版 */
 @media (max-width: 600px) {
+
   .site-container {
     padding: 0 12px;
   }
@@ -339,6 +454,19 @@ body {
     gap: 8px;
   }
 
+  .site-footer {
+    margin-top: 45px;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-copyright {
+    margin-top: 45px;
+  }
+
   .line-float {
     right: 16px;
     bottom: 18px;
@@ -351,23 +479,29 @@ body {
   .ll-mailcard .flash-gold {
     animation: none;
   }
+
+  .line-float,
+  .ll-mailcard .support-btn {
+    transition: none;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="site-container">
 
   <!-- 品牌橫幅 -->
   <header>
     <img
       src="/images/官網首頁縮圖.webp"
-      alt="LouisLiao Piano 鋼琴編曲"
+      alt="LouisLiao Piano 鋼琴編曲品牌橫幅"
       class="site-banner"
     >
   </header>
 
-  <!-- 導覽列 -->
+  <!-- 上方導覽列 -->
   <nav class="site-nav" aria-label="主要導覽">
     <ul class="nav-list">
 
@@ -379,12 +513,15 @@ body {
         <details>
           <summary>製作樂譜服務</summary>
           <div class="nav-dropdown">
+
             <a href="https://louisliaopiano.com/pages/scoreservice">
               製作樂譜服務介紹
             </a>
+
             <a href="https://louisliaopiano.com/pages/pianocustscore">
               客製化樂譜服務
             </a>
+
           </div>
         </details>
       </li>
@@ -410,16 +547,16 @@ body {
     </ul>
   </nav>
 
+  <!-- 聯絡信箱主內容 -->
   <main>
 
-    <!-- 聯絡信箱卡片 -->
     <section class="ll-mailcard">
 
       <div class="card">
 
         <h1 class="h1">聯絡信箱</h1>
 
-        <!-- 點擊信箱可全選 -->
+        <!-- 點擊即可選取信箱 -->
         <input
           class="input"
           id="email-address"
@@ -436,12 +573,11 @@ body {
           也可以直接按下方按鈕複製。
         </p>
 
-        <!-- 複製信箱按鈕 -->
+        <!-- 一鍵複製按鈕 -->
         <button
           type="button"
           class="copy-btn"
-          onclick="copyEmail()"
-        >
+          onclick="copyEmail()">
           複製電子信箱
         </button>
 
@@ -449,48 +585,153 @@ body {
           class="meta"
           id="copy-status"
           role="status"
-          aria-live="polite"
-        ></p>
+          aria-live="polite">
+        </p>
 
-        <!-- 黑金 LINE 客服按鈕 -->
+        <!-- 黑金客服按鈕 -->
         <a
           class="support-btn"
           href="https://lin.ee/aAgocM5"
           target="_blank"
-          rel="noopener noreferrer"
-        >
+          rel="noopener noreferrer">
+
           <span class="flash-gold">
             🎧 路易斯 LINE 客服
           </span>
+
           <span class="arrow">↗</span>
+
         </a>
 
       </div>
+
     </section>
 
   </main>
 
+  <!-- 完整網站頁尾 -->
   <footer class="site-footer">
-    © 2026 LouisLiao Piano 鋼琴編曲
+
+    <div class="footer-columns">
+
+      <!-- 快速連結 -->
+      <section aria-label="快速連結">
+
+        <h2 class="footer-heading">快速連結</h2>
+
+        <div class="footer-links">
+
+          <a
+            href="https://lin.ee/aAgocM5"
+            target="_blank"
+            rel="noopener noreferrer">
+            路易斯Line客服
+          </a>
+
+          <button
+            type="button"
+            onclick="openWeChat()">
+            WeChat客服（查看 QR Code）
+          </button>
+
+          <a href="/email/">
+            聯繫信箱
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- 關注我們 -->
+      <section aria-label="關注我們">
+
+        <h2 class="footer-heading">關注我們</h2>
+
+        <div class="footer-social">
+
+          <a
+            href="https://www.facebook.com/louis.liaopiano"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook">
+            ⓕ Facebook
+          </a>
+
+          <a
+            href="https://www.instagram.com/louisliaopiano/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram">
+            ◎ Instagram
+          </a>
+
+          <a
+            href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube">
+            ▶ YouTube
+          </a>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <div class="footer-copyright">
+      © 2026 LouisLiao Piano 鋼琴編曲
+    </div>
+
   </footer>
 
 </div>
 
-<!-- LINE 浮動客服 -->
+<!-- 微信 QR Code 彈出視窗 -->
+<dialog
+  class="wechat-dialog"
+  id="wechat-dialog"
+  aria-label="WeChat 客服 QR Code">
+
+  <h2>LouisLiao Piano 微信客服</h2>
+
+  <p>掃描 QR Code，加我為好友</p>
+
+  <img
+    src="/images/微信封面.JPG"
+    alt="LouisLiao Piano 微信加好友 QR Code"
+  >
+
+  <button
+    type="button"
+    class="wechat-close"
+    onclick="closeWeChat()">
+    關閉
+  </button>
+
+</dialog>
+
+<!-- 右下角 LINE 浮動客服 -->
 <a
   href="https://lin.ee/aAgocM5"
+  class="line-float"
   target="_blank"
   rel="noopener noreferrer"
-  class="line-float"
   aria-label="聯絡路易斯 LINE 客服"
->
-  LINE
+  title="路易斯 LINE 客服">
+
+  <span>LINE</span>
+
 </a>
 
 <script>
+/* 電子信箱一鍵複製 */
 async function copyEmail() {
-  const email = document.getElementById("email-address");
-  const status = document.getElementById("copy-status");
+  const email =
+    document.getElementById("email-address");
+
+  const status =
+    document.getElementById("copy-status");
 
   try {
     await navigator.clipboard.writeText(email.value);
@@ -502,8 +743,17 @@ async function copyEmail() {
       "已選取電子信箱，請按 Command + C 複製。";
   }
 }
+
+/* 開啟微信 QR Code */
+function openWeChat() {
+  document.getElementById("wechat-dialog").showModal();
+}
+
+/* 關閉微信 QR Code */
+function closeWeChat() {
+  document.getElementById("wechat-dialog").close();
+}
 </script>
 
 </body>
 </html>
-
