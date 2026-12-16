@@ -1,0 +1,1228 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LouisLiao Piano 客製化樂譜服務｜提供鋼琴譜、簡譜、數字譜與伴奏樂譜製作。無論是流行歌曲、影視配樂或詩歌，都能依需求改編並打譜。專業客製，快速交付 PDF 檔，滿足練習與演出需求。">
+<title>LouisLiao Piano 客製化樂譜｜LouisLiao Piano 鋼琴編曲</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "PingFang TC", "Noto Sans TC", Arial, sans-serif;
+}
+
+button { font: inherit; }
+
+.site-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* 品牌橫幅 */
+.site-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 30px auto;
+}
+
+/* 導覽選單 */
+.site-nav {
+  border-top: 1px solid #777;
+  border-bottom: 1px solid #777;
+  margin: 28px 0 38px;
+}
+
+.nav-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  padding: 12px;
+  margin: 0;
+  list-style: none;
+}
+
+.nav-list a,
+.nav-list summary {
+  display: block;
+  padding: 9px 4px;
+  font-size: 17px;
+  color: #333;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-list a:hover,
+.nav-list summary:hover {
+  color: #986b30;
+}
+
+.nav-list details { position: relative; }
+.nav-list summary { list-style: none; }
+
+.nav-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-list summary::after {
+  content: " ▾";
+  font-size: 13px;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  min-width: 200px;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.nav-dropdown a,
+.nav-dropdown span {
+  display: block;
+  padding: 10px;
+  font-size: 15px;
+  white-space: normal;
+}
+
+.nav-dropdown span { color: #888; }
+
+/* 首頁品牌介紹 */
+.ll-card {
+  --gold1: #d9a441;
+  --gold2: #a8742a;
+  --silver1: #f0f0f0;
+  --silver2: #c9c9c9;
+  --blackish: #3a3a3a;
+
+  background: #fffaf3;
+  border: 2px solid #8B5E24;
+  border-radius: 18px;
+  padding: 20px;
+  max-width: 780px;
+  margin: 0 auto 45px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,.06);
+}
+
+.ll-card h2 {
+  font-size: 24px;
+  font-weight: 900;
+  margin: 0 0 12px;
+}
+
+.ll-card p { line-height: 1.8; }
+
+.ll-features {
+  text-align: left;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  line-height: 1.8;
+}
+
+/* 三個功能按鈕 */
+.ll-btn-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.ll-btn {
+  flex: 1 1 200px;
+  max-width: 220px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  border-radius: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .25s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,.15);
+  color: #fff !important;
+  border: 2px solid transparent;
+}
+
+.ll-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.25);
+}
+
+.ll-btn--yt {
+  background: linear-gradient(180deg,#ff0000,#cc0000);
+}
+
+.ll-btn--silver {
+  background: linear-gradient(
+    135deg,
+    var(--silver1),
+    var(--silver2) 40%,
+    var(--blackish) 100%
+  );
+  color: #111 !important;
+}
+
+.ll-btn--silver:visited {
+  color: #111 !important;
+}
+
+.ll-btn--gold {
+  background: linear-gradient(
+    180deg,var(--gold1),var(--gold2)
+  );
+}
+
+.studio-image {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.1);
+}
+
+/* 網站頁尾 */
+.site-footer {
+  margin-top: 65px;
+  padding: 0 0 35px;
+  color: #333;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-heading {
+  font-size: 16px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #999;
+  margin: 0 0 18px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-links a,
+.footer-links button {
+  color: #333;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 15px;
+  text-align: left;
+}
+
+.footer-links a:hover,
+.footer-links button:hover {
+  color: #986b30;
+  text-decoration: underline;
+}
+
+/* 彩色社群圖示 */
+.footer-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,.12);
+  transition: transform .2s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px);
+}
+
+.social-icon svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+}
+
+.social-fb { background: #1877f2; }
+
+.social-ig {
+  background: linear-gradient(
+    135deg,
+    #f58529 0%,
+    #dd2a7b 45%,
+    #8134af 75%,
+    #515bd4 100%
+  );
+}
+
+.social-yt { background: #ff0000; }
+
+.footer-copyright {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin-top: 65px;
+}
+
+/* 微信 QR Code 視窗 */
+.wechat-dialog {
+  border: none;
+  border-radius: 16px;
+  padding: 24px;
+  width: min(92vw, 420px);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 18px 70px rgba(0,0,0,.25);
+  text-align: center;
+}
+
+.wechat-dialog::backdrop {
+  background: rgba(0,0,0,.55);
+}
+
+.wechat-dialog h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.wechat-dialog p {
+  font-size: 14px;
+  color: #666;
+}
+
+.wechat-dialog img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 14px auto;
+}
+
+.wechat-close {
+  padding: 10px 26px;
+  border: 1px solid #ccc;
+  background: #f7f7f7;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* LINE 浮動客服 */
+.line-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #06c755;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(0,0,0,.20);
+  z-index: 9999;
+  transition: transform .2s ease;
+}
+
+.line-float:hover {
+  transform: scale(1.08);
+}
+
+.line-float span {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #173b75;
+  outline-offset: 4px;
+}
+
+/* 手機版 */
+@media (max-width: 600px) {
+  .site-container { padding: 0 12px; }
+  .site-banner { margin: 15px auto 22px; }
+  .site-nav { margin: 20px 0 28px; }
+
+  .nav-list {
+    gap: 0 15px;
+    padding: 8px 4px;
+  }
+
+  .nav-list a,
+  .nav-list summary {
+    font-size: 14px;
+  }
+
+  .nav-dropdown { min-width: 170px; }
+
+  .nav-list li:last-child .nav-dropdown {
+    left: auto;
+    right: 0;
+  }
+
+  .ll-card {
+    padding: 18px 15px;
+    margin-bottom: 30px;
+  }
+
+  .ll-card h2 { font-size: 21px; }
+
+  .ll-btn {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .site-footer { margin-top: 45px; }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-copyright { margin-top: 45px; }
+
+  .line-float {
+    right: 16px;
+    bottom: 18px;
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-icon,
+  .ll-btn,
+  .line-float {
+    transition: none;
+  }
+}
+</style>
+<style>
+/* 預覽防溢出保護（版型層，不改原文） */
+main img{max-width:100%;height:auto}
+main table{max-width:100%}
+main{overflow-wrap:break-word}
+</style>
+</head>
+
+<body>
+<div class="site-container">
+
+  <!-- 品牌橫幅 -->
+  <header>
+    <img
+      src="/images/官網首頁縮圖.webp"
+      alt="LouisLiao Piano 鋼琴編曲品牌橫幅"
+      class="site-banner"
+    >
+  </header>
+
+  <!-- 導覽選單 -->
+  <nav class="site-nav" aria-label="主要導覽">
+    <ul class="nav-list">
+      <li>
+        <a href="/">
+          首頁
+        </a>
+      </li>
+
+      <li>
+        <details>
+          <summary>製作樂譜服務</summary>
+          <div class="nav-dropdown">
+            <a href="/pages/scoreservice/">
+              製作樂譜服務介紹
+            </a>
+            <a href="/pages/pianocustscore/">
+              客製化樂譜服務
+            </a>
+          </div>
+        </details>
+      </li>
+
+      <li>
+        <a
+          href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
+          target="_blank"
+          rel="noopener noreferrer">
+          YT頻道
+        </a>
+      </li>
+
+      <li>
+        <details>
+          <summary>樂譜合作平台</summary>
+          <div class="nav-dropdown">
+            <span>合作平台頁面建置中</span>
+          </div>
+        </details>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- LouisLiao Piano 客製化樂譜（EasyStore API 原文套版預覽，未提交） -->
+  <main>
+<!-- LouisLiao Piano｜客製化樂譜：摘要／版型／Q&A／報價（卡片版，可收合）／表單＋頁面導覽 -->
+<div class="ll-wrap" style="max-width:860px;margin:0 auto;line-height:1.8;color:#111;font-family:Arial,'Noto Sans TC',sans-serif;">
+
+<style>
+		/* ===== 只在 .ll-wrap 作用，避免影響頁首/其他區塊 ===== */
+		
+		.ll-wrap {
+			--gold1: #a8742a; --gold2: #d9a441; --gold-bd: #8B5E24; --ink: #1f2937;
+		}
+		
+		.ll-wrap .ll-h1 {
+			margin: 0 0 12px;font-size: 34px;font-weight: 900;text-align: center;color: var(--ink);
+		}
+		
+		@media (max-width:480px) {
+			.ll-wrap .ll-h1 {
+				font-size: 28px;
+			}
+		}
+		
+		.ll-wrap a,
+		.ll-wrap a:visited {
+			color: #2563eb;text-decoration: none;
+		}
+		
+		.ll-wrap a:hover {
+			opacity: .9;text-decoration: underline;
+		}
+		
+		.toc {
+			display: flex;flex-wrap: wrap;gap: 8px;justify-content: center;margin: 10px 0 18px;
+		}
+		
+		.toc a {
+			display: inline-block;padding: 8px 12px;border-radius: 999px;border: 1px solid #e5e7eb;background: #fff;font-weight: 800;color: #334155;text-decoration: none;transition: transform .15s, box-shadow .15s;
+		}
+		
+		.toc a:hover {
+			transform: translateY(-1px);box-shadow: 0 3px 10px rgba(0, 0, 0, .06);
+		}
+		
+		.tips {
+			margin: 16px 0;padding: 16px 20px;border-radius: 14px;background: #fffbeb;border: 1px solid #fde68a;
+		}
+		
+		.tips p {
+			margin: 8px 0;
+		}
+		
+		.btn-row {
+			display: flex;justify-content: center;margin: 18px 0;
+		}
+		
+		.btn-gold {
+			display: inline-block;color: #fff!important;background: linear-gradient(90deg, var(--gold1), var(--gold2));border: 1px solid var(--gold-bd);border-radius: 14px;padding: 16px 26px;font-weight: 800;font-size: 20px;box-shadow: 0 4px 12px rgba(0, 0, 0, .12);text-shadow: 0 1px 2px rgba(0, 0, 0, .25);transition: transform .2s, box-shadow .2s, filter .2s;-webkit-tap-highlight-color: transparent;
+		}
+		
+		.btn-gold:hover {
+			transform: translateY(-2px) scale(1.02);box-shadow: 0 8px 18px rgba(0, 0, 0, .16);filter: brightness(1.04);
+		}
+		
+		.btn-gold:active {
+			transform: scale(.98);
+		}
+		
+		.sec-h2 {
+			margin: 22px 0 10px;font-size: 24px;font-weight: 800;color: #374151;scroll-margin-top: 84px;
+		}
+		
+		.score-grid {
+			display: grid;grid-template-columns: repeat(2, minmax(0, 1fr));gap: 14px;margin-top: 8px;
+		}
+		
+		@media(max-width:640px) {
+			.score-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+		
+		.score-card {
+			position: relative;border: 1px solid #e6d8c3;background: #FFFBF2;border-radius: 14px;padding: 14px 14px 12px;box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+		}
+		
+		.score-hd {
+			display: flex;align-items: center;gap: 10px;margin: 0 0 6px;
+		}
+		
+		.score-ico {
+			font-size: 22px;
+		}
+		
+		.score-name {
+			font-weight: 900;color: #1f2937;
+		}
+		
+		.score-badge {
+			margin-left: auto;font-size: 12px;font-weight: 800;border-radius: 999px;padding: 4px 10px;border: 1px solid #cbd5e1;color: #334155;background: #F8FAFC;
+		}
+		
+		.score-desc {
+			margin: 0 0 10px;color: #374151;
+		}
+		
+		.actions {
+			display: flex;flex-wrap: wrap;gap: 10px;
+		}
+		
+		.btn {
+			display: inline-flex;align-items: center;gap: 8px;font-weight: 800;border-radius: 999px;padding: 10px 14px;transition: .2s;
+		}
+		
+		.btn:hover {
+			transform: translateY(-2px) scale(1.03);
+		}
+		
+		.btn:active {
+			transform: scale(.98);
+		}
+		
+		.btn-gold-sm {
+			background: linear-gradient(90deg, #a8742a, #d9a441);border: 1px solid #8B5E24;color: #fff;box-shadow: 0 4px 10px rgba(0, 0, 0, .10);
+		}
+		
+		.btn-ghost {
+			background: #fff;border: 2px solid #2563EB;color: #2563EB;
+		}
+		
+		.btn:visited {
+			color: inherit;
+		}
+		
+		.btn-gold-sm:visited {
+			color: #fff;
+		}
+		
+		.pill-quote {
+			position: absolute;right: 14px;bottom: 12px;display: inline-flex;align-items: center;justify-content: center;padding: 4px 10px;border-radius: 999px;font-weight: 800;font-size: 14px;line-height: 1;border: 1px solid #cfd3d8;background: linear-gradient(#f3f4f6, #e5e7eb);color: #111;box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 0 rgba(0, 0, 0, .06);text-decoration: none;transition: transform .15s, box-shadow .15s;
+		}
+		
+		.pill-quote:hover {
+			transform: translateY(-1px);box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 3px 8px rgba(0, 0, 0, .10);
+		}
+		
+		.pill-quote:active {
+			transform: scale(.98);
+		}
+		
+		.qa-card {
+			border: 1px solid #E6D8C3;background: #FFFDF6;border-radius: 12px;padding: 14px 16px;margin: 12px 0;box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
+		}
+		
+		.qa-q {
+			color: #b45309;font-weight: 800;margin: 0 0 6px;
+		}
+		
+		.qa-a {
+			margin: 0;color: #111;
+		}
+		
+		.qa-title {
+			margin: 28px 0 14px;font-size: 24px;font-weight: 900;color: #047857;scroll-margin-top: 84px;
+		}
+		
+		.price-h2 {
+			margin: 24px 0 10px;font-size: 24px;font-weight: 900;color: #065f46;scroll-margin-top: 84px;
+		}
+		
+		.price-grid {
+			display: grid;grid-template-columns: repeat(2, minmax(0, 1fr));gap: 14px;
+		}
+		
+		@media(max-width:640px) {
+			.price-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+		
+		.price-card {
+			border: 1px solid #e6d8c3;background: #FFFBF2;border-radius: 14px;padding: 14px 14px 12px;box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+		}
+		
+		.price-h3 {
+			margin: 0 0 8px;font-size: 18px;font-weight: 900;color: #1f2937;display: flex;align-items: center;gap: 8px;
+		}
+		
+		.price-desc {
+			margin: 0 0 10px;color: #374151;
+		}
+		
+		.price-table {
+			width: 100%;border-collapse: collapse;text-align: center;
+		}
+		
+		.price-table th,
+		.price-table td {
+			border: 1px solid #e5e7eb;padding: 8px;
+		}
+		
+		.price-table thead th {
+			background: #f9fafb;font-weight: 800;
+		}
+		
+		.price-num {
+			color: #a8742a;font-weight: 800;
+		}
+		
+		.price-note {
+			margin: 12px 0 0;color: #6b7280;font-size: 14px;
+		}
+		
+		details {
+			border: 1px solid #e5e7eb;border-radius: 12px;background: #fff;padding: 10px 12px;
+		}
+		
+		details>summary {
+			list-style: none;cursor: pointer;font-weight: 900;color: #065f46;display: flex;align-items: center;gap: 8px;
+		}
+		
+		details>summary::-webkit-details-marker {
+			display: none;
+		}
+		
+		.sum-badge {
+			margin-left: auto;font-size: 12px;color: #6b7280;
+		}
+		
+		.warn-card {
+			border: 1px dashed #e6d8c3;background: #FFFDF6;border-radius: 12px;padding: 12px 14px;margin-top: 14px;
+		}
+		
+		.warn-title {
+			font-weight: 900;color: #92400e;margin: 0 0 6px;
+		}
+		/* === 修正：讓「樂譜首頁預覽」按鈕維持白字，不被全域連結色覆蓋 === */
+		
+		.ll-wrap .btn-gold-sm,
+		.ll-wrap .btn-gold-sm:visited {
+			color: #fff !important; text-decoration: none;
+		}
+
+	</style>
+
+<h1 class="ll-h1">LouisLiao Piano 客製化樂譜</h1>
+
+<nav class="toc">
+<a href="#summary">摘要</a><a href="#types">版型</a><a href="#qa">Q&amp;A</a><a href="#pricing">報價</a><a href="#form">表單</a>
+</nav>
+
+<!-- 摘要 -->
+<div id="summary" class="tips">
+
+<p>✔ <strong>流程：</strong> 先於 Line 聯繫並取得報價 &rarr; 確認無誤後付款 &rarr; 開始編曲。</p>
+
+<p>✔ <strong>修改：</strong> 溝通確認後開始編曲；若期望有落差，<b style="color:#C53030;">提供一次免費小幅修改</b>（細節見下方 Q&amp;A）。</p>
+
+<p>✔ <strong>交期：</strong> 自排程開始起 <b style="color:#C53030;">7 個工作天內</b> 寄出 PDF（一般件）。急件可改走付費加急，交前會先告知。</p>
+
+<p>✔ <strong>準備資料：</strong> 清晰音檔或 <strong>YouTube</strong> 連結即可（若有指定調性／版型也可一併告知）。</p>
+</div>
+
+<div class="btn-row"><a class="btn-gold" href="https://lin.ee/aAgocM5" target="_blank" rel="noopener">✅ 詢問客服</a></div>
+
+<!-- 版型 -->
+
+<h2 id="types" class="sec-h2">客製化樂譜版型</h2>
+<div class="score-grid">
+<!-- 1 原調獨奏 -->
+<div class="score-card">
+<div class="score-hd"><span class="score-ico">🎹</span>
+<div class="score-name">鋼琴原調獨奏樂譜（附歌詞 / 和弦）</div>
+<div class="score-badge">初級</div></div>
+
+<p class="score-desc">保留原曲調性與歌詞、和弦；編排親切，適合一般大眾彈奏。</p>
+<div class="actions">
+<a class="btn btn-gold-sm" href="https://reurl.cc/ZAO29V" target="_blank" rel="noopener">📖 樂譜首頁預覽 ↗</a>
+<a class="btn btn-ghost" href="https://youtu.be/WX-oneMbs5w" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
+</div>
+<a class="pill-quote" href="#piano-original">報價</a>
+</div>
+
+<!-- 2 簡譜版 -->
+<div class="score-card">
+<div class="score-hd"><span class="score-ico">📄</span>
+<div class="score-name">簡譜版（雙手數字譜）</div>
+<div class="score-badge">初級</div></div>
+
+<p class="score-desc">以數字譜記錄雙手，適合偏好簡譜、想快速上手的學習者。</p>
+<div class="actions"><a class="btn btn-gold-sm" href="/images/預覽-鋼琴原調獨奏.jpeg" target="_blank" rel="noopener">📖 樂譜首頁預覽 ↗</a></div>
+<a class="pill-quote" href="#jianpu">報價</a>
+</div>
+
+<!-- 3 單行簡譜 -->
+<div class="score-card">
+<div class="score-hd"><span class="score-ico">📝</span>
+<div class="score-name">單行簡譜（旋律數字譜）</div>
+<div class="score-badge">初級</div></div>
+
+<p class="score-desc">只寫主旋律（可加歌詞／和弦），用最精簡的方式掌握旋律走向。</p>
+<div class="actions"><a class="btn btn-gold-sm" href="/images/預覽-簡譜版.png" target="_blank" rel="noopener">📖 樂譜首頁預覽 ↗</a></div>
+<a class="pill-quote" href="#melody-only">報價</a>
+</div>
+
+<!-- 4 鋼琴版（中級） -->
+<div class="score-card">
+<div class="score-hd"><span class="score-ico">🎼</span>
+<div class="score-name">鋼琴版（無歌詞與和弦）</div>
+<div class="score-badge">中級</div></div>
+
+<p class="score-desc">增加和聲與伴奏細節，適合有基礎、想提升手感與層次的彈奏者。</p>
+<div class="actions">
+<a class="btn btn-gold-sm" href="/images/預覽-單行簡譜.jpeg" target="_blank" rel="noopener">📖 樂譜首頁預覽 ↗</a>
+<a class="btn btn-ghost" href="https://youtu.be/jE2m_BzeUuY" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
+</div>
+<a class="pill-quote" href="#piano-mid">報價</a>
+</div>
+
+<!-- 5 伴奏三行 -->
+<div class="score-card">
+<div class="score-hd"><span class="score-ico">🎤</span>
+<div class="score-name">鋼琴伴奏樂譜（三行：主旋律＋伴奏）</div>
+<div class="score-badge">中級</div></div>
+
+<p class="score-desc">為演唱或樂器主旋律設計的伴奏配置，編曲實用、層次清楚。</p>
+<div class="actions">
+<a class="btn btn-gold-sm" href="/images/預覽-鋼琴版.jpeg" target="_blank" rel="noopener">📖 樂譜首頁預覽 ↗</a>
+<a class="btn btn-ghost" href="https://youtu.be/xFOCsyTQlWs" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
+</div>
+<a class="pill-quote" href="#accomp-3">報價</a>
+</div>
+
+<!-- 6 演奏級 -->
+<div class="score-card">
+<div class="score-hd"><span class="score-ico">🌟</span>
+<div class="score-name">鋼琴演奏版（演奏級）</div>
+<div class="score-badge">演奏級</div></div>
+
+<p class="score-desc">加入華麗技巧與進階和聲，適合舞台演出或想挑戰高難度的你。</p>
+<div class="actions">
+<a class="btn btn-gold-sm" href="/images/預覽-鋼琴伴奏.jpeg" target="_blank" rel="noopener">📖 樂譜首頁預覽 ↗</a>
+<a class="btn btn-ghost" href="https://youtu.be/ZtGcUBZSE1c" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
+</div>
+<a class="pill-quote" href="#piano-pro">報價</a>
+</div>
+
+<!-- 7 伴奏音檔 -->
+<div class="score-card">
+<div class="score-hd"><span class="score-ico">🎧</span>
+<div class="score-name">錄製鋼琴伴奏音檔</div>
+<div class="score-badge">專業</div></div>
+
+<p class="score-desc">提供可直接使用的鋼琴伴奏音檔（可選 MIDI 轉出或真人彈奏）。</p>
+<div class="actions"><a class="btn btn-ghost" href="https://youtu.be/pANYEvlM09Y" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a></div>
+<a class="pill-quote" href="#audio-rec">報價</a>
+</div>
+
+<!-- 8 NEW：打譜（排在鋼琴伴奏音檔的下面） -->
+<div class="score-card">
+<div class="score-hd">
+<span class="score-ico">⌨️</span>
+<div class="score-name">打譜（輸入音符）</div>
+<div class="score-badge">服務</div>
+</div>
+
+<p class="score-desc">將你提供的譜面或草稿，純把「音符」整齊輸入成 PDF 樂譜（不含編曲 / 改寫）。</p>
+<div class="actions"><a class="btn btn-gold-sm" href="https://lin.ee/aAgocM5" target="_blank" rel="noopener">💬 詢問細節 ↗</a></div>
+<a class="pill-quote" href="#typing-score">報價</a>
+</div>
+</div>
+
+<!-- Q&A -->
+
+<h2 id="qa" class="qa-title">常見問題 Q&amp;A</h2>
+<div class="qa-card">
+
+<p class="qa-q">Q：可以修改嗎？</p>
+
+<p class="qa-a">A：製作過程提供 <strong>一次免費小幅修改</strong>（節奏/和聲微調優化）。若需大幅改編屬於另案。</p>
+</div>
+<div class="qa-card">
+
+<p class="qa-q">Q：多久可以收到？</p>
+
+<p class="qa-a">A：一般件自排程開始 <strong>7 個工作天內</strong> 交付 PDF；急件可詢問加急檔期與費用。</p>
+</div>
+<div class="qa-card">
+
+<p class="qa-q">Q：要準備什麼？</p>
+
+<p class="qa-a">A：<strong>清晰音檔或 YouTube 連結</strong> 即可；若有指定調性、版型、難度請一併說明。</p>
+</div>
+<div class="qa-card">
+
+<p class="qa-q">Q：注意事項？</p>
+
+<p class="qa-a">A：若已同意報價並進入討論仍長期未付款，將列入拒絕往來名單。</p>
+</div>
+
+<!-- 報價 -->
+
+<h2 id="pricing" class="price-h2">客製化樂譜報價</h2>
+
+<p style="margin:0 0 12px;">請先了解基本報價；實際金額會依曲風、配器與難度微調，由我在溝通後提供最終報價。一般曲長 <strong>5 分鐘以內</strong> 參考如下。</p>
+
+<details open="">
+<summary>📦 展開 / 收合全部報價 <span class="sum-badge">（預設展開）</span></summary>
+<div style="margin-top:10px;" class="price-grid">
+<!-- 原有各卡片（保持不動） -->
+<div id="piano-original" class="price-card">
+
+<h3 class="price-h3">🎹 鋼琴原調獨奏樂譜</h3>
+
+<p class="price-desc">保留原曲調性與歌詞、和弦；排版親切，適合一般彈奏。</p>
+
+<table class="price-table"><thead>
+<tr><th>曲目類型</th>
+<th>價格</th></tr>
+</thead>
+<tbody><tr><td>流行曲</td>
+<td class="price-num">NT.1000</td></tr>
+<tr><td>宗教 / 輕音樂 / 原創</td>
+<td class="price-num">NT.1500</td></tr></tbody></table>
+</div>
+
+<div id="jianpu" class="price-card">
+
+<h3 class="price-h3">📄 簡譜版（雙手數字譜）</h3>
+
+<p class="price-desc">以數字譜記錄雙手，偏好簡譜、想快速上手的學習者。</p>
+
+<table class="price-table"><thead>
+<tr><th>曲目類型</th>
+<th>價格</th></tr>
+</thead>
+<tbody><tr><td>流行曲</td>
+<td class="price-num">NT.1000</td></tr>
+<tr><td>宗教 / 輕音樂 / 原創</td>
+<td class="price-num">NT.1500</td></tr></tbody></table>
+</div>
+
+<div id="melody-only" class="price-card">
+
+<h3 class="price-h3">📝 單行簡譜（主旋律）</h3>
+
+<p class="price-desc">只寫主旋律，可加歌詞 / 和弦；想快速掌握旋律最合適。</p>
+
+<table class="price-table"><thead>
+<tr><th>曲目類型</th>
+<th>價格</th>
+<th>附加</th></tr>
+</thead>
+<tbody><tr><td>流行曲</td>
+<td class="price-num">NT.700</td>
+<td>+ 歌詞 / 和弦 各 NT.50</td></tr>
+<tr><td>宗教 / 輕音樂 / 原創</td>
+<td class="price-num">NT.800</td>
+<td>+ 歌詞 / 和弦 各 NT.50</td></tr></tbody></table>
+</div>
+
+<div id="piano-mid" class="price-card">
+
+<h3 class="price-h3">🎼 鋼琴版樂譜（中級）</h3>
+
+<p class="price-desc">無歌詞與和弦，增加和聲與伴奏細節，層次更豐富。</p>
+
+<table class="price-table"><thead>
+<tr><th>曲目類型</th>
+<th>價格</th></tr>
+</thead>
+<tbody><tr><td>流行曲</td>
+<td class="price-num">NT.2000</td></tr>
+<tr><td>宗教 / 輕音樂 / 原創</td>
+<td class="price-num">NT.2500</td></tr></tbody></table>
+</div>
+
+<div id="piano-pro" class="price-card">
+
+<h3 class="price-h3">🌟 鋼琴演奏版（演奏級）</h3>
+
+<p class="price-desc">加入高難度技巧與進階和聲，適合舞台演出或挑戰自我。</p>
+
+<table class="price-table"><thead>
+<tr><th>曲目類型</th>
+<th>價格</th></tr>
+</thead>
+<tbody><tr><td>流行曲</td>
+<td class="price-num">NT.3500</td></tr>
+<tr><td>宗教 / 輕音樂 / 原創</td>
+<td class="price-num">NT.4000</td></tr></tbody></table>
+</div>
+
+<div id="accomp-3" class="price-card">
+
+<h3 class="price-h3">🎤 鋼琴伴奏樂譜（三行）</h3>
+
+<p class="price-desc">為人聲或主旋律樂器設計之伴奏配置，實用且層次清楚。</p>
+
+<table class="price-table"><thead>
+<tr><th>項目</th>
+<th>價格</th></tr>
+</thead>
+<tbody><tr><td>流行曲</td>
+<td class="price-num">NT.2500</td></tr>
+<tr><td>宗教 / 輕音樂 / 原創</td>
+<td class="price-num">NT.3000</td></tr></tbody></table>
+
+<p class="price-note">※ 創作歌曲如需編製前奏 / 間奏 / 尾奏（每段 8 小節以內）酌收 <strong>NT.600 / 段</strong>。</p>
+</div>
+
+<div id="transcribe" class="price-card">
+
+<h3 class="price-h3">🎧 聽編樂曲（限鋼琴）</h3>
+
+<p class="price-desc">依你提供的音檔聽寫編製成樂譜。</p>
+
+<table class="price-table"><thead>
+<tr><th>項目</th>
+<th>價格</th></tr>
+</thead>
+<tbody><tr><td>檢附音檔一分鐘（60 秒）</td>
+<td class="price-num">NT.600</td></tr>
+<tr><td>每增加一個聲部（主旋律）</td>
+<td class="price-num">NT.1000</td></tr></tbody></table>
+
+<p class="price-note">※ 未滿一分鐘以一分鐘計算；超過部分以實際秒數計算。</p>
+</div>
+
+<div id="audio-rec" class="price-card">
+
+<h3 class="price-h3">🎙️ 錄製鋼琴伴奏音檔</h3>
+
+<p class="price-desc">提供可直接使用的伴奏音檔，可選擇 MIDI 轉出或真人彈奏錄製。</p>
+
+<table class="price-table"><thead>
+<tr><th>方式</th>
+<th>價格</th></tr>
+</thead>
+<tbody><tr><td>midi 直接轉出（踏板、力度、速度基本處理）</td>
+<td class="price-num">NT.2000</td></tr>
+<tr><td>路易斯親自彈奏錄製</td>
+<td class="price-num">NT.3000</td></tr></tbody></table>
+</div>
+
+<!-- NEW：打譜（排在鋼琴伴奏音檔的下面） -->
+<div id="typing-score" class="price-card">
+
+<h3 class="price-h3">⌨️ 打譜（輸入音符）</h3>
+
+<p class="price-desc">僅將音符輸入與排版；不含特殊字元、歌詞或特定格式標示。</p>
+
+<table class="price-table"><thead>
+<tr><th>內容</th>
+<th>價格</th></tr>
+</thead>
+<tbody><tr><td>一個聲部／一面（僅輸入音符）</td>
+<td class="price-num">NT.100</td></tr>
+<tr><td>特殊字元、歌詞、特定格式標示</td>
+<td>請先洽 Line 客服評估</td></tr></tbody></table>
+
+<p class="price-note">※ 急件：付款完成 24 小時內交件，最後報價 &times; 2。</p>
+</div>
+</div>
+</details>
+
+<!-- 注意事項 -->
+<div class="warn-card" style="margin-top:14px;">
+
+<p class="warn-title">⚠️ 注意事項與急件收費</p>
+
+<ul style="margin:0 0 0 18px;padding:0;color:#374151;">
+<li>以上均為 5 分鐘內之參考價。實際報價視曲風、速度、配器與難度調整。</li>
+<li><strong>急件</strong>：付款完成後 <strong>24 小時內交件</strong>，<u>最後報價 &times; 2</u>。</li>
+</ul>
+</div>
+
+<!-- 表單 -->
+
+<h2 id="form" class="sec-h2">填寫客製化樂譜表單</h2>
+<div class="btn-row"><a class="btn-gold" href="https://forms.gle/eaEeRNFrBZRAAj2p7" target="_blank" rel="noopener">📝 填寫客製化樂譜表單</a></div>
+
+</div>
+  </main>
+
+  <!-- 統一網站頁尾 -->
+  <footer class="site-footer">
+    <div class="footer-columns">
+
+      <!-- 快速連結 -->
+      <section aria-label="快速連結">
+        <h2 class="footer-heading">快速連結</h2>
+
+        <div class="footer-links">
+          <a
+            href="https://lin.ee/aAgocM5"
+            target="_blank"
+            rel="noopener noreferrer">
+            路易斯Line客服
+          </a>
+
+          <button type="button" onclick="openWeChat()">
+            WeChat客服
+          </button>
+
+          <a href="/email/">聯繫信箱</a>
+        </div>
+      </section>
+
+      <!-- 關注我們 -->
+      <section aria-label="關注我們">
+        <h2 class="footer-heading">關注我們</h2>
+
+        <div class="footer-social">
+
+          <!-- Facebook -->
+          <a
+            class="social-icon social-fb"
+            href="https://www.facebook.com/louis.liaopiano"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            title="Facebook">
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <path fill="#fff"
+                d="M13.5 21V13.8H16.2L16.6 10.8H13.5V8.9C13.5 8 13.8 7.4 15 7.4H16.7V4.7C16.4 4.7 15.5 4.6 14.4 4.6C12.1 4.6 10.5 6 10.5 8.5V10.8H8V13.8H10.5V21H13.5Z"/>
+            </svg>
+          </a>
+
+          <!-- Instagram -->
+          <a
+            class="social-icon social-ig"
+            href="https://www.instagram.com/louisliaopiano/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram">
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 aria-hidden="true">
+              <rect x="4.2" y="4.2"
+                    width="15.6" height="15.6"
+                    rx="4.5"
+                    stroke="white"
+                    stroke-width="2"/>
+              <circle cx="12" cy="12" r="3.6"
+                      stroke="white"
+                      stroke-width="2"/>
+              <circle cx="17.2" cy="6.9"
+                      r="1.2" fill="white"/>
+            </svg>
+          </a>
+
+          <!-- YouTube -->
+          <a
+            class="social-icon social-yt"
+            href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+            title="YouTube">
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <rect x="2" y="5.5"
+                    width="20" height="13"
+                    rx="4" fill="white"/>
+              <path d="M10 9L16 12L10 15Z"
+                    fill="#ff0000"/>
+            </svg>
+          </a>
+
+        </div>
+      </section>
+
+    </div>
+
+    <div class="footer-copyright">
+      © 2026 LouisLiao Piano 鋼琴編曲
+    </div>
+  </footer>
+</div>
+
+<!-- 微信 QR Code -->
+<dialog class="wechat-dialog"
+        id="wechat-dialog"
+        aria-label="WeChat 客服 QR Code">
+  <h2>LouisLiao Piano 微信客服</h2>
+  <p>掃描 QR Code，加我為好友</p>
+
+  <img
+    src="/images/微信封面.JPG"
+    alt="LouisLiao Piano 微信加好友 QR Code"
+  >
+
+  <button type="button"
+          class="wechat-close"
+          onclick="closeWeChat()">
+    關閉
+  </button>
+</dialog>
+
+<!-- 右下角 LINE 浮動客服 -->
+<a
+  href="https://lin.ee/aAgocM5"
+  class="line-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="聯絡路易斯 LINE 客服"
+  title="路易斯 LINE 客服">
+  <span>LINE</span>
+</a>
+
+<script>
+function openWeChat() {
+  document.getElementById("wechat-dialog").showModal();
+}
+
+function closeWeChat() {
+  document.getElementById("wechat-dialog").close();
+}
+</script>
+
+</body>
+</html>
