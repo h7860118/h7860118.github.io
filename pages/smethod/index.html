@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="路易斯鋼琴編曲贊助方式｜提供信用卡、LinePay、電子錢包、匯款等多種付款管道，操作簡單安全。贊助後將於上班時間內寄送樂譜至您的信箱，支援 PDF 五線譜、簡譜與 MIDI 檔下載。">
+<title>line客服回覆贊助方式｜LouisLiao Piano 鋼琴編曲</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "PingFang TC", "Noto Sans TC", Arial, sans-serif;
+}
+
+button { font: inherit; }
+
+.site-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* 品牌橫幅 */
+.site-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 30px auto;
+}
+
+/* 導覽選單 */
+.site-nav {
+  border-top: 1px solid #777;
+  border-bottom: 1px solid #777;
+  margin: 28px 0 38px;
+}
+
+.nav-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  padding: 12px;
+  margin: 0;
+  list-style: none;
+}
+
+.nav-list a,
+.nav-list summary {
+  display: block;
+  padding: 9px 4px;
+  font-size: 17px;
+  color: #333;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-list a:hover,
+.nav-list summary:hover {
+  color: #986b30;
+}
+
+.nav-list details { position: relative; }
+.nav-list summary { list-style: none; }
+
+.nav-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-list summary::after {
+  content: " ▾";
+  font-size: 13px;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  min-width: 200px;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.nav-dropdown a,
+.nav-dropdown span {
+  display: block;
+  padding: 10px;
+  font-size: 15px;
+  white-space: normal;
+}
+
+.nav-dropdown span { color: #888; }
+
+/* 首頁品牌介紹 */
+.ll-card {
+  --gold1: #d9a441;
+  --gold2: #a8742a;
+  --silver1: #f0f0f0;
+  --silver2: #c9c9c9;
+  --blackish: #3a3a3a;
+
+  background: #fffaf3;
+  border: 2px solid #8B5E24;
+  border-radius: 18px;
+  padding: 20px;
+  max-width: 780px;
+  margin: 0 auto 45px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,.06);
+}
+
+.ll-card h2 {
+  font-size: 24px;
+  font-weight: 900;
+  margin: 0 0 12px;
+}
+
+.ll-card p { line-height: 1.8; }
+
+.ll-features {
+  text-align: left;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  line-height: 1.8;
+}
+
+/* 三個功能按鈕 */
+.ll-btn-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.ll-btn {
+  flex: 1 1 200px;
+  max-width: 220px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  border-radius: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .25s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,.15);
+  color: #fff !important;
+  border: 2px solid transparent;
+}
+
+.ll-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.25);
+}
+
+.ll-btn--yt {
+  background: linear-gradient(180deg,#ff0000,#cc0000);
+}
+
+.ll-btn--silver {
+  background: linear-gradient(
+    135deg,
+    var(--silver1),
+    var(--silver2) 40%,
+    var(--blackish) 100%
+  );
+  color: #111 !important;
+}
+
+.ll-btn--silver:visited {
+  color: #111 !important;
+}
+
+.ll-btn--gold {
+  background: linear-gradient(
+    180deg,var(--gold1),var(--gold2)
+  );
+}
+
+.studio-image {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.1);
+}
+
+/* 網站頁尾 */
+.site-footer {
+  margin-top: 65px;
+  padding: 0 0 35px;
+  color: #333;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-heading {
+  font-size: 16px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #999;
+  margin: 0 0 18px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-links a,
+.footer-links button {
+  color: #333;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 15px;
+  text-align: left;
+}
+
+.footer-links a:hover,
+.footer-links button:hover {
+  color: #986b30;
+  text-decoration: underline;
+}
+
+/* 彩色社群圖示 */
+.footer-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,.12);
+  transition: transform .2s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px);
+}
+
+.social-icon svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+}
+
+.social-fb { background: #1877f2; }
+
+.social-ig {
+  background: linear-gradient(
+    135deg,
+    #f58529 0%,
+    #dd2a7b 45%,
+    #8134af 75%,
+    #515bd4 100%
+  );
+}
+
+.social-yt { background: #ff0000; }
+
+.footer-copyright {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin-top: 65px;
+}
+
+/* 微信 QR Code 視窗 */
+.wechat-dialog {
+  border: none;
+  border-radius: 16px;
+  padding: 24px;
+  width: min(92vw, 420px);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 18px 70px rgba(0,0,0,.25);
+  text-align: center;
+}
+
+.wechat-dialog::backdrop {
+  background: rgba(0,0,0,.55);
+}
+
+.wechat-dialog h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.wechat-dialog p {
+  font-size: 14px;
+  color: #666;
+}
+
+.wechat-dialog img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 14px auto;
+}
+
+.wechat-close {
+  padding: 10px 26px;
+  border: 1px solid #ccc;
+  background: #f7f7f7;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* LINE 浮動客服 */
+.line-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #06c755;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(0,0,0,.20);
+  z-index: 9999;
+  transition: transform .2s ease;
+}
+
+.line-float:hover {
+  transform: scale(1.08);
+}
+
+.line-float span {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #173b75;
+  outline-offset: 4px;
+}
+
+/* 手機版 */
+@media (max-width: 600px) {
+  .site-container { padding: 0 12px; }
+  .site-banner { margin: 15px auto 22px; }
+  .site-nav { margin: 20px 0 28px; }
+
+  .nav-list {
+    gap: 0 15px;
+    padding: 8px 4px;
+  }
+
+  .nav-list a,
+  .nav-list summary {
+    font-size: 14px;
+  }
+
+  .nav-dropdown { min-width: 170px; }
+
+  .nav-list li:last-child .nav-dropdown {
+    left: auto;
+    right: 0;
+  }
+
+  .ll-card {
+    padding: 18px 15px;
+    margin-bottom: 30px;
+  }
+
+  .ll-card h2 { font-size: 21px; }
+
+  .ll-btn {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .site-footer { margin-top: 45px; }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-copyright { margin-top: 45px; }
+
+  .line-float {
+    right: 16px;
+    bottom: 18px;
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-icon,
+  .ll-btn,
+  .line-float {
+    transition: none;
+  }
+}
+</style>
+<style>
+/* 防溢出保護（版型層，不改原文） */
+main img{max-width:100%;height:auto}
+main table{max-width:100%}
+main{overflow-wrap:break-word}
+</style>
+</head>
+
+<body>
+<div class="site-container">
+
+  <!-- 品牌橫幅 -->
+  <header>
+    <img
+      src="/images/官網首頁縮圖.webp"
+      alt="LouisLiao Piano 鋼琴編曲品牌橫幅"
+      class="site-banner"
+    >
+  </header>
+
+  <!-- 導覽選單 -->
+  <nav class="site-nav" aria-label="主要導覽">
+    <ul class="nav-list">
+      <li>
+        <a href="/">
+          首頁
+        </a>
+      </li>
+
+      <li>
+        <details>
+          <summary>製作樂譜服務</summary>
+          <div class="nav-dropdown">
+            <a href="/pages/scoreservice/">
+              製作樂譜服務介紹
+            </a>
+            <a href="/pages/pianocustscore/">
+              客製化樂譜服務
+            </a>
+          </div>
+        </details>
+      </li>
+
+      <li>
+        <a
+          href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
+          target="_blank"
+          rel="noopener noreferrer">
+          YT頻道
+        </a>
+      </li>
+
+      <li>
+        <details>
+          <summary>樂譜合作平台</summary>
+          <div class="nav-dropdown">
+            <span>合作平台頁面建置中</span>
+          </div>
+        </details>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- line客服回覆贊助方式（EasyStore API 原文套版） -->
+  <main>
+<!-- 付款方式｜金棕膠囊 + 現代圖示（含個人頭像區 + 客服閃光字體） -->
+<div style="max-width:560px;margin:24px auto 0;padding:24px 16px;background:#fdf6e3;border-radius:18px;color:#333;box-shadow:0 10px 30px rgba(0,0,0,.08);border:1px solid #f0e8cf;font-family:Arial,'Noto Sans TC',sans-serif;">
+
+<!-- 個人名片頭像 -->
+<div class="pay-hero">
+<img class="pay-avatar" src="/images/LouisLiao頭像.webp" alt="LouisLiao">
+<div class="pay-hero-text">
+<div class="pay-name">LouisLiao Piano</div>
+<div class="pay-sub">鋼琴編曲・贊助與付款方式</div>
+</div>
+</div>
+
+<!-- 付款按鈕區 -->
+<div class="pay-list">
+
+<!-- 信用卡 -->
+<a href="https://trustpay.hitrust.com.tw/TRUSTPAY/EasyPay2?checktoken=6I735" target="_blank" rel="noopener" class="pay-btn">
+<span class="l">
+<span class="ico ico-card"></span>
+<strong>信用卡 Credit Card</strong>
+</span>
+<span class="arrow">↗</span>
+</a>
+
+<!-- LINE Pay -->
+<a href="/pages/linepay-qr-code/" target="_blank" rel="noopener" class="pay-btn">
+<span class="l">
+<span class="ico ico-linepay"></span>
+<strong>LINE Pay</strong>
+</span>
+<span class="arrow">↗</span>
+</a>
+
+<!-- 電子錢包 -->
+<a href="/pages/electronic-wallet-qr-code/" target="_blank" rel="noopener" class="pay-btn">
+<span class="l">
+<span class="ico ico-wallet-new"></span>
+<strong>電子錢包</strong>
+</span>
+<span class="arrow">↗</span>
+</a>
+
+<!-- 匯款 -->
+<a href="/pages/remittance-bank/" target="_blank" rel="noopener" class="pay-btn">
+<span class="l">
+<span class="ico ico-bank"></span>
+<strong>匯款</strong>
+</span>
+<span class="arrow">↗</span>
+</a>
+
+<!-- 超商代碼 -->
+<a href="https://cart.cashier.ecpay.com.tw/qp/tQP3" target="_blank" rel="noopener" class="pay-btn">
+<span class="l">
+<span class="ico ico-store"></span>
+<strong>超商代碼</strong>
+</span>
+<span class="arrow">↗</span>
+</a>
+</div>
+
+<!-- 客服支援 -->
+<h3 style="margin:10px 0 10px 2px;font-size:18px;display:flex;align-items:center;gap:6px;color:#2b2b2b;">💬 客服支援</h3>
+<a href="/pages/llcs/" target="_blank" rel="noopener" class="support-btn">
+<span class="flash-gold">🎧 路易斯 LINE 客服</span>
+<span class="arrow">↗</span>
+</a>
+
+<!-- 付款說明 -->
+<div>
+
+<h3 style="font-size:18px;margin:20px 0 14px 0;color:#333;">付款說明</h3>
+
+<p style="margin:0 0 14px 0;line-height:1.6;color:#444;">
+✅ <strong>Linepay Money／LINE Bank</strong>
+<br> 如需使用，請加我私人 Line
+<br>ID: <strong>h7860118</strong>
+</p>
+
+<p style="margin:0 0 14px 0;line-height:1.6;color:#444;">
+✅ <strong>LINE Pay／電子錢包使用方式</strong>
+<br> 先截圖 QR Code &rarr; 打開支付 App &rarr; 掃碼 &rarr; 輸入金額即可。
+</p>
+
+<p style="margin:0 0 18px 0;line-height:1.6;color:#444;">
+✅ <strong>支援電子錢包平台</strong>
+<br> 台灣 Pay、歐付寶、橘子支付、全盈+pay、全支付&hellip;等。
+</p>
+<a href="/pages/line-pay/" target="_blank" rel="noopener" class="pay-btn" style="border-radius:12px;">
+<span>📖 手機掃碼圖文教學</span>
+<span class="arrow">↗</span>
+</a>
+</div>
+</div>
+
+<style>
+	/* 頭像 */
+	.pay-hero { display:flex;align-items:center;gap:14px;justify-content:center;margin:-6px 0 18px; }
+	.pay-avatar { width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9);background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.12); }
+	.pay-name { font-weight:800;font-size:20px;color:#222; }
+	.pay-sub { font-size:13px;color:#666;margin-top:2px; }
+
+	/* 付款按鈕 */
+	.pay-list { display:grid;gap:14px;margin-bottom:22px; }
+	.pay-btn { display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border:1px solid #a66b20;background:linear-gradient(135deg,#b67a2e,#d9a441);color:#fff!important;text-decoration:none!important;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.15);font-weight:800;transition:.25s; }
+	.pay-btn:hover { transform:translateY(-2px) scale(1.02);box-shadow:0 10px 20px rgba(0,0,0,.22);filter:brightness(1.06); }
+
+	/* 圖示 + 文字橫排（新增）*/
+	.pay-btn .l { display:flex;align-items:center;gap:8px; }
+
+	.arrow { display:grid;place-items:center;min-width:38px;height:38px;border-radius:10px;border:1.6px solid rgba(255,255,255,.7);color:#fff;font-weight:900; }
+
+	/* 客服按鈕 */
+	.support-btn { display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:14px;font-weight:800;color:#fff!important;text-decoration:none!important;background:linear-gradient(135deg,#111,#444);box-shadow:0 6px 16px rgba(0,0,0,.3);transition:.25s; }
+	.support-btn:hover { transform:translateY(-2px) scale(1.02);filter:brightness(1.08); }
+	.support-btn .arrow { min-width:34px;height:34px;border-radius:10px;border:2px solid rgba(255,255,255,.6);color:#fff;font-weight:900; }
+
+	.flash-gold { background:linear-gradient(90deg,#facc15,#fef3c7,#facc15);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3s linear infinite; }
+	@keyframes shine { to { background-position:200% center; } }
+
+	/* 小圖示 */
+	.ico { width:28px;height:28px;border-radius:8px;display:inline-block;background-repeat:no-repeat;background-position:center;background-size:100%; }
+	.ico-card { background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><rect rx="6" width="28" height="20" y="4" fill="%23006699"/><rect x="3" y="9" width="22" height="3" rx="1.5" fill="white" opacity=".9"/><rect x="3" y="16" width="8" height="2" rx="1" fill="white" opacity=".9"/></svg>'); }
+	.ico-linepay { background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="%2300C300"/><text x="50%" y="55%" font-size="9" font-weight="700" text-anchor="middle" fill="white" font-family="Arial">LINE</text></svg>'); }
+	.ico-wallet-new { background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><rect x="4" y="8" width="20" height="14" rx="4" fill="%233e6ad9"/><path d="M4 12h20v2H4z" fill="white" opacity=".8"/><circle cx="20" cy="15" r="2" fill="white"/></svg>'); }
+	.ico-bank { background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><rect x="3" y="11" width="22" height="11" rx="2" fill="%23425a80"/><polygon points="14,4 25,10 3,10" fill="%2390a4ae"/><rect x="6" y="13" width="3" height="7" fill="white"/></svg>'); }
+	.ico-store { background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><rect x="3" y="6" width="22" height="16" rx="3" fill="%238d6e63"/><rect x="6" y="9" width="2" height="10" fill="white"/><rect x="11" y="9" width="3" height="10" fill="white"/></svg>'); }
+</style>
+  </main>
+
+  <!-- 統一網站頁尾 -->
+  <footer class="site-footer">
+    <div class="footer-columns">
+
+      <!-- 快速連結 -->
+      <section aria-label="快速連結">
+        <h2 class="footer-heading">快速連結</h2>
+
+        <div class="footer-links">
+          <a
+            href="https://lin.ee/aAgocM5"
+            target="_blank"
+            rel="noopener noreferrer">
+            路易斯Line客服
+          </a>
+
+          <button type="button" onclick="openWeChat()">
+            WeChat客服
+          </button>
+
+          <a href="/email/">聯繫信箱</a>
+        </div>
+      </section>
+
+      <!-- 關注我們 -->
+      <section aria-label="關注我們">
+        <h2 class="footer-heading">關注我們</h2>
+
+        <div class="footer-social">
+
+          <!-- Facebook -->
+          <a
+            class="social-icon social-fb"
+            href="https://www.facebook.com/louis.liaopiano"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            title="Facebook">
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <path fill="#fff"
+                d="M13.5 21V13.8H16.2L16.6 10.8H13.5V8.9C13.5 8 13.8 7.4 15 7.4H16.7V4.7C16.4 4.7 15.5 4.6 14.4 4.6C12.1 4.6 10.5 6 10.5 8.5V10.8H8V13.8H10.5V21H13.5Z"/>
+            </svg>
+          </a>
+
+          <!-- Instagram -->
+          <a
+            class="social-icon social-ig"
+            href="https://www.instagram.com/louisliaopiano/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram">
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 aria-hidden="true">
+              <rect x="4.2" y="4.2"
+                    width="15.6" height="15.6"
+                    rx="4.5"
+                    stroke="white"
+                    stroke-width="2"/>
+              <circle cx="12" cy="12" r="3.6"
+                      stroke="white"
+                      stroke-width="2"/>
+              <circle cx="17.2" cy="6.9"
+                      r="1.2" fill="white"/>
+            </svg>
+          </a>
+
+          <!-- YouTube -->
+          <a
+            class="social-icon social-yt"
+            href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+            title="YouTube">
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <rect x="2" y="5.5"
+                    width="20" height="13"
+                    rx="4" fill="white"/>
+              <path d="M10 9L16 12L10 15Z"
+                    fill="#ff0000"/>
+            </svg>
+          </a>
+
+        </div>
+      </section>
+
+    </div>
+
+    <div class="footer-copyright">
+      © 2026 LouisLiao Piano 鋼琴編曲
+    </div>
+  </footer>
+</div>
+
+<!-- 微信 QR Code -->
+<dialog class="wechat-dialog"
+        id="wechat-dialog"
+        aria-label="WeChat 客服 QR Code">
+  <h2>LouisLiao Piano 微信客服</h2>
+  <p>掃描 QR Code，加我為好友</p>
+
+  <img
+    src="/images/微信封面.JPG"
+    alt="LouisLiao Piano 微信加好友 QR Code"
+  >
+
+  <button type="button"
+          class="wechat-close"
+          onclick="closeWeChat()">
+    關閉
+  </button>
+</dialog>
+
+<!-- 右下角 LINE 浮動客服 -->
+<a
+  href="https://lin.ee/aAgocM5"
+  class="line-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="聯絡路易斯 LINE 客服"
+  title="路易斯 LINE 客服">
+  <span>LINE</span>
+</a>
+
+<script>
+function openWeChat() {
+  document.getElementById("wechat-dialog").showModal();
+}
+
+function closeWeChat() {
+  document.getElementById("wechat-dialog").close();
+}
+</script>
+
+</body>
+</html>
