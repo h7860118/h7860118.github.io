@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LouisLiao Piano 鋼琴編曲，提供客製化樂譜製作、Synthesia 鋼琴教學與示範演奏。">
+<title>圖片上傳｜LouisLiao Piano 鋼琴編曲</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "PingFang TC", "Noto Sans TC", Arial, sans-serif;
+}
+
+button { font: inherit; }
+
+.site-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* 品牌橫幅 */
+.site-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 30px auto;
+}
+
+/* 導覽選單 */
+.site-nav {
+  border-top: 1px solid #777;
+  border-bottom: 1px solid #777;
+  margin: 28px 0 38px;
+}
+
+.nav-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  padding: 12px;
+  margin: 0;
+  list-style: none;
+}
+
+.nav-list a,
+.nav-list summary {
+  display: block;
+  padding: 9px 4px;
+  font-size: 17px;
+  color: #333;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-list a:hover,
+.nav-list summary:hover {
+  color: #986b30;
+}
+
+.nav-list details { position: relative; }
+.nav-list summary { list-style: none; }
+
+.nav-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-list summary::after {
+  content: " ▾";
+  font-size: 13px;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  min-width: 200px;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.nav-dropdown a,
+.nav-dropdown span {
+  display: block;
+  padding: 10px;
+  font-size: 15px;
+  white-space: normal;
+}
+
+.nav-dropdown span { color: #888; }
+
+/* 首頁品牌介紹 */
+.ll-card {
+  --gold1: #d9a441;
+  --gold2: #a8742a;
+  --silver1: #f0f0f0;
+  --silver2: #c9c9c9;
+  --blackish: #3a3a3a;
+
+  background: #fffaf3;
+  border: 2px solid #8B5E24;
+  border-radius: 18px;
+  padding: 20px;
+  max-width: 780px;
+  margin: 0 auto 45px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,.06);
+}
+
+.ll-card h2 {
+  font-size: 24px;
+  font-weight: 900;
+  margin: 0 0 12px;
+}
+
+.ll-card p { line-height: 1.8; }
+
+.ll-features {
+  text-align: left;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  line-height: 1.8;
+}
+
+/* 三個功能按鈕 */
+.ll-btn-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.ll-btn {
+  flex: 1 1 200px;
+  max-width: 220px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  border-radius: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .25s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,.15);
+  color: #fff !important;
+  border: 2px solid transparent;
+}
+
+.ll-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.25);
+}
+
+.ll-btn--yt {
+  background: linear-gradient(180deg,#ff0000,#cc0000);
+}
+
+.ll-btn--silver {
+  background: linear-gradient(
+    135deg,
+    var(--silver1),
+    var(--silver2) 40%,
+    var(--blackish) 100%
+  );
+  color: #111 !important;
+}
+
+.ll-btn--silver:visited {
+  color: #111 !important;
+}
+
+.ll-btn--gold {
+  background: linear-gradient(
+    180deg,var(--gold1),var(--gold2)
+  );
+}
+
+.studio-image {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.1);
+}
+
+/* 網站頁尾 */
+.site-footer {
+  margin-top: 65px;
+  padding: 0 0 35px;
+  color: #333;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-heading {
+  font-size: 16px;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #999;
+  margin: 0 0 18px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-links a,
+.footer-links button {
+  color: #333;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 15px;
+  text-align: left;
+}
+
+.footer-links a:hover,
+.footer-links button:hover {
+  color: #986b30;
+  text-decoration: underline;
+}
+
+/* 彩色社群圖示 */
+.footer-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,.12);
+  transition: transform .2s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px);
+}
+
+.social-icon svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+}
+
+.social-fb { background: #1877f2; }
+
+.social-ig {
+  background: linear-gradient(
+    135deg,
+    #f58529 0%,
+    #dd2a7b 45%,
+    #8134af 75%,
+    #515bd4 100%
+  );
+}
+
+.social-yt { background: #ff0000; }
+
+.footer-copyright {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin-top: 65px;
+}
+
+/* 微信 QR Code 視窗 */
+.wechat-dialog {
+  border: none;
+  border-radius: 16px;
+  padding: 24px;
+  width: min(92vw, 420px);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 18px 70px rgba(0,0,0,.25);
+  text-align: center;
+}
+
+.wechat-dialog::backdrop {
+  background: rgba(0,0,0,.55);
+}
+
+.wechat-dialog h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.wechat-dialog p {
+  font-size: 14px;
+  color: #666;
+}
+
+.wechat-dialog img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 14px auto;
+}
+
+.wechat-close {
+  padding: 10px 26px;
+  border: 1px solid #ccc;
+  background: #f7f7f7;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* LINE 浮動客服 */
+.line-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #06c755;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(0,0,0,.20);
+  z-index: 9999;
+  transition: transform .2s ease;
+}
+
+.line-float:hover {
+  transform: scale(1.08);
+}
+
+.line-float span {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #173b75;
+  outline-offset: 4px;
+}
+
+/* 手機版 */
+@media (max-width: 600px) {
+  .site-container { padding: 0 12px; }
+  .site-banner { margin: 15px auto 22px; }
+  .site-nav { margin: 20px 0 28px; }
+
+  .nav-list {
+    gap: 0 15px;
+    padding: 8px 4px;
+  }
+
+  .nav-list a,
+  .nav-list summary {
+    font-size: 14px;
+  }
+
+  .nav-dropdown { min-width: 170px; }
+
+  .nav-list li:last-child .nav-dropdown {
+    left: auto;
+    right: 0;
+  }
+
+  .ll-card {
+    padding: 18px 15px;
+    margin-bottom: 30px;
+  }
+
+  .ll-card h2 { font-size: 21px; }
+
+  .ll-btn {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .site-footer { margin-top: 45px; }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-copyright { margin-top: 45px; }
+
+  .line-float {
+    right: 16px;
+    bottom: 18px;
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-icon,
+  .ll-btn,
+  .line-float {
+    transition: none;
+  }
+}
+</style>
+<style>
+/* 防溢出保護（版型層，不改原文） */
+main img{max-width:100%;height:auto}
+main table{max-width:100%}
+main{overflow-wrap:break-word}
+</style>
+</head>
+
+<body>
+<div class="site-container">
+
+  <!-- 品牌橫幅 -->
+  <header>
+    <img
+      src="/images/官網首頁縮圖.webp"
+      alt="LouisLiao Piano 鋼琴編曲品牌橫幅"
+      class="site-banner"
+    >
+  </header>
+
+  <!-- 導覽選單 -->
+  <nav class="site-nav" aria-label="主要導覽">
+    <ul class="nav-list">
+      <li>
+        <a href="/">
+          首頁
+        </a>
+      </li>
+
+      <li>
+        <details>
+          <summary>製作樂譜服務</summary>
+          <div class="nav-dropdown">
+            <a href="/pages/scoreservice/">
+              製作樂譜服務介紹
+            </a>
+            <a href="/pages/pianocustscore/">
+              客製化樂譜服務
+            </a>
+          </div>
+        </details>
+      </li>
+
+      <li>
+        <a
+          href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
+          target="_blank"
+          rel="noopener noreferrer">
+          YT頻道
+        </a>
+      </li>
+
+      <li>
+        <details>
+          <summary>樂譜合作平台</summary>
+          <div class="nav-dropdown">
+            <span>合作平台頁面建置中</span>
+          </div>
+        </details>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- 圖片上傳（EasyStore API 原文套版） -->
+  <main>
+<img src="/images/圖片庫-16506087.jpg" alt="Yiruma River Flows in You 你的心河 鋼琴版"><img src="/images/圖片庫-16506088.jpg" alt="高至豪 The truth that you leave&nbsp;鋼琴版"><img src="/images/圖片庫-16506089.jpg" alt="Yiruma Kiss the Rain 鋼琴版"><img src="/images/圖片庫-16506092.png" alt="84.詩歌 Praise my soul the king of Heaven 鋼琴版"><img src="/images/圖片庫-16506090.png" alt="83.檀健次 等不到的等待&nbsp;鋼琴版"><img src="/images/圖片庫-16506100.png" alt="82.詩歌 當我禱告 鋼琴版"><img src="/images/圖片庫-16506096.png" alt="81.詩歌 His Eye is On the Sparrow 鋼琴版"><img src="/images/圖片庫-16506102.png" alt="80.黃以倫 一個教會一個家 鋼琴版"><img src="/images/圖片庫-16506099.png" alt="79.讚美之泉 醫治我 鋼琴版 詩歌"><img src="/images/圖片庫-16506091.png" alt="78.星塵 後知後覺 鋼琴版"><img src="/images/圖片庫-16506097.png" alt="76.Wintergatan Soundtrack 01 鋼琴版"><img src="/images/圖片庫-16506101.png" alt="75.Klazy Forevermore 鋼琴版"><img src="/images/圖片庫-16506094.png" alt="74.周湯豪 我做的是愛不是夢 鋼琴版"><img src="/images/圖片庫-16506093.png" alt="73.以冬 尋仙客&nbsp;鋼琴版"><img src="/images/圖片庫-16506095.png" alt="72.張新成 時間碎了 鋼琴版"><img src="/images/圖片庫-16506103.png" alt="71.五月天 摩托車日記 鋼琴版"><img src="/images/圖片庫-16506098.png" alt="77.林俊傑 LBI利比 修煉愛情 跳樓機 串燒 鋼琴版"><img src="/images/圖片庫-16451629.jpg" alt="31.Lisa 紅蓮華 小提琴與鋼琴"><p><img src="/images/LouisLiao頭像.webp" alt="louisliaologo拷貝"><img src="/images/訂閱-MIDI檔.png" alt="鋼琴midi檔"><img src="/images/訂閱-單行簡譜.png" alt="單行簡譜"><br></p><img src="/images/圖片庫-16285065.jpg" alt="louisliaologo黑爵版"><img src="/images/Piano頻道頭像.jpg" alt="louisliaologoFB封面"><img src="/images/圖片庫-16451583.jpg" alt="58.江蕙 酒後的心聲 小提琴與鋼琴"><img src="/images/圖片庫-16451584.jpg" alt="39.五月天 戀愛ING 小提琴與鋼琴"><img src="/images/圖片庫-16451590.jpg" alt="30.BAAD 好想大聲說喜歡你 小提琴與鋼琴"><img src="/images/圖片庫-16451603.jpg" alt="29.邱振哲 太陽 小提琴與鋼琴"><img src="/images/圖片庫-16451585.jpg" alt="28.八三夭 831 想見你想見你想見你 小提琴與鋼琴"><img src="/images/圖片庫-16451591.jpg" alt="26.聖誕歌曲 紅鼻子馴鹿魯道夫 小提琴與鋼琴"><img src="/images/圖片庫-16451586.jpg" alt="24.Skylar Grey Everything I Need 小提琴與鋼琴"><img src="/images/圖片庫-16451596.png" alt="23.Elaine Paige Memory 小提琴與鋼琴"><img src="/images/圖片庫-16451587.jpg" alt="21.小潘潘 小峰峰 學貓叫 小提琴與鋼琴"><img src="/images/圖片庫-16451599.png" alt="20.張學友 流星下的願 雙小提琴與鋼琴"><img src="/images/圖片庫-16451602.png" alt="19.貝多芬 快樂頌 小提琴與鋼琴"><img src="/images/圖片庫-16451588.jpg" alt="17.詩歌 奇異恩典 小提琴與鋼琴"><img src="/images/圖片庫-16451601.png" alt="16.陳奕迅 愛情轉移 小提琴與鋼琴"><img src="/images/圖片庫-16451600.png" alt="15.梁朝偉 偷偷愛你 小提琴與鋼琴"><img src="/images/圖片庫-16451598.webp" alt="14.鄺美雲 與龍共舞 小提琴與鋼琴"><img src="/images/圖片庫-16451589.webp" alt="13.周杰倫 告白氣球 小提琴與鋼琴"><img src="/images/圖片庫-16451597.webp" alt="12.田馥甄 小幸運 小提琴與鋼琴"><img src="/images/圖片庫-16451594.webp" alt="55.葉加瀬太郎 長崎夜曲 小提琴與鋼琴"><img src="/images/圖片庫-16451595.png" alt="36.江蕙 施文彬 傷心酒店 小提琴與鋼琴"><img src="/images/圖片庫-16451593.png" alt="35.Sister act I will follow him 小提琴與鋼琴"><img src="/images/圖片庫-16451611.jpg" alt="57.莫文蔚 慢慢喜歡你 小提琴與鋼琴"><img src="/images/圖片庫-16451619.jpg" alt="56.韋禮安 如果可以 小提琴與鋼琴"><img src="/images/圖片庫-16451618.jpg" alt="54.電影 似曾相識主題曲 小提琴與鋼琴"><img src="/images/圖片庫-16451617.jpg" alt="53.名偵探柯南主題曲 如果有你在 小提琴與鋼琴"><img src="/images/圖片庫-16451622.webp" alt="52.宮崎駿動畫天空之城 伴隨著你 小提琴與鋼琴"><img src="/images/圖片庫-16451615.jpg" alt="51.江蕙 家後 小提琴與鋼琴"><img src="/images/圖片庫-16451616.jpg" alt="50.阿肆 熱愛105度的你 小提琴與鋼琴"><img src="/images/圖片庫-16451608.jpg" alt="49.Yiruma Kiss the Rain 小提琴與鋼琴"><img src="/images/圖片庫-16451605.jpg" alt="48.電影 新天堂樂園主題曲 小提琴與鋼琴"><img src="/images/圖片庫-16451607.jpg" alt="47.宮崎駿動畫神隱少女 生命之名 小提琴與鋼琴"><img src="/images/圖片庫-16451614.jpg" alt="46.蔡佩軒 青春有你 小提琴與鋼琴"><img src="/images/圖片庫-16451610.jpg" alt="43.大籽 白月光與硃砂痣 小提琴與鋼琴"><img src="/images/圖片庫-16451613.jpg" alt="45.不是花火呀 TA 小提琴與鋼琴"><img src="/images/圖片庫-16451606.jpg" alt="44.五月天 知足 小提琴與鋼琴"><img src="/images/圖片庫-16451604.webp" alt="42.艾辰 錯位時空 小提琴與鋼琴"><img src="/images/圖片庫-16451609.jpg" alt="41.初音未來 千本櫻 小提琴與鋼琴"><img src="/images/圖片庫-16451623.jpg" alt="40.宮崎駿動畫 隔壁的龍貓 小提琴與鋼琴"><img src="/images/圖片庫-16451592.webp" alt="38.中川奈美 炭治郎之歌 小提琴與鋼琴"><img src="/images/圖片庫-16451620.jpg" alt="37.盧廣仲 刻在我心底的名字 小提琴與鋼琴"><img src="/images/圖片庫-16451624.jpg" alt="34.LiSA 炎 小提琴與鋼琴"><img src="/images/圖片庫-16451621.jpg" alt="33.Audrey Hepburn Moon River 小提琴與鋼琴"><img src="/images/圖片庫-16451612.webp" alt="32.秋川雅史 化為千風 小提琴與鋼琴"><img src="/images/圖片庫-16506008.jpg" alt="46.Yiruma Kiss the Rain LouisLiao改編鋼琴版 雨的印記"><img src="/images/圖片庫-16506021.png" alt="18.聖誕歌曲 The First Noel 聖誕佳音 鋼琴版"><img src="/images/圖片庫-16506068.png" alt="17.聖誕歌曲 Silver Bells 銀色鈴聲 鋼琴版"><img src="/images/圖片庫-16506034.png" alt="16.聖誕歌曲 Rudolph The Red Nosed Reindeer 紅鼻子馴鹿魯道夫 鋼琴版"><img src="/images/圖片庫-16506057.png" alt="15.聖誕歌曲 O Christmas Tree 噢聖誕樹 鋼琴版"><img src="/images/圖片庫-16506013.png" alt="3.Lyn My Destiny 鋼琴版"><img src="/images/圖片庫-16506033.png" alt="2.蕭亞軒 錯的人 鋼琴版"><img src="/images/圖片庫-16506029.png" alt="1.周杰倫 回到過去 鋼琴版"><img src="/images/圖片庫-16506048.png" alt="70.五月天 夜訪吸血鬼 鋼琴版"><img src="/images/圖片庫-16506059.png" alt="69.顏人中 某年某月某天 鋼琴版"><img src="/images/圖片庫-16506044.png" alt="68.吳雨霏 初會 鋼琴版"><img src="/images/圖片庫-16506060.png" alt="67.蘇芮 因為你因為我 鋼琴版"><img src="/images/圖片庫-16506058.png" alt="66.周杰倫 紅塵客棧 鋼琴版"><img src="/images/圖片庫-16506027.png" alt="63.周深 大魚 鋼琴版"><img src="/images/圖片庫-16506047.png" alt="62.茄子蛋 愛情你比我想的閣較偉大 鋼琴版"><img src="/images/圖片庫-16506056.png" alt="61.大籽 白月光與硃砂痣 鋼琴版"><img src="/images/圖片庫-16506039.png" alt="60.摩登兄弟劉宇寧 煙火星辰 鋼琴版"><img src="/images/圖片庫-16506066.png" alt="59.動力火車 我很好騙 鋼琴版"><img src="/images/圖片庫-16506009.png" alt="58.原聲童聲合唱團 知足 鋼琴版"><img src="/images/圖片庫-16506011.png" alt="57.艾辰 錯位時空 鋼琴版"><img src="/images/圖片庫-16506020.png" alt="56.阿肆 熱愛105度的你 鋼琴版"><img src="/images/圖片庫-16506019.png" alt="55.蔡恩雨 夏天的風 鋼琴版"><img src="/images/圖片庫-16506018.png" alt="54.盧廣仲 刻在我心底的名字 鋼琴版"><img src="/images/圖片庫-16506022.png" alt="53.神隱少女 永遠同在 鋼琴版"><img src="/images/圖片庫-16506038.png" alt="52.魔女宅急便 季節的迴轉 鋼琴版"><img src="/images/圖片庫-16506036.png" alt="51.Animal Crossing Main Theme 鋼琴版"><img src="/images/圖片庫-16506023.png" alt="50.池善雨's Theme 鋼琴版"><img src="/images/圖片庫-16506024.png" alt="49.詩歌 有一位神 鋼琴版"><img src="/images/圖片庫-16506026.png" alt="44.李麗芬 愛江山更愛美人 鋼琴版"><img src="/images/圖片庫-16506031.png" alt="45.杜美心 碼頭姑娘 鋼琴版"><img src="/images/圖片庫-16506025.png" alt="42.YOYOTV 佩佩豬 鋼琴版"><img src="/images/圖片庫-16506040.png" alt="41.汪蘇瀧 有點甜 鋼琴版"><img src="/images/圖片庫-16506014.png" alt="40.FS 品嚐幸福 鋼琴版"><img src="/images/圖片庫-16506015.png" alt="39.光良 童話 鋼琴版"><img src="/images/圖片庫-16506028.png" alt="38.周杰倫 等你下課 鋼琴版"><img src="/images/圖片庫-16506032.png" alt="37.小潘潘 小峰峰 學貓叫 鋼琴版"><img src="/images/圖片庫-16506037.png" alt="36.李千那 不曾回來過 鋼琴版"><img src="/images/圖片庫-16506052.webp" alt="35.陸虎 雪落下的聲音 鋼琴版"><img src="/images/圖片庫-16506016.png" alt="34.大壯 我們不一樣 鋼琴版"><img src="/images/圖片庫-16506053.png" alt="33.李玉剛 剛好遇見你 鋼琴版"><img src="/images/圖片庫-16506041.png" alt="32.四葉草 好想你 鋼琴版"><img src="/images/圖片庫-16506017.webp" alt="30.盧廣仲 魚仔 鋼琴版"><img src="/images/圖片庫-16506035.png" alt="29.王力宏 Forever Love 鋼琴版"><img src="/images/圖片庫-16506050.png" alt="28.岑寧兒 追光者 鋼琴版"><img src="/images/圖片庫-16506030.png" alt="27.李健 父親 鋼琴版"><img src="/images/圖片庫-16506062.png" alt="26.鄧紫棋 光年之外 鋼琴版"><img src="/images/圖片庫-16506045.png" alt="25.五月天 我不願讓你一個人 鋼琴版"><img src="/images/圖片庫-16506043.png" alt="24.陳奕迅 十年 鋼琴版"><img src="/images/圖片庫-16506046.png" alt="23.孫燕姿 遇見 鋼琴版"><img src="/images/圖片庫-16506061.png" alt="22.周杰倫 彩虹 鋼琴版"><img src="/images/圖片庫-16506051.png" alt="21.容祖兒 揮著翅膀的女孩 Proud of you 鋼琴版"><img src="/images/圖片庫-16506054.png" alt="20.Josh Groban You Raise Me Up 鋼琴版"><img src="/images/圖片庫-16506063.png" alt="19.周杰倫 說好的幸福呢 鋼琴版"><img src="/images/圖片庫-16506065.png" alt="14.詩歌 我相信神蹟 鋼琴版"><img src="/images/圖片庫-16506064.png" alt="13.詩歌 我是主羊 鋼琴版"><img src="/images/圖片庫-16506049.png" alt="12.詩歌 一切歌頌讚美 鋼琴版"><img src="/images/圖片庫-16506042.png" alt="8.蔡琴 動情以後 鋼琴版"><img src="/images/圖片庫-16506067.png" alt="7.梁朝偉 偷偷愛你 鋼琴版"><img src="/images/圖片庫-16506055.png" alt="47.願榮光歸香港 鋼琴版"><img src="/images/圖片庫-16506012.png" alt="65.周興哲 你不屬於我 鋼琴版"><img src="/images/圖片庫-16506010.png" alt="64.任然 飛鳥和蟬 鋼琴版"><img src="/images/電子錢包QRCode.jpg" alt="IMG_0664"><img src="/images/圖片庫-16653194.webp" alt="103.詩歌 我一生要讚美祢 彈唱鋼琴伴奏版"><img src="/images/圖片庫-16683103.png" alt="20.詩歌 至好朋友就是耶穌 鋼琴演奏版"><img src="/images/圖片庫-16683104.png" alt="19.詩歌 愛的真諦 鋼琴演奏版"><img src="/images/圖片庫-16683105.png" alt="18.風不曾停 鋼琴演奏版"><img src="/images/圖片庫-16683110.png" alt="17.鄭伊健 蟲兒飛 鋼琴演奏版 電影 風雲雄霸天下 插曲"><img src="/images/圖片庫-16683112.webp" alt="16.電玩 金庸群俠傳主題曲 鋼琴演奏版"><img src="/images/圖片庫-16683111.webp" alt="15.詩歌 雲上太陽 鋼琴演奏版"><img src="/images/圖片庫-16683113.png" alt="14.LouisLiao 生日快樂歌 鋼琴演奏版"><img src="/images/圖片庫-16683114.png" alt="13.鄧麗君 月亮代表我的心 鋼琴演奏版"><img src="/images/圖片庫-16683122.png" alt="12.宮崎駿動畫 天空之城 伴隨著你 鋼琴演奏版"><img src="/images/圖片庫-16683115.png" alt="11.詩歌 我的心你要稱頌耶和華 鋼琴演奏版"><img src="/images/圖片庫-16683116.png" alt="10.詩歌 輕輕聽 鋼琴演奏版"><img src="/images/圖片庫-16683119.png" alt="9.音樂劇悲慘世界 Do you hear the people sing 鋼琴演奏版"><img src="/images/圖片庫-16683107.png" alt="8.詩歌 寶貴十架 鋼琴演奏版"><img src="/images/圖片庫-16683121.png" alt="7.音樂劇悲慘世界 I Dreamed A Dream 鋼琴演奏版"><img src="/images/圖片庫-16683117.webp" alt="6.詩歌 耶和華祝福滿滿 鋼琴演奏版"><img src="/images/圖片庫-16683118.png" alt="5.班德瑞 安妮的仙境 鋼琴演奏版"><img src="/images/圖片庫-16683120.png" alt="4.張惠妹 海闊天空 鋼琴演奏版"><img src="/images/圖片庫-16683108.png" alt="3.黃國倫 盼望 鋼琴演奏版"><img src="/images/圖片庫-16683106.png" alt="2.蘇永康 男人不該讓女人流淚 鋼琴演奏版"><img src="/images/圖片庫-16683109.png" alt="1.張雨生 天天想你 鋼琴演奏版">
+  </main>
+
+  <!-- 統一網站頁尾 -->
+  <footer class="site-footer">
+    <div class="footer-columns">
+
+      <!-- 快速連結 -->
+      <section aria-label="快速連結">
+        <h2 class="footer-heading">快速連結</h2>
+
+        <div class="footer-links">
+          <a
+            href="https://lin.ee/aAgocM5"
+            target="_blank"
+            rel="noopener noreferrer">
+            路易斯Line客服
+          </a>
+
+          <button type="button" onclick="openWeChat()">
+            WeChat客服
+          </button>
+
+          <a href="/email/">聯繫信箱</a>
+        </div>
+      </section>
+
+      <!-- 關注我們 -->
+      <section aria-label="關注我們">
+        <h2 class="footer-heading">關注我們</h2>
+
+        <div class="footer-social">
+
+          <!-- Facebook -->
+          <a
+            class="social-icon social-fb"
+            href="https://www.facebook.com/louis.liaopiano"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            title="Facebook">
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <path fill="#fff"
+                d="M13.5 21V13.8H16.2L16.6 10.8H13.5V8.9C13.5 8 13.8 7.4 15 7.4H16.7V4.7C16.4 4.7 15.5 4.6 14.4 4.6C12.1 4.6 10.5 6 10.5 8.5V10.8H8V13.8H10.5V21H13.5Z"/>
+            </svg>
+          </a>
+
+          <!-- Instagram -->
+          <a
+            class="social-icon social-ig"
+            href="https://www.instagram.com/louisliaopiano/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram">
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 aria-hidden="true">
+              <rect x="4.2" y="4.2"
+                    width="15.6" height="15.6"
+                    rx="4.5"
+                    stroke="white"
+                    stroke-width="2"/>
+              <circle cx="12" cy="12" r="3.6"
+                      stroke="white"
+                      stroke-width="2"/>
+              <circle cx="17.2" cy="6.9"
+                      r="1.2" fill="white"/>
+            </svg>
+          </a>
+
+          <!-- YouTube -->
+          <a
+            class="social-icon social-yt"
+            href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+            title="YouTube">
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <rect x="2" y="5.5"
+                    width="20" height="13"
+                    rx="4" fill="white"/>
+              <path d="M10 9L16 12L10 15Z"
+                    fill="#ff0000"/>
+            </svg>
+          </a>
+
+        </div>
+      </section>
+
+    </div>
+
+    <div class="footer-copyright">
+      © 2026 LouisLiao Piano 鋼琴編曲
+    </div>
+  </footer>
+</div>
+
+<!-- 微信 QR Code -->
+<dialog class="wechat-dialog"
+        id="wechat-dialog"
+        aria-label="WeChat 客服 QR Code">
+  <h2>LouisLiao Piano 微信客服</h2>
+  <p>掃描 QR Code，加我為好友</p>
+
+  <img
+    src="/images/微信封面.JPG"
+    alt="LouisLiao Piano 微信加好友 QR Code"
+  >
+
+  <button type="button"
+          class="wechat-close"
+          onclick="closeWeChat()">
+    關閉
+  </button>
+</dialog>
+
+<!-- 右下角 LINE 浮動客服 -->
+<a
+  href="https://lin.ee/aAgocM5"
+  class="line-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="聯絡路易斯 LINE 客服"
+  title="路易斯 LINE 客服">
+  <span>LINE</span>
+</a>
+
+<script>
+function openWeChat() {
+  document.getElementById("wechat-dialog").showModal();
+}
+
+function closeWeChat() {
+  document.getElementById("wechat-dialog").close();
+}
+</script>
+
+</body>
+</html>
