@@ -390,6 +390,126 @@ summary:focus-visible {
 }
 
 /* 手機版 */
+/* Linepay Money 卡片（比照聯絡信箱頁） */
+.ll-mailcard {
+  --ink: #1f2937;
+  --paper: #fffaf3;
+  --gold-bd: #8B5E24;
+
+  color: var(--ink);
+  width: 100%;
+  max-width: 620px;
+  margin: 30px auto 70px;
+}
+
+.ll-mailcard .card {
+  background: var(--paper);
+  border: 2px solid var(--gold-bd);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.06);
+}
+
+.ll-mailcard .h1 {
+  font-size: 24px;
+  font-weight: 900;
+  margin: 0 0 10px;
+}
+
+.ll-mailcard .input {
+  display: block;
+  margin: 12px auto;
+  font-size: 24px;
+  font-weight: 700;
+  color: #6a4dbc;
+  text-align: center;
+  border: 2px solid #ccc;
+  border-radius: 16px;
+  padding: 14px 18px;
+  background: #fafafa;
+  cursor: pointer;
+  max-width: 420px;
+  width: 100%;
+}
+
+.ll-mailcard .input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 4px rgba(167,139,250,.18);
+  outline: none;
+}
+
+.ll-mailcard .meta {
+  margin: 6px 0 10px;
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* 複製 ID 按鈕 */
+.copy-btn {
+  display: block;
+  margin: 12px auto 20px;
+  padding: 11px 25px;
+  background: #6a4dbc;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copy-btn:hover { background: #503b91; }
+
+/* 黑金 LINE 客服按鈕 */
+.support-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  background: linear-gradient(135deg,#111,#444);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(0,0,0,.25);
+  transition: transform .25s;
+  width: fit-content;
+  min-width: 220px;
+}
+
+.support-btn:hover {
+  transform: translateY(-2px);
+}
+
+.support-btn .arrow {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,.6);
+  color: #fff;
+  font-weight: 900;
+}
+
+.flash-gold {
+  background: linear-gradient(
+    90deg,#facc15,#fef3c7,#facc15
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s linear infinite;
+  font-size: 15.5px;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
 @media (max-width: 600px) {
   .site-container { padding: 0 12px; }
   .site-banner { margin: 15px auto 22px; }
@@ -419,6 +539,25 @@ summary:focus-visible {
 
   .ll-card h2 { font-size: 21px; }
 
+  .ll-mailcard {
+    margin: 20px auto 50px;
+  }
+
+  .ll-mailcard .card {
+    padding: 18px 15px;
+  }
+
+  .ll-mailcard .input {
+    max-width: 100%;
+    font-size: 20px;
+  }
+
+  .support-btn {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+
   .ll-btn {
     flex: 1 1 100%;
     max-width: 100%;
@@ -442,8 +581,10 @@ summary:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .flash-gold { animation: none; }
   .social-icon,
   .ll-btn,
+  .support-btn,
   .line-float {
     transition: none;
   }
@@ -511,21 +652,53 @@ main{overflow-wrap:break-word}
 
   <!-- Linepay Money／LINE Bank（獨立分頁） -->
   <main>
-<div class="ll-card">
-  <h2>Linepay Money／LINE Bank</h2>
-  <p>不需加好友，請直接搜尋我的 ID</p>
-  <p style="font-size:22px;margin:10px 0;">ID: <strong>h7860118</strong></p>
-  <div class="ll-btn-row">
-    <button type="button" class="ll-btn ll-btn--gold" onclick="copyLinepayId(this)">複製 ID</button>
+<section class="ll-mailcard">
+  <div class="card">
+
+    <h1 class="h1">Linepay Money／LINE Bank</h1>
+
+    <p class="meta">不需加好友，請直接搜尋我的 ID</p>
+
+    <input
+      class="input"
+      id="linepay-id"
+      type="text"
+      value="h7860118"
+      readonly
+      aria-label="Linepay Money ID"
+      onclick="this.select()"
+      onfocus="this.select()"
+    >
+
+    <p class="meta">
+      點擊上方 ID 可選取文字，
+      也可以直接按下方按鈕複製。
+    </p>
+
+    <button
+      type="button"
+      class="copy-btn"
+      onclick="copyLinepayId(this)">
+      複製 ID
+    </button>
+
+    <p class="meta">贊助完成後，請將截圖傳至 LINE 客服確認</p>
+
+    <!-- 黑金 LINE 客服按鈕 -->
+    <a
+      class="support-btn"
+      href="https://lin.ee/aAgocM5"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      <span class="flash-gold">
+        🎧 路易斯 LINE 客服
+      </span>
+      <span class="arrow">↗</span>
+    </a>
+
   </div>
-  <ol class="ll-features" style="list-style:decimal;padding-left:26px;">
-    <li>開啟 Linepay Money</li>
-    <li>搜尋 ID「h7860118」</li>
-    <li>輸入金額贊助</li>
-    <li>完成後截圖</li>
-  </ol>
-  <p>贊助完成後，請將截圖傳至 LINE 客服確認</p>
-</div>
+</section>
   </main>
 
   <!-- 統一網站頁尾 -->
