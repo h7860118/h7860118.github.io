@@ -511,97 +511,198 @@ main{overflow-wrap:break-word}
 
   <!-- 匯款銀行（EasyStore API 原文套版） -->
   <main>
-<!-- 匯款資訊（卡片版：含黑金客服鍵） -->
-<section class="ll-paycard">
+<!-- 匯款資訊（卡片版：比照聯絡信箱頁） -->
+<section class="ll-mailcard">
 <style>
-		.ll-paycard {
-			--ink:#1f2937;--muted:#6b7280;--paper:#fffaf3;
-			--gold1:#d9a441;--gold2:#a8742a;--gold-bd:#8B5E24;
-			font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",Arial,sans-serif;
-			color:var(--ink);max-width:620px;
-		}
-		.ll-card {
-			background:var(--paper);border:2px solid var(--gold-bd);
-			border-radius:18px;padding:18px;
-			box-shadow:0 6px 16px rgba(0,0,0,.06);
-		}
-		.ll-h1 {font-size:24px;font-weight:900;margin:0 0 10px;}
-		.ll-row {margin:6px 0;font-size:18px;}
-		.ll-row b {font-weight:800;}
-		.ll-input {
-			display:block;margin:12px auto;font-size:32px;font-weight:900;letter-spacing:1px;
-			color:#6a4dbc;text-align:center;border:2px solid #ccc;border-radius:16px;
-			padding:14px 18px;background:#fafafa;cursor:pointer;max-width:360px;width:100%;
-		}
-		.ll-input:focus {
-			border-color:#a78bfa;box-shadow:0 0 0 4px rgba(167,139,250,.18);outline:none;
-		}
-		.ll-meta {margin:6px 0 10px;font-size:14px;color:#666;text-align:center;}
-		
-		/* === 黑金客服按鈕（同長度比例） === */
-		.ll-support-btn {
-			display:flex;justify-content:space-between;align-items:center;
-			padding:12px 20px;border-radius:14px;font-weight:800;
-			color:#fff!important;text-decoration:none!important;
-			background:linear-gradient(135deg,#111 0%,#444 100%);
-			box-shadow:0 6px 14px rgba(0,0,0,.25);
-			transition:.25s;
-			width:fit-content;min-width:220px;
-		}
-		.ll-support-btn:hover {
-			transform:translateY(-2px) scale(1.02);filter:brightness(1.08);
-		}
-		.ll-support-btn .arrow {
-			display:grid;place-items:center;
-			min-width:34px;height:34px;border-radius:10px;
-			border:2px solid rgba(255,255,255,.6);
-			color:#fff;font-weight:900;
-		}
-		.flash-gold {
-			background:linear-gradient(90deg,#facc15,#fef3c7,#facc15);
-			background-size:200% auto;
-			-webkit-background-clip:text;
-			-webkit-text-fill-color:transparent;
-			animation:shine 3s linear infinite;
-			font-size:15.5px;
-		}
-		@keyframes shine {to{background-position:200% center;}}
-		
-		.ll-tip {margin-top:16px;font-size:16px;color:#444;}
-		.ll-tip ul {margin:6px 0 0 22px;padding:0;}
-		.ll-tip li {margin:4px 0;}
-		@media(max-width:520px){
-			.ll-input{max-width:100%;font-size:28px;}
-			.ll-support-btn{width:100%;justify-content:center;gap:8px;}
-		}
-	</style>
+/* 匯款資訊卡片（比照聯絡信箱頁） */
+.ll-mailcard {
+  --ink: #1f2937;
+  --paper: #fffaf3;
+  --gold-bd: #8B5E24;
 
-<div class="ll-card">
-<h2 class="ll-h1">匯款資訊</h2>
+  color: var(--ink);
+  width: 100%;
+  max-width: 620px;
+  margin: 30px auto 70px;
+}
 
-<p class="ll-row">銀行：中國信託（代號 <strong>822</strong>）</p>
-<p class="ll-row">分行：南台南分行</p>
+.ll-mailcard .card {
+  background: var(--paper);
+  border: 2px solid var(--gold-bd);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.06);
+}
 
-<!-- 帳號（可點即全選） -->
-<input class="ll-input" value="137540141680" readonly="">
+.ll-mailcard .h1 {
+  font-size: 24px;
+  font-weight: 900;
+  margin: 0 0 10px;
+}
 
-<p class="ll-meta">👉 點一下上方帳號即可全選，然後長按複製</p>
+.ll-mailcard .input {
+  display: block;
+  margin: 12px auto;
+  font-size: 24px;
+  font-weight: 700;
+  color: #6a4dbc;
+  text-align: center;
+  border: 2px solid #ccc;
+  border-radius: 16px;
+  padding: 14px 18px;
+  background: #fafafa;
+  cursor: pointer;
+  max-width: 420px;
+  width: 100%;
+}
 
-<!-- 黑金客服按鈕（同長度比例） -->
-<a class="ll-support-btn" href="/pages/llcs/" target="_blank" rel="noopener">
-<span class="flash-gold">🎧 路易斯 LINE 客服</span>
-<span class="arrow">↗</span>
-</a>
+.ll-mailcard .input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 4px rgba(167,139,250,.18);
+  outline: none;
+}
 
-<!-- 提醒回報 -->
-<div class="ll-tip">
-<strong>匯款完成請回報：</strong>
-<ul>
-<li>匯款帳號後四碼</li>
-<li>收件 E-mail（用來寄送樂譜）</li>
-</ul>
-</div>
-</div>
+.ll-mailcard .meta {
+  margin: 6px 0 10px;
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* 複製帳號按鈕 */
+.copy-btn {
+  display: block;
+  margin: 12px auto 20px;
+  padding: 11px 25px;
+  background: #6a4dbc;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copy-btn:hover { background: #503b91; }
+
+/* 黑金 LINE 客服按鈕 */
+.support-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  background: linear-gradient(135deg,#111,#444);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(0,0,0,.25);
+  transition: transform .25s;
+  width: fit-content;
+  min-width: 220px;
+}
+
+.support-btn:hover {
+  transform: translateY(-2px);
+}
+
+.support-btn .arrow {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,.6);
+  color: #fff;
+  font-weight: 900;
+}
+
+.flash-gold {
+  background: linear-gradient(
+    90deg,#facc15,#fef3c7,#facc15
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s linear infinite;
+  font-size: 15.5px;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+@media (max-width: 520px) {
+  .ll-mailcard {
+    margin: 20px auto 50px;
+  }
+
+  .ll-mailcard .card {
+    padding: 18px 15px;
+  }
+
+  .ll-mailcard .input {
+    max-width: 100%;
+    font-size: 20px;
+  }
+
+  .support-btn {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+}
+</style>
+  <div class="card">
+
+    <h1 class="h1">匯款資訊</h1>
+
+    <p class="meta">中國信託（822）南台南分行</p>
+
+    <input
+      class="input"
+      id="bank-account"
+      type="text"
+      value="137540141680"
+      readonly
+      aria-label="匯款帳號"
+      onclick="this.select()"
+      onfocus="this.select()"
+    >
+
+    <p class="meta">
+      點擊上方帳號可選取文字，
+      也可以直接按下方按鈕複製。
+    </p>
+
+    <button
+      type="button"
+      class="copy-btn"
+      onclick="copyBankAccount(this)">
+      複製帳號
+    </button>
+
+    <p class="meta">
+      匯款完成後，請回報匯款帳號後四碼<br>
+      並提供收件 E-mail 以便寄送樂譜
+    </p>
+
+    <!-- 黑金 LINE 客服按鈕 -->
+    <a
+      class="support-btn"
+      href="https://lin.ee/aAgocM5"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      <span class="flash-gold">
+        🎧 路易斯 LINE 客服
+      </span>
+      <span class="arrow">↗</span>
+    </a>
+
+  </div>
 </section>
   </main>
 
@@ -745,6 +846,33 @@ function closeWeChat() {
 
 <script>
 document.getElementById("copyright-year").textContent = new Date().getFullYear();
+</script>
+
+<script>
+function copyBankAccount(btn) {
+  var text = "137540141680";
+  function done() {
+    var original = btn.textContent;
+    btn.textContent = "已複製";
+    setTimeout(function() { btn.textContent = original; }, 2000);
+  }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
 </script>
 
 </body>
