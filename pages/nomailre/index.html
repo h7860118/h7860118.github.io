@@ -52,8 +52,7 @@ button { font: inherit; }
   list-style: none;
 }
 
-.nav-list a,
-.nav-list summary {
+.nav-list a {
   display: block;
   padding: 9px 4px;
   font-size: 17px;
@@ -63,60 +62,63 @@ button { font: inherit; }
   white-space: nowrap;
 }
 
-.nav-list a:hover,
-.nav-list summary:hover {
-  color: #986b30;
-}
-
-.nav-list details { position: relative; }
-.nav-list summary { list-style: none; }
-
-.nav-list summary::-webkit-details-marker {
-  display: none;
-}
-
-.nav-list summary::after {
-  content: " ▾";
-  font-size: 13px;
-}
-
-.nav-list summary {
-  display: flex;
-  align-items: center;
-}
-
-.nav-list summary a {
-  display: inline-block;
-  padding: 0;
-}
-
-/* 導覽與頁尾連結顏色統一（已造訪不變色）、導覽下拉無框修正 */
+/* 導覽連結顏色統一（已造訪不變色） */
 .nav-list a:visited {
   color: #333;
-}
-
-.nav-list a:hover {
-  text-decoration: none;
 }
 
 .footer-links a:visited {
   color: #333;
 }
 
-.nav-list details {
-  border: none;
-  background: transparent;
-  padding: 0;
-  border-radius: 0;
-  box-shadow: none;
+/* 導覽 hover 變金色（高 specificity，避免被各頁內文全域樣式蓋掉） */
+.site-nav .nav-list a:hover {
+  color: #986b30;
+  text-decoration: none;
 }
 
-.nav-list details > summary {
-  font-weight: normal;
-  gap: 0;
+.site-nav .nav-list .has-dropdown:hover > a,
+.site-nav .nav-list .has-dropdown:focus-within > a,
+.site-nav .nav-list .has-dropdown.open > a,
+.site-nav .nav-list .nav-dropdown a:hover {
+  color: #986b30;
+}
+
+/* 導覽下拉：桌機 hover 展開，觸控／鍵盤點箭頭切換 */
+.nav-list .has-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-list .has-dropdown > a {
+  display: inline-block;
+}
+
+.nav-toggle {
+  background: none;
+  border: none;
+  margin: 0;
+  padding: 9px 4px 9px 0;
+  font-size: 13px;
+  line-height: 1;
+  color: #333;
+  cursor: pointer;
+}
+
+.site-nav .nav-list .nav-toggle:hover,
+.site-nav .nav-list .nav-toggle:focus-visible {
+  color: #986b30;
+}
+
+.nav-list .has-dropdown:hover .nav-dropdown,
+.nav-list .has-dropdown:focus-within .nav-dropdown,
+.nav-list .has-dropdown.open .nav-dropdown {
+  display: block;
 }
 
 .nav-dropdown {
+  display: none;
   position: absolute;
   top: 100%;
   left: 0;
@@ -127,6 +129,14 @@ button { font: inherit; }
   border: 1px solid #ddd;
   border-radius: 10px;
   box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+.nav-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
 }
 
 .nav-dropdown a,
@@ -426,8 +436,7 @@ summary:focus-visible {
     padding: 8px 4px;
   }
 
-  .nav-list a,
-  .nav-list summary {
+  .nav-list a {
     font-size: 14px;
   }
 
@@ -505,8 +514,7 @@ main{overflow-wrap:break-word}
       </li>
 
       <li>
-        <details>
-          <summary><a href="/pages/scoreservice/">製作樂譜服務</a></summary>
+        <div class="has-dropdown"><a href="/pages/scoreservice/">製作樂譜服務</a><button class="nav-toggle" type="button" aria-label="展開製作樂譜服務選單" aria-expanded="false">▾</button>
           <div class="nav-dropdown">
             <a href="/pages/pianorecommend/">
               LouisLiao Piano 推薦樂曲
@@ -515,7 +523,7 @@ main{overflow-wrap:break-word}
               LouisLiao Piano 客製化樂譜
             </a>
           </div>
-        </details>
+        </div>
       </li>
 
       <li>
@@ -525,12 +533,11 @@ main{overflow-wrap:break-word}
       </li>
 
       <li>
-        <details>
-          <summary><a href="https://www.mymusic5.com/zh-hant/h7860118" target="_blank" rel="noopener noreferrer">樂譜合作平台</a></summary>
+        <div class="has-dropdown"><a href="https://www.mymusic5.com/zh-hant/h7860118" target="_blank" rel="noopener noreferrer">樂譜合作平台</a><button class="nav-toggle" type="button" aria-label="展開樂譜合作平台選單" aria-expanded="false">▾</button>
           <div class="nav-dropdown">
             <a href="/pages/mymusicsheetpt/">mymusic5購買教學</a>
           </div>
-        </details>
+        </div>
       </li>
     </ul>
   </nav>
@@ -768,5 +775,30 @@ function closeWeChat() {
 document.getElementById("copyright-year").textContent = new Date().getFullYear();
 </script>
 
+<script>
+document.querySelectorAll('.nav-toggle').forEach(function (btn) {
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var item = btn.closest('.has-dropdown');
+    var wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.has-dropdown.open').forEach(function (el) {
+      el.classList.remove('open');
+      var b = el.querySelector('.nav-toggle');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+    if (!wasOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+document.addEventListener('click', function () {
+  document.querySelectorAll('.has-dropdown.open').forEach(function (el) {
+    el.classList.remove('open');
+    var b = el.querySelector('.nav-toggle');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  });
+});
+</script>
 </body>
 </html>
