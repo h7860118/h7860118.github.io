@@ -674,7 +674,7 @@ summary:focus-visible {
     </div>
 
     <div class="footer-copyright">
-      © 2026 LouisLiao Piano 鋼琴編曲
+      © <span id="copyright-year">2026</span> LouisLiao Piano 鋼琴編曲
     </div>
   </footer>
 
@@ -741,6 +741,10 @@ function openWeChat() {
 function closeWeChat() {
   document.getElementById("wechat-dialog").close();
 }
+</script>
+
+<script>
+document.getElementById("copyright-year").textContent = new Date().getFullYear();
 </script>
 
 </body>
