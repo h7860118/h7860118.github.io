@@ -91,6 +91,32 @@ button { font: inherit; }
   padding: 0;
 }
 
+/* 導覽與頁尾連結顏色統一（已造訪不變色）、導覽下拉無框修正 */
+.nav-list a:visited {
+  color: #333;
+}
+
+.nav-list a:hover {
+  text-decoration: none;
+}
+
+.footer-links a:visited {
+  color: #333;
+}
+
+.nav-list details {
+  border: none;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.nav-list details > summary {
+  font-weight: normal;
+  gap: 0;
+}
+
 .nav-dropdown {
   position: absolute;
   top: 100%;
