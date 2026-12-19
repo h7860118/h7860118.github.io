@@ -938,8 +938,8 @@ document.getElementById("copyright-year").textContent = new Date().getFullYear()
 <script>
 var ORDER_STAGES = ["已接單", "已收款", "製作中", "已完成", "已寄送", "已確認收到"];
 var ORDERS = [
-  // 註：此筆寄送時間 2026-12-19 為確認日，實際寄送日較早
-  { h: "c6cd83ed2697798e370a94da43c30947c57837fb220e67aa220453748271f85a", song: "門尼〈雨中雨〉", ver: "簡譜版", stage: 4, due: "2026-12-18", sent: "2026-12-19", mail: "" },
+  // 註：此筆實際寄送日較早未留存、事後補標已寄送，寄送時間留空不顯示
+  { h: "c6cd83ed2697798e370a94da43c30947c57837fb220e67aa220453748271f85a", song: "門尼〈雨中雨〉", ver: "簡譜版", stage: 4, due: "2026-12-18", sent: "", mail: "" },
   { h: "6ead767eaaba6c076263fa9504cf222acf7bd89699fde08387f6ba001c5ae849", song: "客製樂譜（簡譜版）", ver: "簡譜版", stage: 4, due: "2026-12-20", sent: "", mail: "" },
   { h: "44b886d9eab93941a374f776b00fb099edb2b292625c21a880d4954010358e23", song: "客製樂譜（單行簡譜）", ver: "單行簡譜", stage: 4, due: "2026-12-21", sent: "", mail: "" },
   { h: "858e4aea9f6c4d4944a66db333672a474c01d6470378256c9afec4d7a19ed353", song: "張惠妹〈不情之請〉", ver: "鋼琴伴奏版", stage: 4, due: "2026-12-22", sent: "", mail: "" },
@@ -961,6 +961,16 @@ function sha256Hex(text) {
       return ("0" + b.toString(16)).slice(-2);
     }).join("");
   });
+}
+
+function formatSent(s) {
+  var m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/.exec(s || "");
+  if (!m) return s;
+  var base = m[1] + "年" + Number(m[2]) + "月" + Number(m[3]) + "日";
+  if (m[4] != null) {
+    base += " " + ("0" + Number(m[4])).slice(-2) + ":" + m[5];
+  }
+  return base;
 }
 
 function el(tag, cls, text) {
@@ -996,7 +1006,7 @@ function renderOrder(o) {
 
   if (o.stage >= 4 && (o.sent || o.mail)) {
     var sent = el("div", "os-sent");
-    if (o.sent) sent.appendChild(el("p", null, "寄送時間：" + o.sent));
+    if (o.sent) sent.appendChild(el("p", null, "寄送時間：" + formatSent(o.sent)));
     if (o.mail) sent.appendChild(el("p", null, "寄送至 " + o.mail));
     sent.appendChild(el("p", null, "完成品已寄出，若信箱找不到，請先檢查垃圾信件匣。"));
     box.appendChild(sent);
