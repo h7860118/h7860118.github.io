@@ -66,7 +66,17 @@
     "s": 2,
     "due": "2026-12-20",
     "dueTime": null,
-    "shippedAt": "2026-12-20T09:15:41.000Z",
+    "shippedAt": "2026-12-20T09:15:41.370Z",
     "to": "sh***@gmail.com"
+  },
+  {
+    "h": "e4acde12a525593f3722fb7d91835c7b56bbf0d1c83e1b53a6fd0b4b901ee132",
+    "t": "測試曲目（自動同步驗證用）",
+    "v": "獨奏譜",
+    "s": 0,
+    "due": "2026-12-31",
+    "dueTime": null,
+    "shippedAt": null,
+    "to": null
   }
 ]
