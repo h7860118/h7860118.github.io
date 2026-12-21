@@ -986,13 +986,28 @@ function sha256Hex(text) {
 }
 
 function formatSent(s) {
-  var m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/.exec(s || "");
-  if (!m) return s;
-  var base = m[1] + "年" + Number(m[2]) + "月" + Number(m[3]) + "日";
-  if (m[4] != null) {
-    base += " " + ("0" + Number(m[4])).slice(-2) + ":" + m[5];
+  if (!s) return s;
+  var d = new Date(s);
+  if (isNaN(d.getTime())) return s;
+  if (!/[T ]\d{1,2}:\d{2}/.test(s)) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);
+    if (m) return m[1] + "年" + Number(m[2]) + "月" + Number(m[3]) + "日";
+    return s;
   }
-  return base;
+  var parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Taipei",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).formatToParts(d);
+  var p = {};
+  parts.forEach(function (part) { p[part.type] = part.value; });
+  var hour = p.hour === "24" ? "00" : p.hour;
+  return p.year + "年" + Number(p.month) + "月" + Number(p.day) + "日 " +
+    ("0" + hour).slice(-2) + ":" + ("0" + p.minute).slice(-2);
 }
 
 function el(tag, cls, text) {
