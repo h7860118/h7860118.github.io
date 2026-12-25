@@ -745,7 +745,7 @@
             const m = s.title.match(/^\s*(\d+)[\.、]/);
             const t = m ? versionTags[m[1]] : null;
             if (t && (t.simp || t.single || t.midi)) {
-              extraBadges = `<span class="extra-label">也有：</span>` +
+              extraBadges = '' +
                 (t.simp   ? `<span class="version-badge badge-extra-simp">簡譜版</span>` : '') +
                 (t.single ? `<span class="version-badge badge-extra-single">單行簡譜</span>` : '') +
                 (t.midi   ? `<span class="version-badge badge-extra-midi">MIDI</span>` : '');
