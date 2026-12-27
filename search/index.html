@@ -726,11 +726,11 @@ main{overflow-wrap:break-word}
 .songs-app .empty-state-box p { margin: 0 0 10px 0; font-size: 15px; }
 .songs-app .empty-tip-text { font-size: 13px; color: #b4441c; margin: 0 0 16px 0; font-weight: 500; }
 .songs-app .empty-contact-btn {
-  display: inline-flex; align-items: center; gap: 6px; background-color: #06C755; color: #ffffff;
-  text-decoration: none; padding: 10px 24px; border-radius: 999px; font-size: 14px; font-weight: 700;
-  box-shadow: 0 4px 12px rgba(6,199,85,0.2); transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg,#111,#444); color: #ffffff;
+  text-decoration: none; padding: 10px 24px; border-radius: 999px; font-size: 14px; font-weight: 800;
+  box-shadow: 0 6px 14px rgba(0,0,0,.25); transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.songs-app .empty-contact-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(6,199,85,0.3); }
+.songs-app .empty-contact-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(0,0,0,.35); }
 @media (max-width: 640px) {
   .songs-app { padding: 20px 14px 30px; }
   .songs-app .header-row { flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -1163,10 +1163,10 @@ document.addEventListener('click', function () {
 
         resultsEl.innerHTML = `
           <div class="empty-state-box">
-            <p>🔍 找不到符合「${kw}」的版本嗎？可能該曲目仍在編曲排程中。</p>
+            <p>🔍 找不到符合「${kw}」的版本嗎？可能該曲目尚未編製。想許願或推薦這首曲目，歡迎填寫推薦表單 🎶</p>
             ${hintHtml}
-            <a class="empty-contact-btn" href="https://lin.ee/aAgocM5" target="_blank" rel="noopener">
-              💬 點此聯絡 LINE 客服直接許願編曲
+            <a class="empty-contact-btn" href="/pages/pianorecommend/">
+              🎵 點此填寫推薦樂曲表單
             </a>
           </div>
         `;
