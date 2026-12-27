@@ -29,6 +29,62 @@ button { font: inherit; }
   padding: 0 20px;
 }
 
+/* 頂欄：曲目搜尋 */
+.site-topbar {
+  background: #f3e9d2;
+}
+
+.site-topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 7px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.topbar-search {
+  display: flex;
+  align-items: center;
+  width: 224px;
+  height: 34px;
+  padding: 0 8px 0 6px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(58, 42, 18, 0.16);
+}
+
+.topbar-search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.topbar-search input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: #333;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (max-width: 640px) {
+  .topbar-search {
+    width: 188px;
+  }
+}
+
 /* 品牌橫幅 */
 .site-banner {
   display: block;
@@ -702,6 +758,18 @@ main{overflow-wrap:break-word}
 </head>
 
 <body>
+<!-- 頂欄：曲目搜尋 -->
+<div class="site-topbar">
+  <div class="site-topbar-inner">
+    <form class="topbar-search" method="GET" action="/search/" role="search">
+      <button type="submit" aria-label="搜尋曲目">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+      </button>
+      <input type="search" name="q" placeholder="搜尋" aria-label="搜尋曲目" autocomplete="off">
+    </form>
+  </div>
+</div>
+
 <div class="site-container">
 
   <!-- 品牌橫幅 -->
