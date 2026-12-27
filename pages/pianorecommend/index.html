@@ -826,6 +826,95 @@ main{overflow-wrap:break-word}
 				font-size: 28px
 			}
 		}
+		/* ===== 推薦樂曲表單（全自製） ===== */
+		
+		#recommend-form {
+			scroll-margin-top: 16px;
+		}
+		
+		.rf-h2 {
+			margin: 28px 0 14px;font-size: 24px;font-weight: 900;color: #3a2a12;
+		}
+		
+		.rf-card {
+			background: #fffaf3;border: 2px solid #8B5E24;border-radius: 18px;padding: 24px 22px;box-shadow: 0 6px 16px rgba(0, 0, 0, .06);box-sizing: border-box;width: 100%;
+		}
+		
+		.rf-desc {
+			font-size: 15px;line-height: 1.85;margin: 0 0 6px;
+		}
+		
+		.rf-label {
+			display: block;font-weight: 800;color: #3a2a12;margin: 18px 0 8px;font-size: 16px;
+		}
+		
+		.rf-req {
+			color: #c0392b;
+		}
+		
+		.rf-input {
+			width: 100%;font-size: 17px;padding: 13px 14px;border: 2px solid #e0d3b8;border-radius: 12px;background: #fff;color: #1f2937;outline: none;box-sizing: border-box;font-family: inherit;
+		}
+		
+		.rf-input:focus {
+			border-color: #d9a441;box-shadow: 0 0 0 3px rgba(217, 164, 65, .25);
+		}
+		
+		.rf-radio-list {
+			display: flex;flex-direction: column;gap: 10px;
+		}
+		
+		.rf-radio-item {
+			display: flex;align-items: center;gap: 10px;background: #fff;border: 2px solid #e0d3b8;border-radius: 12px;padding: 13px 14px;font-size: 16px;cursor: pointer;line-height: 1.5;
+		}
+		
+		.rf-radio-item input {
+			accent-color: #986b30;width: 20px;height: 20px;flex: none;margin: 0;
+		}
+		
+		.rf-radio-item:has(input:checked) {
+			border-color: #986b30;background: #fdf6e9;font-weight: 700;
+		}
+		
+		.rf-hp {
+			position: absolute;left: -9999px;top: -9999px;width: 1px;height: 1px;overflow: hidden;opacity: 0;
+		}
+		
+		.rf-submit {
+			width: 100%;margin-top: 26px;border: 1px solid #986b30;cursor: pointer;background: linear-gradient(180deg, #d9a441, #a8742a);color: #fff;font-size: 19px;font-weight: 800;padding: 15px;border-radius: 14px;box-shadow: 0 4px 10px rgba(152, 107, 48, .25);font-family: inherit;
+		}
+		
+		.rf-submit:active {
+			transform: translateY(1px);
+		}
+		
+		.rf-submit:disabled {
+			opacity: .65;cursor: wait;
+		}
+		
+		.rf-error {
+			color: #c0392b;font-size: 15px;text-align: center;margin: 14px 0 0;line-height: 1.7;font-weight: 700;
+		}
+		
+		.rf-fine {
+			font-size: 13px;color: #6b7280;text-align: center;margin: 12px 0 0;line-height: 1.7;
+		}
+		
+		.rf-success {
+			display: none;text-align: center;padding: 16px 4px 6px;
+		}
+		
+		.rf-success-big {
+			font-size: 22px;font-weight: 900;color: #3a2a12;margin: 0 0 12px;
+		}
+		
+		.rf-success p {
+			line-height: 1.85;font-size: 15px;margin: 0 0 10px;
+		}
+		
+		.rf-summary {
+			background: #fff;border: 1px solid #e0d3b8;border-radius: 12px;padding: 12px 16px;text-align: left;font-size: 15px;line-height: 1.8;margin: 14px 0;
+		}
 
 	</style>
 
@@ -915,9 +1004,9 @@ main{overflow-wrap:break-word}
 </div>
 </div>
 
-<!-- 版型區下方 CTA：填寫推薦樂曲表單 -->
+<!-- 版型區下方 CTA：捲到本頁下方推薦表單 -->
 <div class="btn-row">
-<a class="btn-gold" href="https://forms.gle/6MBfjncvNcSFBqoVA" target="_blank">📝 填寫推薦樂曲表單</a>
+<a class="btn-gold" href="#recommend-form">📝 填寫推薦樂曲表單</a>
 </div>
 <!-- ===== 版型卡片結束，以下維持原內容 ===== -->
 
@@ -985,11 +1074,48 @@ main{overflow-wrap:break-word}
 <p class="qa-a">A：提供清晰的音檔或 YouTube 連結即可。</p>
 </div>
 
-<!-- 主要 CTA：填寫推薦樂曲表單（金色） -->
-<p class="cta-note">填完表單後，請再到 <span class="em">LINE 客服</span> 留下您的 <span class="em">Email</span>，兩邊對得上才算完成推薦。</p>
-<div class="btn-row">
-<a class="btn-gold" href="https://forms.gle/6MBfjncvNcSFBqoVA" target="_blank">📝 填寫推薦樂曲表單</a>
+<!-- 推薦樂曲表單（全自製）：送出至 Apps Script 接收程式 -->
+<section id="recommend-form">
+<h2 class="rf-h2">填寫推薦樂曲表單</h2>
+<div class="rf-card">
+<form id="recForm">
+<p class="rf-desc">推薦樂曲是 <span class="em">LINE 客服會員</span> 的專屬優惠。填完這張表單後，請再到 <span class="em">LINE 客服</span> 留下同一組 <span class="em">Email</span>，兩邊對得上才算完成推薦。推薦曲目僅供參考，<span class="em">不保證製作</span>，也請勿私訊詢問進度，謝謝。</p>
+
+<label class="rf-label" for="rf-title">演唱曲名 <span class="rf-req">*</span></label>
+<input class="rf-input" type="text" id="rf-title" name="title" placeholder="例如：周杰倫 稻香" required>
+
+<label class="rf-label" for="rf-link">樂曲連結（YouTube） <span class="rf-req">*</span></label>
+<input class="rf-input" type="url" id="rf-link" name="link" placeholder="https://youtu.be/…" required>
+
+<span class="rf-label" id="rf-format-label">推薦樂譜版型 <span class="rf-req">*</span></span>
+<div class="rf-radio-list" role="radiogroup" aria-labelledby="rf-format-label">
+<label class="rf-radio-item"><input type="radio" name="format" value="鋼琴原調獨奏樂譜（附上歌詞+和弦）初級樂譜" required> 鋼琴原調獨奏樂譜（附上歌詞+和弦）初級樂譜</label>
+<label class="rf-radio-item"><input type="radio" name="format" value="簡譜版（雙手數字樂譜）初級樂譜"> 簡譜版（雙手數字樂譜）初級樂譜</label>
+<label class="rf-radio-item"><input type="radio" name="format" value="單行簡譜（旋律數字樂譜）"> 單行簡譜（旋律數字樂譜）</label>
 </div>
+
+<label class="rf-label" for="rf-name">您的稱呼 <span class="rf-req">*</span></label>
+<input class="rf-input" type="text" id="rf-name" name="name" placeholder="例如：小明" required>
+
+<label class="rf-label" for="rf-mail">您的 E-Mail <span class="rf-req">*</span></label>
+<input class="rf-input" type="email" id="rf-mail" name="email" placeholder="you@example.com" required>
+
+<div class="rf-hp" aria-hidden="true">
+<label>請勿填寫此欄位<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+</div>
+
+<button type="submit" class="rf-submit" id="rfSubmit">送出推薦</button>
+<p class="rf-error" id="rfError" hidden>送出失敗，請稍後再試，或改用 LINE 客服聯繫。</p>
+<p class="rf-fine">送出即代表您了解：推薦不保證製作，完成後的樂譜仍需付費購買。</p>
+</form>
+
+<div class="rf-success" id="rfSuccess">
+<p class="rf-success-big">✅ 已收到您的推薦，謝謝！</p>
+<div class="rf-summary" id="rfSummary"></div>
+<p>提醒您：請再到 <span class="em">LINE 客服</span> 留下您的 <span class="em">Email</span>，兩邊對得上才算完成推薦。<br>推薦曲目僅供參考，不一定會安排製作，也請勿私訊詢問進度，謝謝您的體諒 🙏</p>
+</div>
+</div>
+</section>
 
 </div>
 </div>
@@ -1204,6 +1330,53 @@ document.addEventListener('click', function () {
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && box.classList.contains("ll-open")) closeLightbox();
+  });
+})();
+</script>
+<script>
+(function () {
+  // 待換成 Apps Script 接收程式網址（部署完成後由主聊天室提供）
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzVxjn8hasYOJ-vNilYuV7tk4TCn3AHMy8S3Vnry9XwHN2A5OwlP0LDtTn6t9_Czr58/exec';
+  var form = document.getElementById('recForm');
+  if (!form) return;
+  var btn = document.getElementById('rfSubmit');
+  var errBox = document.getElementById('rfError');
+  function esc(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var fmt = form.querySelector('input[name="format"]:checked');
+    var data = new URLSearchParams();
+    data.append('title', document.getElementById('rf-title').value);
+    data.append('link', document.getElementById('rf-link').value);
+    data.append('format', fmt ? fmt.value : '');
+    data.append('name', document.getElementById('rf-name').value);
+    data.append('email', document.getElementById('rf-mail').value);
+    data.append('website', form.querySelector('input[name="website"]').value);
+    btn.disabled = true;
+    btn.textContent = '送出中…';
+    errBox.hidden = true;
+    fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
+      .then(function () {
+        document.getElementById('rfSummary').innerHTML =
+          '演唱曲名：' + esc(document.getElementById('rf-title').value) + '<br>' +
+          '推薦版型：' + esc(fmt ? fmt.value : '') + '<br>' +
+          '稱呼：' + esc(document.getElementById('rf-name').value) + '<br>' +
+          'E-Mail：' + esc(document.getElementById('rf-mail').value);
+        form.style.display = 'none';
+        var box = document.getElementById('rfSuccess');
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function () {
+        errBox.hidden = false;
+        btn.disabled = false;
+        btn.textContent = '送出推薦';
+      });
   });
 })();
 </script>
