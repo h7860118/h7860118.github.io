@@ -690,6 +690,26 @@ main{overflow-wrap:break-word}
 		.btn-gold:active {
 			transform: scale(.98);
 		}
+
+		.btn-line {
+			background: #06C755;border: 1px solid #05a847;
+		}
+		
+		.em {
+			color: #986b30;font-weight: 800;
+		}
+		
+		.chk {
+			color: #986b30;font-weight: 900;
+		}
+		
+		.shared-note {
+			font-size: 14px;color: #6b7280;margin: 0 0 10px;
+		}
+		
+		.cta-note {
+			text-align: center;font-size: 15px;margin: 22px 0 0;line-height: 1.8;
+		}
 		
 		.btn-row {
 			display: flex;justify-content: center;margin: 18px 0;
@@ -697,7 +717,7 @@ main{overflow-wrap:break-word}
 		/* ===== 黃色提示框（三勾勾） ===== */
 		
 		.tips {
-			margin: 16px 0;padding: 16px 20px;border-radius: 14px;background: #fffbeb;border: 1px solid #fde68a;
+			margin: 16px 0;padding: 16px 20px;border-radius: 14px;background: #fffaf3;border: 1px solid #d9a441;
 		}
 		
 		.tips p {
@@ -710,7 +730,7 @@ main{overflow-wrap:break-word}
 		}
 		
 		.qa-q {
-			color: #b45309;font-weight: 800;margin: 0 0 6px;
+			color: #986b30;font-weight: 800;margin: 0 0 6px;
 		}
 		
 		.qa-a {
@@ -718,12 +738,12 @@ main{overflow-wrap:break-word}
 		}
 		
 		.qa-title {
-			margin: 28px 0 14px;font-size: 24px;font-weight: 900;color: #047857;
+			margin: 28px 0 14px;font-size: 24px;font-weight: 900;color: #3a2a12;
 		}
 		/* ===== 版型卡片（新） ===== */
 		
 		.sec-h2 {
-			margin: 20px 0 10px;font-size: 24px;font-weight: 800;color: #374151;
+			margin: 20px 0 10px;font-size: 24px;font-weight: 800;color: #3a2a12;
 		}
 		
 		.score-grid {
@@ -753,7 +773,7 @@ main{overflow-wrap:break-word}
 		}
 		
 		.score-badge {
-			margin-left: auto;font-size: 12px;font-weight: 800;border-radius: 999px;padding: 4px 10px;border: 1px solid #cbd5e1;color: #334155;background: #F8FAFC;
+			margin-left: auto;font-size: 12px;font-weight: 800;border-radius: 999px;padding: 4px 10px;border: 1px solid #d9a441;color: #986b30;background: #fffaf3;
 		}
 		
 		.score-desc {
@@ -781,7 +801,7 @@ main{overflow-wrap:break-word}
 		}
 		
 		.btn-ghost {
-			background: #fff;border: 2px solid #2563EB;color: #2563EB;
+			background: #fff;border: 2px solid #986b30;color: #986b30;
 		}
 		
 		.btn:visited {
@@ -809,29 +829,31 @@ main{overflow-wrap:break-word}
 <!-- 前言 -->
 
 <p style="margin:0 0 12px;">
-推薦樂曲是提供 <b style="color:#5B2C6F;">路易斯 Line 客服會員</b> 的特別服務。使用前請先加入會員，並在 Line 私訊您的 <strong>Email</strong> 方便通知。
+推薦樂曲是提供 <span class="em">路易斯 Line 客服會員</span> 的特別服務。
 </p>
 
 <!-- 三個勾勾提醒 -->
 <div class="tips">
 
-<p>✔ 請先加入 <strong>路易斯 Line 客服會員</strong>，並於 Line 私訊您的 <strong>Email</strong>。</p>
+<p><span class="chk">✔</span> 請先加入 <strong>路易斯 Line 客服會員</strong>，並於 Line 私訊您的 <strong>Email</strong>。</p>
 
-<p>✔ 您推薦的樂曲將由我 <b style="color:#C53030;">不收製作費</b> 編成樂譜；但完成後的樂譜需付費購買。</p>
+<p><span class="chk">✔</span> 您推薦的樂曲將由我 <span class="em">不收製作費</span> 編成樂譜；但完成後的樂譜需付費購買。</p>
 
-<p>✔ 前提：<b style="color:#C53030;">不急著需要樂譜</b>。若有急件，請改用
-<a href="/pages/pianocustscore/" target="_blank" style="font-weight:800;">付費客製化樂譜</a>。
+<p><span class="chk">✔</span> 前提：<span class="em">不急著需要樂譜</span>。若有急件，請改用
+<a href="/pages/pianocustscore/" target="_blank" style="font-weight:800;color:#986b30;text-decoration:underline;text-underline-offset:3px;">付費客製化樂譜</a>。
 </p>
 </div>
 
 <!-- 加入會員按鈕 -->
 <div class="btn-row">
-<a class="btn-gold" href="https://lin.ee/aAgocM5" target="_blank">✅ 點擊加入會員</a>
+<a class="btn-gold btn-line" href="https://lin.ee/aAgocM5" target="_blank">✅ 點擊加入會員</a>
 </div>
 
 <!-- ===== 本服務支援的版型（卡片版） ===== -->
 
 <h2 class="sec-h2">本服務支援的版型：</h2>
+
+<p class="shared-note">※ 三種版型出自同一編曲，示範演奏為同一支影片。</p>
 
 <div class="score-grid">
 <!-- 鋼琴原調獨奏樂譜 -->
@@ -844,7 +866,7 @@ main{overflow-wrap:break-word}
 
 <p class="score-desc">保留原曲調性與歌詞、和弦；編排親切，適合一般大眾彈奏。</p>
 <div class="actions">
-<a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-卡農獨奏譜.png">📖 樂譜首頁預覽 ↗</a>
+<a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-卡農獨奏譜.png">📖 樂譜首頁預覽</a>
 <a class="btn btn-ghost" href="https://youtu.be/l5HpBQfIZJU" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
 </div>
 </div>
@@ -859,7 +881,7 @@ main{overflow-wrap:break-word}
 
 <p class="score-desc">以數字譜記錄雙手，適合偏好簡譜、想快速上手的學習者。</p>
 <div class="actions">
-<a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-卡農簡譜版.png">📖 樂譜首頁預覽 ↗</a>
+<a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-卡農簡譜版.png">📖 樂譜首頁預覽</a>
 </div>
 </div>
 
@@ -873,9 +895,14 @@ main{overflow-wrap:break-word}
 
 <p class="score-desc">只寫主旋律（可加歌詞/和弦），用最精簡的方式掌握旋律走向。</p>
 <div class="actions">
-<a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-單行簡譜範例-生日快樂歌.png">📖 樂譜首頁預覽 ↗</a>
+<a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-單行簡譜範例-生日快樂歌.png">📖 樂譜首頁預覽</a>
 </div>
 </div>
+</div>
+
+<!-- 版型區下方 CTA：填寫推薦樂曲表單 -->
+<div class="btn-row">
+<a class="btn-gold" href="https://forms.gle/6MBfjncvNcSFBqoVA" target="_blank">📝 填寫推薦樂曲表單</a>
 </div>
 <!-- ===== 版型卡片結束，以下維持原內容 ===== -->
 
@@ -889,6 +916,14 @@ main{overflow-wrap:break-word}
 <p class="qa-q">Q：為什麼要先加入會員？</p>
 
 <p class="qa-a">A：為了避免濫用並方便通知，必須加入會員並私訊 Email，才能順利聯絡與發送成品資訊。</p>
+</div>
+
+<div class="qa-card">
+
+<p class="qa-q">Q：大約多久完成？</p>
+
+<p class="qa-a">A：目前推薦曲目僅作為參考，不一定會安排製作喔🙏 也請不要私訊詢問完成時間～
+</p>
 </div>
 
 <div class="qa-card">
@@ -923,14 +958,6 @@ main{overflow-wrap:break-word}
 
 <div class="qa-card">
 
-<p class="qa-q">Q：大約多久完成？</p>
-
-<p class="qa-a">A：目前推薦曲目僅作為參考，不一定會安排製作喔🙏 也請不要私訊詢問完成時間～
-</p>
-</div>
-
-<div class="qa-card">
-
 <p class="qa-q">Q：完成的樂譜需要收費嗎？</p>
 
 <p class="qa-a">A：需要。推薦僅免製作費，完成的樂譜仍需付費購買。</p>
@@ -944,6 +971,7 @@ main{overflow-wrap:break-word}
 </div>
 
 <!-- 主要 CTA：填寫推薦樂曲表單（金色） -->
+<p class="cta-note">填完表單後，請再到 <span class="em">LINE 客服</span> 留下您的 <span class="em">Email</span>，兩邊對得上才算完成推薦。</p>
 <div class="btn-row">
 <a class="btn-gold" href="https://forms.gle/6MBfjncvNcSFBqoVA" target="_blank">📝 填寫推薦樂曲表單</a>
 </div>
