@@ -928,7 +928,7 @@ main{overflow-wrap:break-word}
 
 <p class="score-desc">保留原曲調性與歌詞、和弦；編排親切，適合一般大眾彈奏。</p>
 <div class="actions">
-<a class="btn btn-gold-sm" href="/images/預覽-卡農獨奏譜.png" target="_blank" rel="noopener">📖 樂譜首頁預覽 ↗</a>
+<a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-卡農獨奏譜.png">📖 樂譜首頁預覽 ↗</a>
 <a class="btn btn-ghost" href="https://youtu.be/l5HpBQfIZJU" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
 </div>
 <a class="pill-quote" href="#piano-original">報價</a>
@@ -941,7 +941,7 @@ main{overflow-wrap:break-word}
 <div class="score-badge">初級</div></div>
 
 <p class="score-desc">以數字譜記錄雙手，適合偏好簡譜、想快速上手的學習者。</p>
-<div class="actions"><a class="btn btn-gold-sm" href="/images/預覽-卡農簡譜版.png" target="_blank" rel="noopener">📖 樂譜首頁預覽 ↗</a></div>
+<div class="actions"><a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-卡農簡譜版.png">📖 樂譜首頁預覽 ↗</a></div>
 <a class="pill-quote" href="#jianpu">報價</a>
 </div>
 
@@ -952,7 +952,7 @@ main{overflow-wrap:break-word}
 <div class="score-badge">初級</div></div>
 
 <p class="score-desc">只寫主旋律（可加歌詞／和弦），用最精簡的方式掌握旋律走向。</p>
-<div class="actions"><a class="btn btn-gold-sm" href="/images/預覽-單行簡譜範例-生日快樂歌.png" target="_blank" rel="noopener">📖 樂譜首頁預覽 ↗</a></div>
+<div class="actions"><a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-單行簡譜範例-生日快樂歌.png">📖 樂譜首頁預覽 ↗</a></div>
 <a class="pill-quote" href="#melody-only">報價</a>
 </div>
 
@@ -964,7 +964,7 @@ main{overflow-wrap:break-word}
 
 <p class="score-desc">增加和聲與伴奏細節，適合有基礎、想提升手感與層次的彈奏者。</p>
 <div class="actions">
-<a class="btn btn-gold-sm" href="/images/預覽-祂看顧麻雀鋼琴版.png" target="_blank" rel="noopener">📖 樂譜首頁預覽 ↗</a>
+<a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-祂看顧麻雀鋼琴版.png">📖 樂譜首頁預覽 ↗</a>
 <a class="btn btn-ghost" href="https://youtu.be/fmrKLsjkE6c" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
 </div>
 <a class="pill-quote" href="#piano-mid">報價</a>
@@ -978,7 +978,7 @@ main{overflow-wrap:break-word}
 
 <p class="score-desc">為演唱或樂器主旋律設計的伴奏配置，編曲實用、層次清楚。</p>
 <div class="actions">
-<a class="btn btn-gold-sm" href="/images/預覽-生日快樂歌伴奏版.png" target="_blank" rel="noopener">📖 樂譜首頁預覽 ↗</a>
+<a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-生日快樂歌伴奏版.png">📖 樂譜首頁預覽 ↗</a>
 <a class="btn btn-ghost" href="https://youtu.be/A3ZiGn9wNtE" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
 </div>
 <a class="pill-quote" href="#accomp-3">報價</a>
@@ -992,7 +992,7 @@ main{overflow-wrap:break-word}
 
 <p class="score-desc">加入華麗技巧與進階和聲，適合舞台演出或想挑戰高難度的你。</p>
 <div class="actions">
-<a class="btn btn-gold-sm" href="/images/預覽-鋼琴伴奏.jpeg" target="_blank" rel="noopener">📖 樂譜首頁預覽 ↗</a>
+<a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-鋼琴伴奏.jpeg">📖 樂譜首頁預覽 ↗</a>
 <a class="btn btn-ghost" href="https://youtu.be/ZtGcUBZSE1c" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
 </div>
 <a class="pill-quote" href="#piano-pro">報價</a>
@@ -1405,6 +1405,48 @@ document.addEventListener('click', function () {
     if (b) b.setAttribute('aria-expanded', 'false');
   });
 });
+</script>
+
+<style>
+.ll-lightbox{position:fixed;inset:0;z-index:10050;background:rgba(24,16,4,.9);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:56px 12px 32px;box-sizing:border-box}
+.ll-lightbox.ll-open{display:block}
+.ll-lightbox img{display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.ll-lightbox-close{position:fixed;top:12px;right:14px;z-index:10051;width:46px;height:46px;border:none;border-radius:50%;background:linear-gradient(180deg,#d9a441,#a8742a);color:#fff;font-size:22px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:0}
+</style>
+<div class="ll-lightbox" id="ll-lightbox" role="dialog" aria-modal="true" aria-label="樂譜首頁預覽">
+<button type="button" class="ll-lightbox-close" id="ll-lightbox-close" aria-label="關閉預覽">✕</button>
+<img id="ll-lightbox-img" alt="樂譜首頁預覽">
+</div>
+<script>
+(function () {
+  var box = document.getElementById("ll-lightbox");
+  var img = document.getElementById("ll-lightbox-img");
+  var closeBtn = document.getElementById("ll-lightbox-close");
+  function openLightbox(src) {
+    img.src = src;
+    box.classList.add("ll-open");
+    document.body.style.overflow = "hidden";
+    box.scrollTop = 0;
+  }
+  function closeLightbox() {
+    box.classList.remove("ll-open");
+    img.removeAttribute("src");
+    document.body.style.overflow = "";
+  }
+  document.querySelectorAll("a.ll-preview-link").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      openLightbox(link.getAttribute("href"));
+    });
+  });
+  closeBtn.addEventListener("click", closeLightbox);
+  box.addEventListener("click", function (e) {
+    if (e.target === box) closeLightbox();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && box.classList.contains("ll-open")) closeLightbox();
+  });
+})();
 </script>
 </body>
 </html>

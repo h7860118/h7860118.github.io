@@ -710,7 +710,7 @@ main{overflow-wrap:break-word}
 </p>
 
 <p style="margin:0 0 6px;">範例請參考👇</p>
-<a class="preview" href="/images/預覽-卡農簡譜版.png" target="_blank" rel="noopener">
+<a class="ll-preview-link preview" href="/images/預覽-卡農簡譜版.png">
 <img src="/images/預覽-卡農簡譜版.png" alt="簡譜版 首頁預覽">
 <span>樂譜首頁預覽（點我放大）</span>
 </a>
@@ -748,7 +748,7 @@ main{overflow-wrap:break-word}
 <p class="q-gold">Ｑ：要如何知道我還剩幾首額度？</p>
 <p class="a-txt">Ａ：請透過 
 <a href="/pages/llcs/" target="_blank" class="qa-btn">🎧 路易斯 LINE 客服 ↗</a> 查詢，會保留對話與圖片記錄。參考 
-<a href="/images/訂閱額度查詢附圖.png" target="_blank" style="font-weight:700;text-decoration:underline;color:#B87333;">附圖</a>。
+<a class="ll-preview-link" href="/images/訂閱額度查詢附圖.png" style="font-weight:700;text-decoration:underline;color:#B87333;">附圖</a>。
 </p>
 </div>
 
@@ -946,6 +946,48 @@ document.addEventListener('click', function () {
     if (b) b.setAttribute('aria-expanded', 'false');
   });
 });
+</script>
+
+<style>
+.ll-lightbox{position:fixed;inset:0;z-index:10050;background:rgba(24,16,4,.9);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:56px 12px 32px;box-sizing:border-box}
+.ll-lightbox.ll-open{display:block}
+.ll-lightbox img{display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.ll-lightbox-close{position:fixed;top:12px;right:14px;z-index:10051;width:46px;height:46px;border:none;border-radius:50%;background:linear-gradient(180deg,#d9a441,#a8742a);color:#fff;font-size:22px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:0}
+</style>
+<div class="ll-lightbox" id="ll-lightbox" role="dialog" aria-modal="true" aria-label="樂譜首頁預覽">
+<button type="button" class="ll-lightbox-close" id="ll-lightbox-close" aria-label="關閉預覽">✕</button>
+<img id="ll-lightbox-img" alt="樂譜首頁預覽">
+</div>
+<script>
+(function () {
+  var box = document.getElementById("ll-lightbox");
+  var img = document.getElementById("ll-lightbox-img");
+  var closeBtn = document.getElementById("ll-lightbox-close");
+  function openLightbox(src) {
+    img.src = src;
+    box.classList.add("ll-open");
+    document.body.style.overflow = "hidden";
+    box.scrollTop = 0;
+  }
+  function closeLightbox() {
+    box.classList.remove("ll-open");
+    img.removeAttribute("src");
+    document.body.style.overflow = "";
+  }
+  document.querySelectorAll("a.ll-preview-link").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      openLightbox(link.getAttribute("href"));
+    });
+  });
+  closeBtn.addEventListener("click", closeLightbox);
+  box.addEventListener("click", function (e) {
+    if (e.target === box) closeLightbox();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && box.classList.contains("ll-open")) closeLightbox();
+  });
+})();
 </script>
 </body>
 </html>

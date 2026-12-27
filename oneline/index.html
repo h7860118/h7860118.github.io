@@ -796,7 +796,7 @@ main{overflow-wrap:break-word}
 <p>單行簡譜是用數字紀錄右手旋律的樂譜（首調記譜），並標示和弦與歌詞（限中文）。</p>
 
 <p>範例請參考 👉
-<a href="/images/預覽-單行簡譜範例-生日快樂歌.png" target="_blank" rel="noopener">樂譜首頁預覽</a>
+<a class="ll-preview-link" href="/images/預覽-單行簡譜範例-生日快樂歌.png">樂譜首頁預覽</a>
 </p>
 
 <p>如您需要此種格式的樂譜，目前採 <strong>贊助方式</strong>，贊助成功後才會開始製作（<span class="alert">限定頻道上有上架過的樂曲</span>），完成後寄至指定信箱。</p>
@@ -1016,6 +1016,48 @@ document.addEventListener('click', function () {
     if (b) b.setAttribute('aria-expanded', 'false');
   });
 });
+</script>
+
+<style>
+.ll-lightbox{position:fixed;inset:0;z-index:10050;background:rgba(24,16,4,.9);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:56px 12px 32px;box-sizing:border-box}
+.ll-lightbox.ll-open{display:block}
+.ll-lightbox img{display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.ll-lightbox-close{position:fixed;top:12px;right:14px;z-index:10051;width:46px;height:46px;border:none;border-radius:50%;background:linear-gradient(180deg,#d9a441,#a8742a);color:#fff;font-size:22px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:0}
+</style>
+<div class="ll-lightbox" id="ll-lightbox" role="dialog" aria-modal="true" aria-label="樂譜首頁預覽">
+<button type="button" class="ll-lightbox-close" id="ll-lightbox-close" aria-label="關閉預覽">✕</button>
+<img id="ll-lightbox-img" alt="樂譜首頁預覽">
+</div>
+<script>
+(function () {
+  var box = document.getElementById("ll-lightbox");
+  var img = document.getElementById("ll-lightbox-img");
+  var closeBtn = document.getElementById("ll-lightbox-close");
+  function openLightbox(src) {
+    img.src = src;
+    box.classList.add("ll-open");
+    document.body.style.overflow = "hidden";
+    box.scrollTop = 0;
+  }
+  function closeLightbox() {
+    box.classList.remove("ll-open");
+    img.removeAttribute("src");
+    document.body.style.overflow = "";
+  }
+  document.querySelectorAll("a.ll-preview-link").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      openLightbox(link.getAttribute("href"));
+    });
+  });
+  closeBtn.addEventListener("click", closeLightbox);
+  box.addEventListener("click", function (e) {
+    if (e.target === box) closeLightbox();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && box.classList.contains("ll-open")) closeLightbox();
+  });
+})();
 </script>
 </body>
 </html>
