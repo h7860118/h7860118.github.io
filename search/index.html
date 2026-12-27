@@ -746,6 +746,10 @@ main{overflow-wrap:break-word}
 .songs-app .search-btn:hover { filter: brightness(1.07); }
 .songs-app .tip { font-size: 13px; color: #7a6a52; margin-bottom: 18px; }
 .songs-app .status { font-size: 14px; color: #7a6a52; margin-top: 8px; }
+.songs-app .newest-section { margin-top: 26px; }
+.songs-app .newest-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.songs-app .newest-head h2 { font-size: 19px; font-weight: 800; color: #3a2a12; margin: 0; white-space: nowrap; }
+.songs-app .newest-head .newest-line { flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #d9a441, rgba(217,164,65,0)); }
 .songs-app .skeleton-loader { display: none; flex-direction: column; gap: 14px; margin-top: 16px; }
 .songs-app .skeleton-card { background: #ffffff; border-radius: 14px; padding: 18px; border: 1px solid #eadfc6; }
 .songs-app .skeleton-line {
@@ -916,6 +920,14 @@ main{overflow-wrap:break-word}
       </div>
 
       <div id="status" class="status">目前載入中…</div>
+
+      <div id="newestSection" class="newest-section" style="display:none">
+        <div class="newest-head">
+          <h2>🆕 最新上架</h2>
+          <div class="newest-line"></div>
+        </div>
+        <div id="newestList"></div>
+      </div>
 
       <div id="skeletonLoader" class="skeleton-loader">
         <div class="skeleton-card"><div class="skeleton-line skeleton-title"></div><div class="skeleton-line skeleton-btn"></div></div>
@@ -1126,6 +1138,9 @@ document.addEventListener('click', function () {
     const searchEl   = document.getElementById("keyword");
     const clearBtnEl = document.getElementById("clearBtn");
     const skeletonEl = document.getElementById("skeletonLoader");
+    const newestEl     = document.getElementById("newestSection");
+    const newestListEl = document.getElementById("newestList");
+    let newestShown = false;
 
     // 頂欄搜尋帶入的關鍵字（網址 ?q=）：不等資料載入完成，初始化就先填入並顯示搜尋中
     const initialQuery = (new URLSearchParams(location.search).get("q") || "").trim();
@@ -1222,10 +1237,13 @@ document.addEventListener('click', function () {
       toggleClearButton();
       
       if (!rawQuery) {
-        statusEl.textContent = "";
+        statusEl.textContent = `目前共有 ${songs.length.toLocaleString('en-US')} 首歌曲提供搜尋`;
         resultsEl.innerHTML = "";
+        renderNewest();
         return;
       }
+
+      hideNewest();
 
       const queryTerms = rawQuery.toLowerCase().split(/\s+/).filter(t => t.length > 0);
 
@@ -1246,6 +1264,86 @@ document.addEventListener('click', function () {
           render(list, rawQuery);
         }, 200);
       }
+    }
+
+    // 單張曲目卡片（搜尋結果與「最新上架」共用同一套渲染）
+    function songCardHtml(s) {
+      // 精準多版本五彩識別標籤與優先級判定優化
+      let badgeHtml = '';
+      if (s.title.includes("聽編樂譜") || s.title.includes("聽編")) {
+        badgeHtml = `<span class="version-badge badge-transcription">聽編樂譜</span>`;
+      } else if (s.title.includes("短曲")) {
+        badgeHtml = `<span class="version-badge badge-short-piece">鋼琴短曲</span>`;
+      } else if (s.title.includes("首調") || s.title.includes("簡易")) {
+        badgeHtml = `<span class="version-badge badge-easy-numbered">鋼琴首調簡易</span>`;
+      } else if (s.title.includes("伴奏")) {
+        badgeHtml = `<span class="version-badge badge-accompaniment">鋼琴伴奏</span>`;
+      } else if (s.title.includes("三重奏")) {
+        badgeHtml = `<span class="version-badge badge-trio">鋼琴三重奏</span>`;
+      } else if (s.title.includes("小提琴")) {
+        badgeHtml = `<span class="version-badge badge-violin">小提琴與鋼琴</span>`;
+      } else if (s.title.includes("演奏版")) {
+        badgeHtml = `<span class="version-badge badge-piano-play">鋼琴演奏</span>`;
+      } else if (s.title.includes("鋼琴版")) {
+        // 精準修正：含有「鋼琴版」關鍵字的曲目，使用粉色框框，名稱依然是「鋼琴版」
+        badgeHtml = `<span class="version-badge badge-piano-solo">鋼琴版</span>`;
+      } else {
+        // 單純無特定後綴關鍵字的其餘普通曲目，維持綠色框框的「鋼琴獨奏」
+        badgeHtml = `<span class="version-badge badge-solo">鋼琴獨奏</span>`;
+      }
+
+      // 其他版本標籤：獨奏譜表用編號對照；聽編樂譜表用歌名備援對照（落單版本）
+      let extraBadges = '';
+      if (s.sourceIdx === 0) {
+        const m = s.title.match(/^\s*(\d+)[\.、]/);
+        extraBadges = badgesFromFlags(m ? versionTags[m[1]] : null);
+      } else if (s.sourceIdx === 6) {
+        extraBadges = badgesFromFlags(findOrphanFlags(s.title));
+      }
+
+      return `
+        <div class="card">
+          <div class="song-title-wrap">
+            ${badgeHtml}
+            ${extraBadges}
+            <div class="song-title">${s.title}</div>
+          </div>
+          <div class="links">
+            ${s.youtubeUrl ? `<a class="link-demo" href="${s.youtubeUrl}" target="_blank">🎬 示範演奏</a>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    // 最新上架：獨奏譜（sourceIdx 0）中編號最大的 5 首
+    function getNewestSongs() {
+      return songs
+        .filter(s => s.sourceIdx === 0)
+        .map(s => {
+          const m = s.title.match(/^\s*(\d+)[\.、]/);
+          return { song: s, num: m ? parseInt(m[1], 10) : -1 };
+        })
+        .filter(x => x.num > 0)
+        .sort((a, b) => b.num - a.num)
+        .slice(0, 5)
+        .map(x => x.song);
+    }
+
+    function renderNewest() {
+      const newest = getNewestSongs();
+      if (!newest.length) {
+        newestEl.style.display = "none";
+        newestShown = false;
+        return;
+      }
+      newestListEl.innerHTML = newest.map(songCardHtml).join("");
+      newestEl.style.display = "";
+      newestShown = true;
+    }
+
+    function hideNewest() {
+      newestEl.style.display = "none";
+      newestShown = false;
     }
 
     function render(list, kw) {
@@ -1274,53 +1372,7 @@ document.addEventListener('click', function () {
       statusEl.textContent = "";
       resultsEl.innerHTML =
         `<div class="result-count">找到 ${list.length} 筆符合「${kw}」的結果：</div>` +
-        list.map(s => {
-          // 精準多版本五彩識別標籤與優先級判定優化
-          let badgeHtml = '';
-          if (s.title.includes("聽編樂譜") || s.title.includes("聽編")) {
-            badgeHtml = `<span class="version-badge badge-transcription">聽編樂譜</span>`;
-          } else if (s.title.includes("短曲")) {
-            badgeHtml = `<span class="version-badge badge-short-piece">鋼琴短曲</span>`;
-          } else if (s.title.includes("首調") || s.title.includes("簡易")) {
-            badgeHtml = `<span class="version-badge badge-easy-numbered">鋼琴首調簡易</span>`;
-          } else if (s.title.includes("伴奏")) {
-            badgeHtml = `<span class="version-badge badge-accompaniment">鋼琴伴奏</span>`;
-          } else if (s.title.includes("三重奏")) {
-            badgeHtml = `<span class="version-badge badge-trio">鋼琴三重奏</span>`;
-          } else if (s.title.includes("小提琴")) {
-            badgeHtml = `<span class="version-badge badge-violin">小提琴與鋼琴</span>`;
-          } else if (s.title.includes("演奏版")) {
-            badgeHtml = `<span class="version-badge badge-piano-play">鋼琴演奏</span>`;
-          } else if (s.title.includes("鋼琴版")) {
-            // 精準修正：含有「鋼琴版」關鍵字的曲目，使用粉色框框，名稱依然是「鋼琴版」
-            badgeHtml = `<span class="version-badge badge-piano-solo">鋼琴版</span>`;
-          } else {
-            // 單純無特定後綴關鍵字的其餘普通曲目，維持綠色框框的「鋼琴獨奏」
-            badgeHtml = `<span class="version-badge badge-solo">鋼琴獨奏</span>`;
-          }
-
-          // 其他版本標籤：獨奏譜表用編號對照；聽編樂譜表用歌名備援對照（落單版本）
-          let extraBadges = '';
-          if (s.sourceIdx === 0) {
-            const m = s.title.match(/^\s*(\d+)[\.、]/);
-            extraBadges = badgesFromFlags(m ? versionTags[m[1]] : null);
-          } else if (s.sourceIdx === 6) {
-            extraBadges = badgesFromFlags(findOrphanFlags(s.title));
-          }
-
-          return `
-            <div class="card">
-              <div class="song-title-wrap">
-                ${badgeHtml}
-                ${extraBadges}
-                <div class="song-title">${s.title}</div>
-              </div>
-              <div class="links">
-                ${s.youtubeUrl ? `<a class="link-demo" href="${s.youtubeUrl}" target="_blank">🎬 示範演奏</a>` : ""}
-              </div>
-            </div>
-          `;
-        }).join("");
+        list.map(songCardHtml).join("");
     }
 
     document.getElementById("searchBtn").onclick = () => doSearch(false);
@@ -1332,6 +1384,7 @@ document.addEventListener('click', function () {
       toggleClearButton();
       resultsEl.innerHTML = "";
       statusEl.textContent = `目前共有 ${songs.length.toLocaleString('en-US')} 首歌曲提供搜尋`;
+      renderNewest();
       searchEl.focus();
     };
 
@@ -1391,6 +1444,7 @@ document.addEventListener('click', function () {
         versionTags = map;
         orphanTags = orphans;
         if (lastList) render(lastList, lastKw);
+        if (newestShown) renderNewest();
       } catch (e) {
         console.error("載入版本對照失敗", e);
       }
@@ -1399,6 +1453,8 @@ document.addEventListener('click', function () {
     loadAllCSVs().then(() => {
       if (initialQuery) {
         doSearch(false);
+      } else {
+        renderNewest();
       }
     });
     loadVersionTags();
