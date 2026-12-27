@@ -726,11 +726,12 @@ main{overflow-wrap:break-word}
 .songs-app .empty-state-box p { margin: 0 0 10px 0; font-size: 15px; }
 .songs-app .empty-tip-text { font-size: 13px; color: #b4441c; margin: 0 0 16px 0; font-weight: 500; }
 .songs-app .empty-contact-btn {
-  display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(180deg, #d9a441, #a8742a); color: #ffffff;
+  display: inline-flex; align-items: center; gap: 6px; background: #ffffff; color: #986b30;
   text-decoration: none; padding: 10px 24px; border-radius: 999px; font-size: 14px; font-weight: 800;
-  box-shadow: 0 6px 14px rgba(168,116,42,.35); transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 2px solid #d9a441;
+  box-shadow: 0 4px 10px rgba(152,107,48,.15); transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
-.songs-app .empty-contact-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(168,116,42,.45); }
+.songs-app .empty-contact-btn:hover { background: #fffaf3; transform: translateY(-1px); box-shadow: 0 6px 14px rgba(152,107,48,.25); }
 @media (max-width: 640px) {
   .songs-app { padding: 20px 14px 30px; }
   .songs-app .header-row { flex-direction: column; align-items: flex-start; gap: 10px; }
