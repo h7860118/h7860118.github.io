@@ -730,6 +730,23 @@ main{overflow-wrap:break-word}
 			text-align: center
 		}
 
+		/* === 複製信箱按鈕（比照 ll-mailcard 紫色主按鈕） === */
+		.ll-cardblock .copy-btn {
+			display: block;
+			margin: 12px auto 4px;
+			padding: 11px 25px;
+			background: #6a4dbc;
+			color: #fff;
+			border: none;
+			border-radius: 12px;
+			font-size: 15px;
+			font-weight: 700;
+			font-family: inherit;
+			cursor: pointer;
+		}
+
+		.ll-cardblock .copy-btn:hover { background: #503b91; }
+
 		/* === 黑金客服按鈕（與其他卡一致） === */
 		.ll-cardblock .support-btn {
 			display:flex;
@@ -796,12 +813,37 @@ main{overflow-wrap:break-word}
 
 <!-- 聯絡 Email -->
 <h3 class="h1" style="margin-top:20px;font-size:20px;">聯絡信箱</h3>
-<input class="input" value="louisliao0715@gmail.com" readonly="">
+<input class="input" id="stc-email" type="text" value="louisliao0715@gmail.com" readonly aria-label="聯絡信箱" onclick="this.select()" onfocus="this.select()">
 
-<p class="meta">👉 點一下上方信箱即可全選，然後長按複製</p>
+<p class="meta">👉 點下方按鈕即可複製信箱</p>
+
+<button type="button" class="copy-btn" onclick="copyStcEmail(this)">複製信箱</button>
 
 <p style="margin-top:12px;">📣 如需製作其他版本，也可與我聯繫。</p>
 </div>
+
+<script>
+function copyStcEmail(btn) {
+  var input = document.getElementById("stc-email");
+  var text = input.value;
+  function done() {
+    var original = btn.textContent;
+    btn.textContent = "已複製 ✓";
+    setTimeout(function() { btn.textContent = original; }, 2000);
+  }
+  function fallback() {
+    input.focus();
+    input.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+</script>
 </section>
   </main>
 
