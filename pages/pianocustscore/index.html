@@ -917,6 +917,15 @@ main{overflow-wrap:break-word}
 			transform: translateY(-2px);text-decoration: none;
 		}
 
+		/* 擋 .ll-wrap a:hover 的底線滲入黑金按鈕（優先權需高於 .ll-wrap a:hover） */
+		.ll-wrap .support-btn:hover {
+			text-decoration: none;
+		}
+
+		.ll-wrap .support-btn .flash-gold {
+			text-decoration: none;
+		}
+
 		.support-btn .arrow {
 			display: grid;place-items: center;min-width: 34px;height: 34px;border-radius: 10px;border: 2px solid rgba(255,255,255,.6);color: #fff;font-weight: 900;
 		}
@@ -1336,7 +1345,7 @@ main{overflow-wrap:break-word}
 <!-- 表單 -->
 
 <h2 id="form" class="sec-h2">填寫客製化樂譜表單</h2>
-<div class="btn-row"><a class="btn-gold" href="https://forms.gle/eaEeRNFrBZRAAj2p7" target="_blank" rel="noopener">📝 填寫客製化樂譜表單</a></div>
+<div class="btn-row"><a class="btn-gold" href="/pages/custom-form/">📝 填寫客製化樂譜表單</a></div>
 
 </div>
   </main>
