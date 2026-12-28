@@ -661,7 +661,7 @@ main{overflow-wrap:break-word}
 		/* ===== 只在 .ll-wrap 作用，避免影響頁首/其他區塊 ===== */
 		
 		.ll-wrap {
-			--gold1: #a8742a; --gold2: #d9a441; --gold-bd: #8B5E24; --ink: #1f2937;
+			--gold1: #a8742a; --gold2: #d9a441; --gold-bd: #8B5E24; --ink: #3a2a12;
 		}
 		
 		.ll-wrap .ll-h1 {
@@ -676,7 +676,7 @@ main{overflow-wrap:break-word}
 		
 		.ll-wrap a,
 		.ll-wrap a:visited {
-			color: #2563eb;text-decoration: none;
+			color: #986b30;text-decoration: none;
 		}
 		
 		.ll-wrap a:hover {
@@ -688,7 +688,7 @@ main{overflow-wrap:break-word}
 		}
 		
 		.toc a {
-			display: inline-block;padding: 8px 12px;border-radius: 999px;border: 1px solid #e5e7eb;background: #fff;font-weight: 800;color: #334155;text-decoration: none;transition: transform .15s, box-shadow .15s;
+			display: inline-block;padding: 8px 12px;border-radius: 999px;border: 1px solid #d9a441;background: #fff;font-weight: 800;color: #986b30;text-decoration: none;transition: transform .15s, box-shadow .15s;
 		}
 		
 		.toc a:hover {
@@ -696,7 +696,7 @@ main{overflow-wrap:break-word}
 		}
 		
 		.tips {
-			margin: 16px 0;padding: 16px 20px;border-radius: 14px;background: #fffbeb;border: 1px solid #fde68a;
+			margin: 16px 0;padding: 16px 20px;border-radius: 14px;background: #fffaf3;border: 1px solid #d9a441;
 		}
 		
 		.tips p {
@@ -720,7 +720,7 @@ main{overflow-wrap:break-word}
 		}
 		
 		.sec-h2 {
-			margin: 22px 0 10px;font-size: 24px;font-weight: 800;color: #374151;scroll-margin-top: 84px;
+			margin: 22px 0 10px;font-size: 24px;font-weight: 800;color: #3a2a12;scroll-margin-top: 84px;
 		}
 		
 		.score-grid {
@@ -746,11 +746,11 @@ main{overflow-wrap:break-word}
 		}
 		
 		.score-name {
-			font-weight: 900;color: #1f2937;
+			font-weight: 900;color: #3a2a12;
 		}
 		
 		.score-badge {
-			margin-left: auto;font-size: 12px;font-weight: 800;border-radius: 999px;padding: 4px 10px;border: 1px solid #cbd5e1;color: #334155;background: #F8FAFC;
+			margin-left: auto;font-size: 12px;font-weight: 800;border-radius: 999px;padding: 4px 10px;border: 1px solid #d9a441;color: #986b30;background: #f7efe0;
 		}
 		
 		.score-desc {
@@ -778,7 +778,7 @@ main{overflow-wrap:break-word}
 		}
 		
 		.btn-ghost {
-			background: #fff;border: 2px solid #2563EB;color: #2563EB;
+			background: #fff;border: 2px solid #986b30;color: #986b30;
 		}
 		
 		.btn:visited {
@@ -806,7 +806,7 @@ main{overflow-wrap:break-word}
 		}
 		
 		.qa-q {
-			color: #b45309;font-weight: 800;margin: 0 0 6px;
+			color: #986b30;font-weight: 800;margin: 0 0 6px;
 		}
 		
 		.qa-a {
@@ -814,11 +814,11 @@ main{overflow-wrap:break-word}
 		}
 		
 		.qa-title {
-			margin: 28px 0 14px;font-size: 24px;font-weight: 900;color: #047857;scroll-margin-top: 84px;
+			margin: 28px 0 14px;font-size: 24px;font-weight: 900;color: #3a2a12;scroll-margin-top: 84px;
 		}
 		
 		.price-h2 {
-			margin: 24px 0 10px;font-size: 24px;font-weight: 900;color: #065f46;scroll-margin-top: 84px;
+			margin: 24px 0 10px;font-size: 24px;font-weight: 900;color: #3a2a12;scroll-margin-top: 84px;
 		}
 		
 		.price-grid {
@@ -836,7 +836,7 @@ main{overflow-wrap:break-word}
 		}
 		
 		.price-h3 {
-			margin: 0 0 8px;font-size: 18px;font-weight: 900;color: #1f2937;display: flex;align-items: center;gap: 8px;
+			margin: 0 0 8px;font-size: 18px;font-weight: 900;color: #3a2a12;display: flex;align-items: center;gap: 8px;
 		}
 		
 		.price-desc {
@@ -869,7 +869,7 @@ main{overflow-wrap:break-word}
 		}
 		
 		details>summary {
-			list-style: none;cursor: pointer;font-weight: 900;color: #065f46;display: flex;align-items: center;gap: 8px;
+			list-style: none;cursor: pointer;font-weight: 900;color: #986b30;display: flex;align-items: center;gap: 8px;
 		}
 		
 		details>summary::-webkit-details-marker {
@@ -885,8 +885,85 @@ main{overflow-wrap:break-word}
 		}
 		
 		.warn-title {
-			font-weight: 900;color: #92400e;margin: 0 0 6px;
+			font-weight: 900;color: #986b30;margin: 0 0 6px;
 		}
+
+		/* ===== 頭部金邊卡（比照推薦頁 .head-card） ===== */
+
+		.head-card {
+			background: #fffaf3;border: 2px solid #8B5E24;border-radius: 18px;padding: 20px;box-shadow: 0 6px 16px rgba(0, 0, 0, .06);box-sizing: border-box;width: 100%;
+		}
+
+		.head-card .btn-row {
+			margin-bottom: 0;
+		}
+
+		.head-card .tips {
+			margin-bottom: 0;
+		}
+
+		/* ===== 黑金 LINE 客服按鈕（比照信箱頁 .support-btn） ===== */
+
+		.support-btn {
+			display: flex;justify-content: space-between;align-items: center;gap: 14px;padding: 12px 20px;border-radius: 14px;font-weight: 800;text-decoration: none;background: linear-gradient(135deg,#111,#444);color: #fff;box-shadow: 0 6px 14px rgba(0,0,0,.25);transition: transform .25s;width: fit-content;min-width: 220px;
+		}
+
+		.ll-wrap .support-btn,
+		.ll-wrap .support-btn:visited {
+			color: #fff;
+		}
+
+		.support-btn:hover {
+			transform: translateY(-2px);text-decoration: none;
+		}
+
+		.support-btn .arrow {
+			display: grid;place-items: center;min-width: 34px;height: 34px;border-radius: 10px;border: 2px solid rgba(255,255,255,.6);color: #fff;font-weight: 900;
+		}
+
+		.flash-gold {
+			background: linear-gradient(90deg,#facc15,#fef3c7,#facc15);background-size: 200% auto;-webkit-background-clip: text;background-clip: text;-webkit-text-fill-color: transparent;animation: shine 3s linear infinite;font-size: 15.5px;
+		}
+
+		@keyframes shine {
+			to { background-position: 200% center; }
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.flash-gold { animation: none; }
+			.support-btn { transition: none; }
+		}
+
+		/* ===== 流程四步驟 ===== */
+
+		.flow-steps {
+			display: grid;grid-template-columns: repeat(2, minmax(0, 1fr));gap: 10px;margin: 10px 0 14px;
+		}
+
+		@media(max-width:640px) {
+			.flow-steps {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		.flow-step {
+			display: flex;align-items: flex-start;gap: 10px;background: #fff;border: 1px solid #d9a441;border-radius: 12px;padding: 10px 12px;
+		}
+
+		.flow-num {
+			flex: none;display: inline-flex;align-items: center;justify-content: center;width: 26px;height: 26px;border-radius: 50%;background: linear-gradient(180deg, #d9a441, #a8742a);color: #fff;font-weight: 900;font-size: 15px;line-height: 1;margin-top: 2px;
+		}
+
+		/* ===== 版型卡起價 pill ===== */
+
+		.pill-row {
+			margin: 0 0 10px;
+		}
+
+		.price-pill {
+			display: inline-block;padding: 4px 12px;border-radius: 999px;background: #f7efe0;border: 1px solid #d9a441;color: #986b30;font-weight: 800;font-size: 14px;line-height: 1.5;
+		}
+
 		/* === 修正：讓「樂譜首頁預覽」按鈕維持白字，不被全域連結色覆蓋 === */
 		
 		.ll-wrap .btn-gold-sm,
@@ -896,25 +973,34 @@ main{overflow-wrap:break-word}
 
 	</style>
 
+<div class="head-card">
 <h1 class="ll-h1">LouisLiao Piano 客製化樂譜</h1>
-
-<nav class="toc">
-<a href="#summary">摘要</a><a href="#types">版型</a><a href="#qa">Q&amp;A</a><a href="#pricing">報價</a><a href="#form">表單</a>
-</nav>
 
 <!-- 摘要 -->
 <div id="summary" class="tips">
 
-<p>✔ <strong>流程：</strong> 先於 Line 聯繫並取得報價 &rarr; 確認無誤後付款 &rarr; 開始編曲。</p>
+<p>✔ <strong>流程：</strong></p>
 
-<p>✔ <strong>修改：</strong> 溝通確認後開始編曲；若期望有落差，<b style="color:#C53030;">提供一次免費小幅修改</b>（細節見下方 Q&amp;A）。</p>
-
-<p>✔ <strong>交期：</strong> 自排程開始起 <b style="color:#C53030;">7 個工作天內</b> 寄出 PDF（一般件）。急件可改走付費加急，交前會先告知。</p>
-
-<p>✔ <strong>準備資料：</strong> 清晰音檔或 <strong>YouTube</strong> 連結即可（若有指定調性／版型也可一併告知）。</p>
+<div class="flow-steps">
+<div class="flow-step"><span class="flow-num">1</span><span>於 LINE 聯繫並取得報價</span></div>
+<div class="flow-step"><span class="flow-num">2</span><span>確認無誤後付款</span></div>
+<div class="flow-step"><span class="flow-num">3</span><span>開始製作（會提供專屬查詢代碼，可隨時於<a href="/pages/orderstatus/">「客製訂單進度查詢」</a>頁查看進度）</span></div>
+<div class="flow-step"><span class="flow-num">4</span><span>完成後寄送 PDF 到您的信箱</span></div>
 </div>
 
-<div class="btn-row"><a class="btn-gold" href="https://lin.ee/aAgocM5" target="_blank" rel="noopener">✅ 詢問客服</a></div>
+<p>✔ <strong>修改：</strong> 溝通確認後開始編曲；若期望有落差，<b style="color:#986b30;">提供一次免費小幅修改</b>（細節見下方 Q&amp;A）。</p>
+
+<p>✔ <strong>交期：</strong> 自排程開始起 <b style="color:#986b30;">7 個工作天內</b> 寄出 PDF（一般件）。急件可改走付費加急，交前會先告知。</p>
+
+<p>✔ <strong>準備資料：</strong> 清晰音檔或 <strong>YouTube</strong> 連結即可（若有指定調性／版型也可一併告知）。若是自創樂曲，請另外提供方便複製的歌詞文字。</p>
+</div>
+
+<div class="btn-row"><a class="support-btn" href="https://lin.ee/aAgocM5" target="_blank" rel="noopener"><span class="flash-gold">🎧 路易斯 LINE 客服</span><span class="arrow">↗</span></a></div>
+</div>
+
+<nav class="toc">
+<a href="#summary">摘要</a><a href="#types">版型</a><a href="#pricing">報價</a><a href="#qa">Q&amp;A</a><a href="#form">表單</a>
+</nav>
 
 <!-- 版型 -->
 
@@ -927,6 +1013,7 @@ main{overflow-wrap:break-word}
 <div class="score-badge">初級</div></div>
 
 <p class="score-desc">保留原曲調性與歌詞、和弦；編排親切，適合一般大眾彈奏。</p>
+<div class="pill-row"><span class="price-pill">NT$1,000</span></div>
 <div class="actions">
 <a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-卡農獨奏譜.png">📖 樂譜首頁預覽</a>
 <a class="btn btn-ghost" href="https://youtu.be/l5HpBQfIZJU" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
@@ -941,6 +1028,7 @@ main{overflow-wrap:break-word}
 <div class="score-badge">初級</div></div>
 
 <p class="score-desc">以數字譜記錄雙手，適合偏好簡譜、想快速上手的學習者。</p>
+<div class="pill-row"><span class="price-pill">NT$1,000</span></div>
 <div class="actions"><a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-卡農簡譜版.png">📖 樂譜首頁預覽</a></div>
 <a class="pill-quote" href="#jianpu">報價</a>
 </div>
@@ -952,6 +1040,7 @@ main{overflow-wrap:break-word}
 <div class="score-badge">初級</div></div>
 
 <p class="score-desc">只寫主旋律（可加歌詞／和弦），用最精簡的方式掌握旋律走向。</p>
+<div class="pill-row"><span class="price-pill">NT$700</span></div>
 <div class="actions"><a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-單行簡譜範例-生日快樂歌.png">📖 樂譜首頁預覽</a></div>
 <a class="pill-quote" href="#melody-only">報價</a>
 </div>
@@ -963,6 +1052,7 @@ main{overflow-wrap:break-word}
 <div class="score-badge">中級</div></div>
 
 <p class="score-desc">增加和聲與伴奏細節，適合有基礎、想提升手感與層次的彈奏者。</p>
+<div class="pill-row"><span class="price-pill">NT$2,000</span></div>
 <div class="actions">
 <a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-祂看顧麻雀鋼琴版.png">📖 樂譜首頁預覽</a>
 <a class="btn btn-ghost" href="https://youtu.be/fmrKLsjkE6c" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
@@ -977,6 +1067,7 @@ main{overflow-wrap:break-word}
 <div class="score-badge">中級</div></div>
 
 <p class="score-desc">為演唱或樂器主旋律設計的伴奏配置，編曲實用、層次清楚。</p>
+<div class="pill-row"><span class="price-pill">NT$2,500</span></div>
 <div class="actions">
 <a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-生日快樂歌伴奏版.png">📖 樂譜首頁預覽</a>
 <a class="btn btn-ghost" href="https://youtu.be/A3ZiGn9wNtE" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
@@ -991,11 +1082,23 @@ main{overflow-wrap:break-word}
 <div class="score-badge">演奏級</div></div>
 
 <p class="score-desc">加入華麗技巧與進階和聲，適合舞台演出或想挑戰高難度的你。</p>
+<div class="pill-row"><span class="price-pill">NT$3,500</span></div>
 <div class="actions">
 <a class="ll-preview-link btn btn-gold-sm" href="/images/預覽-鋼琴伴奏.jpeg">📖 樂譜首頁預覽</a>
 <a class="btn btn-ghost" href="https://youtu.be/ZtGcUBZSE1c" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a>
 </div>
 <a class="pill-quote" href="#piano-pro">報價</a>
+</div>
+
+<!-- NEW：聽編（排在鋼琴伴奏音檔的前面） -->
+<div class="score-card">
+<div class="score-hd"><span class="score-ico">🎧</span>
+<div class="score-name">聽編樂曲（限鋼琴）</div>
+<div class="score-badge">專業</div></div>
+
+<p class="score-desc">提供檢附音檔，我會逐一聽寫、紀錄音符，編製成鋼琴樂譜。</p>
+<div class="pill-row"><span class="price-pill">NT$600／分鐘</span></div>
+<a class="pill-quote" href="#transcribe">報價</a>
 </div>
 
 <!-- 7 伴奏音檔 -->
@@ -1005,6 +1108,7 @@ main{overflow-wrap:break-word}
 <div class="score-badge">專業</div></div>
 
 <p class="score-desc">提供可直接使用的鋼琴伴奏音檔（可選 MIDI 轉出或真人彈奏）。</p>
+<div class="pill-row"><span class="price-pill">NT$2,000</span></div>
 <div class="actions"><a class="btn btn-ghost" href="https://youtu.be/pANYEvlM09Y" target="_blank" rel="noopener">▶️ 示範演奏 ↗</a></div>
 <a class="pill-quote" href="#audio-rec">報價</a>
 </div>
@@ -1018,37 +1122,10 @@ main{overflow-wrap:break-word}
 </div>
 
 <p class="score-desc">將你提供的譜面或草稿，純把「音符」整齊輸入成 PDF 樂譜（不含編曲 / 改寫）。</p>
+<div class="pill-row"><span class="price-pill">NT$100／面</span></div>
 <div class="actions"><a class="btn btn-gold-sm" href="https://lin.ee/aAgocM5" target="_blank" rel="noopener">💬 詢問細節 ↗</a></div>
 <a class="pill-quote" href="#typing-score">報價</a>
 </div>
-</div>
-
-<!-- Q&A -->
-
-<h2 id="qa" class="qa-title">常見問題 Q&amp;A</h2>
-<div class="qa-card">
-
-<p class="qa-q">Q：可以修改嗎？</p>
-
-<p class="qa-a">A：製作過程提供 <strong>一次免費小幅修改</strong>（節奏/和聲微調優化）。若需大幅改編屬於另案。</p>
-</div>
-<div class="qa-card">
-
-<p class="qa-q">Q：多久可以收到？</p>
-
-<p class="qa-a">A：一般件自排程開始 <strong>7 個工作天內</strong> 交付 PDF；急件可詢問加急檔期與費用。</p>
-</div>
-<div class="qa-card">
-
-<p class="qa-q">Q：要準備什麼？</p>
-
-<p class="qa-a">A：<strong>清晰音檔或 YouTube 連結</strong> 即可；若有指定調性、版型、難度請一併說明。</p>
-</div>
-<div class="qa-card">
-
-<p class="qa-q">Q：注意事項？</p>
-
-<p class="qa-a">A：若已同意報價並進入討論仍長期未付款，將列入拒絕往來名單。</p>
 </div>
 
 <!-- 報價 -->
@@ -1063,7 +1140,7 @@ main{overflow-wrap:break-word}
 <!-- 原有各卡片（保持不動） -->
 <div id="piano-original" class="price-card">
 
-<h3 class="price-h3">🎹 鋼琴原調獨奏樂譜</h3>
+<h3 class="price-h3">🎹 鋼琴原調獨奏樂譜 <span class="score-badge">初級</span></h3>
 
 <p class="price-desc">保留原曲調性與歌詞、和弦；排版親切，適合一般彈奏。</p>
 
@@ -1079,7 +1156,7 @@ main{overflow-wrap:break-word}
 
 <div id="jianpu" class="price-card">
 
-<h3 class="price-h3">📄 簡譜版（雙手數字譜）</h3>
+<h3 class="price-h3">📄 簡譜版（雙手數字譜） <span class="score-badge">初級</span></h3>
 
 <p class="price-desc">以數字譜記錄雙手，偏好簡譜、想快速上手的學習者。</p>
 
@@ -1178,6 +1255,7 @@ main{overflow-wrap:break-word}
 <td class="price-num">NT.1000</td></tr></tbody></table>
 
 <p class="price-note">※ 未滿一分鐘以一分鐘計算；超過部分以實際秒數計算。</p>
+				<p class="price-note">※ 若檢附音檔內容較複雜、音符較多，會視情況加價，實際金額以溝通後報價為準。</p>
 </div>
 
 <div id="audio-rec" class="price-card">
@@ -1212,7 +1290,6 @@ main{overflow-wrap:break-word}
 <tr><td>特殊字元、歌詞、特定格式標示</td>
 <td>請先洽 Line 客服評估</td></tr></tbody></table>
 
-<p class="price-note">※ 急件：付款完成 24 小時內交件，最後報價 &times; 2。</p>
 </div>
 </div>
 </details>
@@ -1226,6 +1303,34 @@ main{overflow-wrap:break-word}
 <li>以上均為 5 分鐘內之參考價。實際報價視曲風、速度、配器與難度調整。</li>
 <li><strong>急件</strong>：付款完成後 <strong>24 小時內交件</strong>，<u>最後報價 &times; 2</u>。</li>
 </ul>
+</div>
+
+<!-- Q&A -->
+
+<h2 id="qa" class="qa-title">常見問題 Q&amp;A</h2>
+<div class="qa-card">
+
+<p class="qa-q">Q：可以修改嗎？</p>
+
+<p class="qa-a">A：製作過程提供 <strong>一次免費小幅修改</strong>（節奏/和聲微調優化）。若需大幅改編屬於另案。</p>
+</div>
+<div class="qa-card">
+
+<p class="qa-q">Q：多久可以收到？</p>
+
+<p class="qa-a">A：一般件自排程開始 <strong>7 個工作天內</strong> 交付 PDF；急件可詢問加急檔期與費用。</p>
+</div>
+<div class="qa-card">
+
+<p class="qa-q">Q：要準備什麼？</p>
+
+<p class="qa-a">A：<strong>清晰音檔或 YouTube 連結</strong> 即可；若有指定調性、版型、難度請一併說明。若是自創樂曲，請另外提供方便複製的歌詞文字。</p>
+</div>
+<div class="qa-card">
+
+<p class="qa-q">Q：注意事項？</p>
+
+<p class="qa-a">A：若已同意報價並進入討論仍遲未付款，將列入拒絕往來名單。</p>
 </div>
 
 <!-- 表單 -->
