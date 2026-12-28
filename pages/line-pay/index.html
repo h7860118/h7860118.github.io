@@ -731,7 +731,7 @@ main{overflow-wrap:break-word}
 	/* 金色漸層按鈕短版 */
 	
 	.btn-gold.btn-short {
-		display: inline-flex;align-items: center;justify-content: space-between;gap: 20px; width: fit-content;min-width: 240px;font-size: 18px;
+		display: inline-flex;align-items: center;justify-content: space-between;gap: 20px; width: min(100%, 360px);padding: 16px 22px;font-size: 17px;border-radius: 16px;box-sizing: border-box;
 	}
 	/* 黑金 LINE 客服按鈕（同匯款頁 .support-btn） */
 	
@@ -740,16 +740,17 @@ main{overflow-wrap:break-word}
 		justify-content: space-between;
 		align-items: center;
 		gap: 16px;
-		padding: 12px 20px;
-		border-radius: 14px;
+		padding: 16px 22px;
+		border-radius: 16px;
+		font-size: 17px;
 		font-weight: 800;
 		text-decoration: none;
 		background: linear-gradient(135deg,#111,#444);
 		color: #fff;
 		box-shadow: 0 6px 14px rgba(0,0,0,.25);
 		transition: transform .25s;
-		width: fit-content;
-		min-width: 220px;
+		width: min(100%, 360px);
+		box-sizing: border-box;
 	}
 	
 	.support-btn:hover {
@@ -777,7 +778,7 @@ main{overflow-wrap:break-word}
 		background-clip: text;
 		-webkit-text-fill-color: transparent;
 		animation: shine 3s linear infinite;
-		font-size: 15.5px;
+		font-size: 17px;
 	}
 	
 	@keyframes shine {
