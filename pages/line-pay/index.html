@@ -688,26 +688,18 @@ main{overflow-wrap:break-word}
 <p style="color:#6b7280;font-size:14px;margin:0 0 6px;">💡 提醒：付款前請先確認金額無誤，並可先聯繫客服</p>
 
 <!-- 按鈕群組 -->
-<div style="margin-top:18px;display:grid;gap:14px;">
+<div style="margin-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;">
 
-<!-- 主按鈕：金色漸層（可縮放） -->
-<a href="/pages/llcs/" target="_blank" class="btn-gold">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;">
-          🎧 路易斯 LINE 客服
-        </span>
-<span style="font-size:20px;">↗</span>
-</div>
+<!-- 主按鈕：黑金短版（同匯款頁 .support-btn） -->
+<a href="/pages/llcs/" target="_blank" class="support-btn">
+<span class="flash-gold">🎧 路易斯 LINE 客服</span>
+<span class="arrow">↗</span>
 </a>
 
-<!-- 截圖圖文版教學按鈕：金色漸層（連 /pages/lpit/） -->
-<a href="/pages/lpit/" class="btn-gold">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;">
-          📖 看截圖圖文版教學
-        </span>
+<!-- 截圖圖文版教學按鈕：金色漸層短版（連 /pages/lpit/） -->
+<a href="/pages/lpit/" class="btn-gold btn-short">
+<span>📖 看截圖圖文版教學</span>
 <span style="font-size:20px;">›</span>
-</div>
 </a>
 
 </div>
@@ -735,6 +727,61 @@ main{overflow-wrap:break-word}
 	
 	.btn-gold:visited {
 		color: #fff !important;
+	}
+	/* 金色漸層按鈕短版 */
+	
+	.btn-gold.btn-short {
+		display: inline-flex;align-items: center;justify-content: space-between;gap: 20px; width: fit-content;min-width: 240px;font-size: 18px;
+	}
+	/* 黑金 LINE 客服按鈕（同匯款頁 .support-btn） */
+	
+	.support-btn {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 16px;
+		padding: 12px 20px;
+		border-radius: 14px;
+		font-weight: 800;
+		text-decoration: none;
+		background: linear-gradient(135deg,#111,#444);
+		color: #fff;
+		box-shadow: 0 6px 14px rgba(0,0,0,.25);
+		transition: transform .25s;
+		width: fit-content;
+		min-width: 220px;
+	}
+	
+	.support-btn:hover {
+		transform: translateY(-2px);
+		text-decoration: none;
+	}
+	
+	.support-btn .arrow {
+		display: grid;
+		place-items: center;
+		min-width: 34px;
+		height: 34px;
+		border-radius: 10px;
+		border: 2px solid rgba(255,255,255,.6);
+		color: #fff;
+		font-weight: 900;
+	}
+	
+	.flash-gold {
+		background: linear-gradient(
+			90deg,#facc15,#fef3c7,#facc15
+		);
+		background-size: 200% auto;
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+		animation: shine 3s linear infinite;
+		font-size: 15.5px;
+	}
+	
+	@keyframes shine {
+		to { background-position: 200% center; }
 	}
 
 </style>
