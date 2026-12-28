@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="LouisLiao">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LouisLiao Piano 個人名片：官網、YouTube、Facebook、Instagram、LINE 客服與樂譜服務連結一次整合。">
+<meta property="og:title" content="個人名片｜LouisLiao Piano 鋼琴編曲">
+<meta property="og:description" content="LouisLiao Piano 個人名片：官網、YouTube、Facebook、Instagram、LINE 客服與樂譜服務連結一次整合。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://louisliaopiano.com/linktree/">
+<meta property="og:image" content="https://louisliaopiano.com/images/%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%B0%81%E9%9D%A2.jpeg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="4032">
+<meta property="og:image:height" content="2268">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="個人名片｜LouisLiao Piano 鋼琴編曲">
+<meta name="twitter:description" content="LouisLiao Piano 個人名片：官網、YouTube、Facebook、Instagram、LINE 客服與樂譜服務連結一次整合。">
+<meta name="twitter:image" content="https://louisliaopiano.com/images/%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%B0%81%E9%9D%A2.jpeg">
+<title>個人名片｜LouisLiao Piano 鋼琴編曲</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+    background: #0b0918;
+    color: #f5efe2;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ===== 星空背景 ===== */
+  .nebula {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 45% at 18% 12%, rgba(122, 74, 196, .20), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 85% 30%, rgba(217, 164, 65, .13), transparent 65%),
+      radial-gradient(ellipse 70% 50% at 50% 95%, rgba(76, 42, 140, .16), transparent 70%),
+      linear-gradient(180deg, #0b0918 0%, #0d0a20 55%, #0b0918 100%);
+    animation: nebulaDrift 26s ease-in-out infinite alternate;
+  }
+  @keyframes nebulaDrift {
+    from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+    to   { transform: translate3d(1.5%, 1.5%, 0) scale(1.05); }
+  }
+  .stars, .stars2, .stars3 {
+    position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none;
+    width: 2px; height: 2px; border-radius: 50%;
+    background: transparent;
+  }
+  .stars {
+    box-shadow:
+      24px 38px #fff, 88px 190px #ffeec2, 140px 72px #fff, 196px 320px #d9c8ff,
+      232px 120px #fff, 268px 480px #ffeec2, 310px 210px #fff, 356px 60px #fff,
+      402px 380px #d9c8ff, 448px 150px #fff, 486px 540px #ffeec2, 520px 90px #fff,
+      556px 260px #fff, 590px 430px #d9c8ff, 628px 30px #ffeec2, 664px 340px #fff,
+      700px 180px #fff, 736px 610px #ffeec2, 770px 240px #d9c8ff, 806px 420px #fff,
+      60px 700px #fff, 180px 820px #ffeec2, 340px 760px #d9c8ff, 500px 880px #fff,
+      660px 790px #ffeec2, 120px 1020px #fff, 420px 1080px #d9c8ff, 700px 1000px #fff,
+      40px 1240px #ffeec2, 300px 1180px #fff, 560px 1260px #d9c8ff, 760px 1160px #fff;
+    animation: twinkle 3.4s ease-in-out infinite;
+  }
+  .stars2 {
+    width: 1.5px; height: 1.5px;
+    box-shadow:
+      52px 130px #fff, 118px 420px #ffeec2, 176px 250px #fff, 214px 640px #fff,
+      288px 40px #d9c8ff, 330px 560px #fff, 384px 300px #ffeec2, 430px 700px #fff,
+      470px 200px #fff, 512px 470px #d9c8ff, 548px 660px #ffeec2, 596px 140px #fff,
+      640px 520px #fff, 690px 280px #ffeec2, 724px 90px #fff, 780px 560px #d9c8ff,
+      96px 940px #ffeec2, 260px 900px #fff, 460px 980px #fff, 620px 920px #d9c8ff,
+      200px 1140px #fff, 480px 1120px #ffeec2, 720px 1200px #fff, 80px 1340px #d9c8ff;
+    animation: twinkle 5.2s ease-in-out infinite 1.2s;
+  }
+  .stars3 {
+    width: 1px; height: 1px;
+    box-shadow:
+      36px 260px #fff, 104px 60px #ffeec2, 158px 520px #fff, 246px 200px #fff,
+      296px 660px #d9c8ff, 368px 470px #fff, 416px 110px #ffeec2, 462px 590px #fff,
+      528px 330px #fff, 574px 30px #ffeec2, 612px 440px #d9c8ff, 676px 620px #fff,
+      712px 360px #ffeec2, 756px 170px #fff, 798px 680px #fff, 150px 1080px #ffeec2,
+      380px 1220px #fff, 640px 1100px #ffeec2, 240px 1300px #fff, 540px 1360px #d9c8ff;
+    animation: twinkle 7s ease-in-out infinite .6s;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .45; }
+    50% { opacity: 1; }
+  }
+
+  /* ===== 流星 ===== */
+  .meteor {
+    position: fixed; top: 6%; left: 78%; z-index: 0; pointer-events: none;
+    width: 130px; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,.95), rgba(243,210,122,.45) 40%, transparent);
+    transform: rotate(-32deg);
+    opacity: 0;
+    animation: meteorFly 11s linear infinite 3s;
+  }
+  .meteor::after {
+    content: ""; position: absolute; right: -2px; top: -2px;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #fff; box-shadow: 0 0 8px 2px rgba(255,255,255,.8);
+  }
+  @keyframes meteorFly {
+    0%, 72% { opacity: 0; transform: rotate(-32deg) translateX(0); }
+    74% { opacity: 1; }
+    82%, 100% { opacity: 0; transform: rotate(-32deg) translateX(-46vw); }
+  }
+
+  /* ===== 漂浮音符 ===== */
+  .note {
+    position: fixed; z-index: 0; pointer-events: none;
+    color: rgba(243, 210, 122, .16);
+    animation: noteRise linear infinite;
+  }
+  .note.n1 { left: 8%;  bottom: -40px; font-size: 26px; animation-duration: 21s; }
+  .note.n2 { left: 86%; bottom: -40px; font-size: 20px; animation-duration: 26s; animation-delay: 5s; }
+  .note.n3 { left: 16%; bottom: -40px; font-size: 18px; animation-duration: 30s; animation-delay: 11s; }
+  .note.n4 { left: 78%; bottom: -40px; font-size: 30px; animation-duration: 24s; animation-delay: 8s; }
+  @keyframes noteRise {
+    0%   { transform: translateY(0) rotate(-6deg); opacity: 0; }
+    12%  { opacity: 1; }
+    88%  { opacity: 1; }
+    100% { transform: translateY(-108vh) rotate(10deg); opacity: 0; }
+  }
+
+  /* ===== 版面 ===== */
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 520px; margin: 0 auto;
+    padding: 44px 20px 0;
+  }
+
+  /* ===== 頭部 ===== */
+  .profile { text-align: center; margin-bottom: 30px; }
+  .avatar-ring {
+    width: 118px; height: 118px; margin: 0 auto 18px;
+    border-radius: 50%; padding: 3px;
+    background: linear-gradient(160deg, #f3d27a, #a8742a 60%, #d9a441);
+    animation: glowPulse 3.2s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 18px 2px rgba(217,164,65,.45), 0 0 42px 6px rgba(217,164,65,.16); }
+    50%      { box-shadow: 0 0 30px 6px rgba(217,164,65,.75), 0 0 70px 14px rgba(217,164,65,.28); }
+  }
+  .avatar-ring img {
+    width: 100%; height: 100%; display: block;
+    border-radius: 50%; object-fit: cover;
+    border: 3px solid #0b0918;
+  }
+  .name {
+    font-size: 27px; font-weight: 900; letter-spacing: .5px; line-height: 1.35;
+    background: linear-gradient(92deg, #f3d27a 0%, #d9a441 45%, #a8742a 80%, #f3d27a 110%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .intro {
+    margin-top: 10px; font-size: 15px; line-height: 1.7;
+    color: rgba(245, 239, 226, .82);
+  }
+
+  /* ===== 按鈕 ===== */
+  .links { display: flex; flex-direction: column; gap: 13px; }
+  .btn {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 1px solid rgba(217, 164, 65, .45);
+    color: #fff; text-decoration: none;
+    font-size: 16.5px; font-weight: 700; letter-spacing: .3px;
+    transition: border-color .25s, background .25s, transform .15s;
+  }
+  .btn::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0;
+    width: 55%;
+    background: linear-gradient(105deg, transparent, rgba(255, 240, 200, .20), transparent);
+    transform: translateX(-160%) skewX(-18deg);
+    pointer-events: none;
+  }
+  .btn:hover, .btn:active {
+    border-color: #d9a441;
+    background: rgba(255, 255, 255, .10);
+  }
+  .btn:hover::after { animation: shine .8s ease; }
+  .btn:active { transform: scale(.985); }
+  @keyframes shine {
+    from { transform: translateX(-160%) skewX(-18deg); }
+    to   { transform: translateX(280%) skewX(-18deg); }
+  }
+  .btn .ic {
+    flex: 0 0 auto;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 32% 30%, #f3d27a, #c08c2e 70%, #a8742a);
+    box-shadow: 0 2px 10px rgba(217, 164, 65, .35), inset 0 0 0 1px rgba(255,255,255,.25);
+  }
+  .btn .ic svg { width: 21px; height: 21px; fill: #241703; display: block; }
+  .btn .tx { flex: 1 1 auto; text-align: left; }
+  .btn .go { flex: 0 0 auto; color: rgba(217, 164, 65, .75); font-size: 22px; font-weight: 400; }
+
+  /* 主鈕：黑金 */
+  .btn-main {
+    background: linear-gradient(135deg, #050505, #1c1c1c 55%, #000);
+    border: 1px solid rgba(217, 164, 65, .65);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .55), 0 0 18px rgba(217, 164, 65, .18);
+  }
+  .btn-main:hover, .btn-main:active { background: linear-gradient(135deg, #0a0a0a, #262626 55%, #050505); border-color: #f3d27a; }
+  .flash-gold {
+    background: linear-gradient(100deg, #a8742a 0%, #f3d27a 25%, #fff3c4 50%, #f3d27a 75%, #a8742a 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: goldFlow 3.2s linear infinite;
+  }
+  @keyframes goldFlow {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+  }
+  .btn-main .ext {
+    flex: 0 0 auto;
+    width: 30px; height: 30px; border-radius: 9px;
+    border: 1.5px solid rgba(243, 210, 122, .8);
+    color: #f3d27a; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===== 底部鋼琴鍵 ===== */
+  .piano {
+    position: relative; margin-top: 38px;
+    height: 64px;
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(217,164,65,.25);
+  }
+  .whites { display: flex; height: 100%; }
+  .whites i {
+    flex: 1 1 0; display: block;
+    background: transparent;
+    border-right: 1px solid rgba(217, 164, 65, .65);
+  }
+  .whites i:last-child { border-right: none; }
+  .blacks i {
+    position: absolute; top: 0;
+    width: 4.4%; height: 60%;
+    background: rgba(217, 164, 65, .26);
+    border: 1px solid rgba(243, 210, 122, .8);
+    border-top: none;
+    border-radius: 0 0 3px 3px;
+    transform: translateX(-50%);
+  }
+
+  .foot {
+    text-align: center;
+    padding: 18px 0 34px;
+    font-size: 12.5px; letter-spacing: 1.5px;
+    color: rgba(245, 239, 226, .45);
+  }
+
+  /* ===== LINE 浮動泡泡 ===== */
+  .line-float {
+    position: fixed; right: 18px; bottom: 18px; z-index: 50;
+    width: 62px; height: 62px; border-radius: 50%;
+    background: #06C755;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    animation: linePulse 1.8s ease-out infinite;
+  }
+  @keyframes linePulse {
+    0%   { box-shadow: 0 4px 14px rgba(6,199,85,.45), 0 0 0 0 rgba(6,199,85,.45); }
+    70%  { box-shadow: 0 4px 14px rgba(6,199,85,.45), 0 0 0 16px rgba(6,199,85,0); }
+    100% { box-shadow: 0 4px 14px rgba(6,199,85,.45), 0 0 0 0 rgba(6,199,85,0); }
+  }
+  @media (max-width: 640px) { .line-float { width: 56px; height: 56px; } }
+
+  /* ===== 減少動態 ===== */
+  @media (prefers-reduced-motion: reduce) {
+    .nebula, .stars, .stars2, .stars3, .meteor, .note,
+    .avatar-ring, .flash-gold, .line-float, .btn:hover::after {
+      animation: none !important;
+    }
+    .meteor, .note { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="nebula"></div>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+  <div class="meteor"></div>
+  <span class="note n1">♪</span>
+  <span class="note n2">♫</span>
+  <span class="note n3">♪</span>
+  <span class="note n4">♫</span>
+
+  <div class="wrap">
+    <div class="profile">
+      <div class="avatar-ring">
+        <img src="/images/LouisLiao頭像.webp" alt="LouisLiao Piano">
+      </div>
+      <div class="name">LouisLiao Piano 鋼琴編曲</div>
+      <p class="intro">陪你在琴聲裡看見生活的溫柔，我是路易斯👋</p>
+    </div>
+
+    <nav class="links">
+      <!-- 1 官網入口 -->
+      <a class="btn" href="/">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4.5v-6h-3V20H6v-9H3l9-8z"/></svg></span>
+        <span class="tx">官網入口</span><span class="go">›</span>
+      </a>
+
+      <!-- 2 訂閱 YouTube -->
+      <a class="btn" href="https://www.youtube.com/@LouisLiaoSynthesia" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19 26.1 26.1 0 0 0 2 12a26.1 26.1 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.1 26.1 0 0 0 22 12a26.1 26.1 0 0 0-.42-4.81zM10 15.2V8.8l5.2 3.2L10 15.2z"/></svg></span>
+        <span class="tx">訂閱 YouTube</span><span class="go">›</span>
+      </a>
+
+      <!-- 3 追蹤 Facebook -->
+      <a class="btn" href="https://www.facebook.com/louis.liaopiano" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.76l.41-3.2H13.5V7.55c0-.93.26-1.56 1.58-1.56h1.7V3.14c-.3-.04-1.31-.14-2.49-.14-2.46 0-4.14 1.5-4.14 4.26v2.34H7.38v3.2h2.77V21h3.35z"/></svg></span>
+        <span class="tx">追蹤 Facebook</span><span class="go">›</span>
+      </a>
+
+      <!-- 4 追蹤 Instagram -->
+      <a class="btn" href="https://www.instagram.com/louisliaopiano/" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.9A3.1 3.1 0 1 0 12 15.1 3.1 3.1 0 0 0 12 8.9zm0-2.1a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 0 1 0-10.4zm6.7-.25a1.22 1.22 0 1 1-2.44 0 1.22 1.22 0 0 1 2.44 0zM12 4.2c2.53 0 2.83.01 3.83.06 2.63.12 3.85 1.4 3.97 3.97.05 1 .06 1.3.06 3.83s-.01 2.83-.06 3.83c-.12 2.57-1.34 3.85-3.97 3.97-1 .05-1.3.06-3.83.06s-2.83-.01-3.83-.06c-2.63-.12-3.85-1.4-3.97-3.97C4.21 14.83 4.2 14.53 4.2 12s.01-2.83.06-3.83C4.38 5.6 5.6 4.32 8.23 4.2 9.17 4.21 9.47 4.2 12 4.2zM12 2.5c-2.57 0-2.9.01-3.91.06C4.9 2.7 2.7 4.9 2.56 8.09 2.51 9.1 2.5 9.43 2.5 12s.01 2.9.06 3.91C2.7 19.1 4.9 21.3 8.09 21.44 9.1 21.49 9.43 21.5 12 21.5s2.9-.01 3.91-.06c3.19-.14 5.39-2.34 5.53-5.53.05-1.01.06-1.34.06-3.91s-.01-2.9-.06-3.91C21.3 4.9 19.1 2.7 15.91 2.56 14.9 2.51 14.57 2.5 12 2.5z"/></svg></span>
+        <span class="tx">追蹤 Instagram</span><span class="go">›</span>
+      </a>
+
+      <!-- 5 LINE 客服（黑金主鈕，連站內客服頁） -->
+      <a class="btn btn-main" href="/pages/llcs/">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.48 3 2 6.64 2 11.13c0 4.03 3.55 7.4 8.35 7.97.33.07.77.22.88.5.1.26.07.66.03.92l-.14.84c-.04.26-.21 1.02.89.56 1.1-.47 5.93-3.49 8.09-5.97C21.3 15.2 22 13.27 22 11.13 22 6.64 17.52 3 12 3zM8.34 14.1H5.91a.6.6 0 0 1-.6-.6V9.84a.6.6 0 0 1 1.2 0v2.94h1.83a.6.6 0 0 1 0 1.32zm1.9-.6a.6.6 0 0 1-1.2 0V9.84a.6.6 0 0 1 1.2 0V13.5zm5.37 0a.6.6 0 0 1-.95.49l-2.46-2.99v2.5a.6.6 0 1 1-1.2 0V9.84a.6.6 0 0 1 .95-.49l2.46 2.99V9.84a.6.6 0 1 1 1.2 0V13.5zm3.34-2.44a.6.6 0 0 1 0 1.2h-1.83v.94h1.83a.6.6 0 0 1 0 1.2h-2.43a.6.6 0 0 1-.6-.6V9.84a.6.6 0 0 1 .6-.6h2.43a.6.6 0 0 1 0 1.2h-1.83v.62h1.83z"/></svg></span>
+        <span class="tx flash-gold">LINE 客服</span>
+        <span class="go">›</span>
+      </a>
+
+      <!-- 6 MyMusic5 -->
+      <a class="btn" href="https://www.mymusic5.com/zh-hant/h7860118" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.44 0 .85.12 1.21.32V5.2c0-.4.26-.75.64-.87l10-2.5A1 1 0 0 1 19.6 2.8v13.2a2.5 2.5 0 1 1-1.6-2.32V6.1l-7.99 2v10.4z"/></svg></span>
+        <span class="tx">MyMusic5</span><span class="go">›</span>
+      </a>
+
+      <!-- 7 製作樂譜 -->
+      <a class="btn" href="/pages/scoreservice/">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span>
+        <span class="tx">製作樂譜</span><span class="go">›</span>
+      </a>
+
+      <!-- 8 訂閱方案 -->
+      <a class="btn" href="/pages/subscription/">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L12 16.3 6.2 19.6l1.6-6.5L2.7 8.7l6.7-.5L12 2z"/></svg></span>
+        <span class="tx">訂閱方案</span><span class="go">›</span>
+      </a>
+    </nav>
+
+    <!-- 底部鋼琴鍵 -->
+    <div class="piano" aria-hidden="true">
+      <div class="whites">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="blacks">
+        <i style="left:7.14%"></i><i style="left:14.29%"></i><i style="left:28.57%"></i><i style="left:35.71%"></i><i style="left:42.86%"></i>
+        <i style="left:57.14%"></i><i style="left:64.29%"></i><i style="left:78.57%"></i><i style="left:85.71%"></i><i style="left:92.86%"></i>
+      </div>
+    </div>
+
+    <div class="foot">© LouisLiao Piano</div>
+  </div>
+
+  <!-- LINE 浮動泡泡 -->
+  <a class="line-float" href="https://lin.ee/aAgocM5" target="_blank" rel="noopener" aria-label="LINE 客服">
+    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="#fff" d="M12 3C6.48 3 2 6.64 2 11.13c0 4.03 3.55 7.4 8.35 7.97.33.07.77.22.88.5.1.26.07.66.03.92l-.14.84c-.04.26-.21 1.02.89.56 1.1-.47 5.93-3.49 8.09-5.97C21.3 15.2 22 13.27 22 11.13 22 6.64 17.52 3 12 3z"/><text x="12" y="14.6" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="5.4" fill="#06C755">LINE</text></svg>
+  </a>
+</body>
+</html>
