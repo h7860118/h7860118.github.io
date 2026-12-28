@@ -834,6 +834,32 @@ main{overflow-wrap:break-word}
 		.price-card {
 			border: 1px solid #e6d8c3;background: #FFFBF2;border-radius: 14px;padding: 14px 14px 12px;box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
 		}
+
+		.price-card {
+			scroll-margin-top: 84px;
+		}
+
+		/* ===== 報價聚焦：點版型卡「報價」只顯示目標價目表（沿用外層 details 總開關） ===== */
+		.price-grid.focus-only .price-card {
+			display: none;
+		}
+
+		.price-grid.focus-only .price-card.focus-target {
+			display: block;grid-column: 1 / -1;
+		}
+
+		.price-card.flash-focus {
+			border-color: #d9a441;box-shadow: 0 0 0 3px rgba(217, 164, 65, .55), 0 0 22px rgba(217, 164, 65, .45);animation: priceFlash 1.8s ease-in-out;
+		}
+
+		@keyframes priceFlash {
+			0%, 100% { box-shadow: 0 0 0 3px rgba(217, 164, 65, .55), 0 0 22px rgba(217, 164, 65, .45); }
+			50% { box-shadow: 0 0 0 5px rgba(217, 164, 65, .85), 0 0 34px rgba(217, 164, 65, .7); }
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.price-card.flash-focus { animation: none; }
+		}
 		
 		.price-h3 {
 			margin: 0 0 8px;font-size: 18px;font-weight: 900;color: #3a2a12;display: flex;align-items: center;gap: 8px;
@@ -1551,6 +1577,74 @@ document.addEventListener('click', function () {
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && box.classList.contains("ll-open")) closeLightbox();
   });
+})();
+</script>
+
+<script>
+(function () {
+  var grid = document.querySelector(".price-grid");
+  if (!grid) return;
+  var details = grid.closest ? grid.closest("details") : null;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".price-card"));
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var flashTimer = null;
+
+  function cardById(id) {
+    if (!id) return null;
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].id === id) return cards[i];
+    }
+    return null;
+  }
+
+  function clearFocus() {
+    grid.classList.remove("focus-only");
+    cards.forEach(function (c) { c.classList.remove("focus-target", "flash-focus"); });
+    if (flashTimer) { clearTimeout(flashTimer); flashTimer = null; }
+  }
+
+  function focusCard(card, instant) {
+    if (details && !details.open) details.open = true;
+    grid.classList.add("focus-only");
+    cards.forEach(function (c) { c.classList.remove("focus-target"); });
+    card.classList.add("focus-target");
+    card.classList.remove("flash-focus");
+    void card.offsetWidth;
+    card.classList.add("flash-focus");
+    if (flashTimer) clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () { card.classList.remove("flash-focus"); }, 1900);
+    card.scrollIntoView({ behavior: instant || reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+
+  function focusFromHash(instant) {
+    var id = (location.hash || "").replace(/^#/, "");
+    var card = cardById(id);
+    if (card) { focusCard(card, instant); return; }
+    if (id === "pricing") {
+      clearFocus();
+      if (details && !details.open) details.open = true;
+    }
+  }
+
+  document.querySelectorAll("a.pill-quote").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var card = cardById((link.getAttribute("href") || "").replace(/^#/, ""));
+      if (!card) return;
+      e.preventDefault();
+      focusCard(card, false);
+      if (window.history && history.pushState) history.pushState(null, "", "#" + card.id);
+    });
+  });
+
+  window.addEventListener("hashchange", function () { focusFromHash(false); });
+
+  if (details) {
+    details.addEventListener("toggle", function () {
+      if (!details.open) clearFocus();
+    });
+  }
+
+  focusFromHash(true);
 })();
 </script>
 </body>
