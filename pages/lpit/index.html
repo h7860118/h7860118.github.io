@@ -655,7 +655,7 @@ main{overflow-wrap:break-word}
   <!-- LinePay 圖文教學 手機截圖方式（EasyStore API 原文套版） -->
   <main>
 <!-- LinePay 手機掃碼圖文教學（五步驟．圖文版＋縮放按鈕＋客服金色漸層） -->
-<div style="max-width:780px;margin:0 auto;font-family:Arial,'Noto Sans TC',sans-serif;line-height:1.8;color:#111;">
+<div id="top" style="max-width:780px;margin:0 auto;font-family:Arial,'Noto Sans TC',sans-serif;line-height:1.8;color:#111;">
 
 <!-- 標題：Line + 綠底 Pay 徽章 -->
 <h1 style="margin:0 0 18px;font-size:32px;font-weight:800;letter-spacing:0.5px;">
@@ -666,7 +666,7 @@ main{overflow-wrap:break-word}
 
 <!-- Step 1 -->
 <h2 style="margin:22px 0 8px;font-size:22px;color:#1F6FEB;font-weight:800;">📱 步驟 1／5：手機截圖</h2>
-<p style="margin:0 0 12px;color:#6b7280;font-size:14px;">👉 長按 LinePay 的 QR Code 圖片，儲存到手機相簿。</p>
+<p style="margin:0 0 12px;color:#6b7280;font-size:14px;">👉 將 LinePay 的 QR Code 頁面截圖，存到手機相簿。</p>
 <div style="background:#F8FAFC;border:1px solid #E5E7EB;border-radius:14px;padding:14px;">
 <img src="/images/LinePay教學-儲存QRCode.webp" alt="手機截圖：儲存 LinePay QR Code" style="width:100%;height:auto;border-radius:10px;display:block;">
 </div>
@@ -675,14 +675,14 @@ main{overflow-wrap:break-word}
 <h2 style="margin:26px 0 8px;font-size:22px;color:#1F6FEB;font-weight:800;">💬 步驟 2／5：開啟掃碼功能</h2>
 <p style="margin:0 0 12px;color:#6b7280;font-size:14px;">👉 在 LINE「聊天列表」上方，點擊右側的 <strong>掃碼</strong> 圖示。</p>
 <div style="background:#F8FAFC;border:1px solid #E5E7EB;border-radius:14px;padding:14px;">
-<img src="/images/LinePay教學-掃碼圖示.png" alt="在聊天列表上方點擊掃碼圖示" style="width:100%;height:auto;border-radius:10px;display:block;">
+<img src="/images/LinePay教學-掃碼圖示.webp" alt="在聊天列表上方點擊掃碼圖示" style="width:100%;height:auto;border-radius:10px;display:block;">
 </div>
 
 <!-- Step 3 -->
 <h2 style="margin:26px 0 8px;font-size:22px;color:#1F6FEB;font-weight:800;">🖼 步驟 3／5：點擊相簿圖示</h2>
 <p style="margin:0 0 12px;color:#6b7280;font-size:14px;">👉 進入掃描畫面後，點擊右下角的 <strong>相簿</strong> 圖示以從相簿讀取。</p>
 <div style="background:#F8FAFC;border:1px solid #E5E7EB;border-radius:14px;padding:14px;">
-<img src="/images/LinePay教學-相簿圖示.png" alt="掃碼畫面中點擊相簿圖示" style="width:100%;height:auto;border-radius:10px;display:block;">
+<img src="/images/LinePay教學-相簿圖示.webp" alt="掃碼畫面中點擊相簿圖示" style="width:100%;height:auto;border-radius:10px;display:block;">
 </div>
 
 <!-- Step 4 -->
@@ -696,53 +696,101 @@ main{overflow-wrap:break-word}
 <h2 style="margin:26px 0 8px;font-size:22px;color:#1F6FEB;font-weight:800;">✅ 步驟 5／5：跳至結帳畫面</h2>
 <p style="margin:0 0 12px;">系統會自動跳轉至 <strong>LinePay 結帳畫面</strong>，確認金額後按下「付款」即可完成。</p>
 <div style="background:#F8FAFC;border:1px solid #E5E7EB;border-radius:14px;padding:14px;">
-<img src="/images/LinePay教學-結帳畫面.png" alt="LinePay 結帳畫面示意" style="width:100%;height:auto;border-radius:10px;display:block;">
+<img src="/images/LinePay教學-結帳畫面.webp" alt="LinePay 結帳畫面示意" style="width:100%;height:auto;border-radius:10px;display:block;">
 </div>
 
 <!-- CTA 按鈕區 -->
-<div style="margin:22px 0 10px;display:grid;gap:14px;">
-<!-- 返回付款教學（主按鈕：Line 綠，縮放） -->
-<a href="/pages/lpit/" target="_blank" class="btn-green">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;">
-          📘 返回「手機掃碼付款教學」
-        </span>
-<span style="font-size:20px;color:#fff;">↗</span>
-</div>
+<div style="margin:22px 0 10px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;">
+
+<!-- 主按鈕：黑金短版（同匯款頁 .support-btn） -->
+<a href="/pages/llcs/" target="_blank" class="support-btn">
+<span class="flash-gold">🎧 需要幫忙？聯繫路易斯 LINE 客服</span>
+<span class="arrow">↗</span>
 </a>
 
-<!-- 聯繫客服（次按鈕：金色漸層，縮放） -->
-<a href="/pages/llcs/" target="_blank" class="btn-gold">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.25);">
-          🎧 需要幫忙？聯繫路易斯 LINE 客服
-        </span>
-<span style="font-size:20px;color:#fff;">↗</span>
-</div>
+<!-- 回到最上面：金色漸層短版（平滑捲動回頂部，不重整頁面） -->
+<a href="#top" class="btn-gold btn-short">
+<span>⬆ 回到最上面</span>
+<span style="font-size:20px;">›</span>
 </a>
 </div>
 </div>
 
 <style>
-/* 綠色按鈕（縮放效果） */
-.btn-green{
-	text-decoration:none;display:block;border-radius:16px;padding:16px 18px;
-	background:#00C300;border:1px solid #00C300;
-	box-shadow:0 4px 10px rgba(0,0,0,0.06);transition:.25s ease;
-}
-.btn-green:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 16px rgba(0,0,0,0.18);}
-.btn-green:active{transform:scale(.96);}
-.btn-green:visited{color:#fff !important;}
+html{scroll-behavior:smooth;}
 
-/* 金色漸層按鈕（縮放效果） */
-.btn-gold{
-	text-decoration:none;display:block;border-radius:16px;padding:16px 18px;
-	background:linear-gradient(90deg,#a8742a,#d9a441);border:1px solid #8B5E24;
-	box-shadow:0 4px 12px rgba(0,0,0,0.12);transition:.25s ease;
+/* 金色漸層按鈕 */
+.btn-gold {
+	text-decoration: none;display: block;border-radius: 16px;padding: 18px 20px; background: linear-gradient(90deg, #a8742a, #d9a441);border: 1px solid #8B5E24; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);color: #fff !important;font-weight: 800; transition: .25s ease;
 }
-.btn-gold:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 18px rgba(0,0,0,0.22);}
-.btn-gold:active{transform:scale(.96);}
-.btn-gold:visited{color:#fff !important;}
+
+.btn-gold:hover {
+	transform: translateY(-2px) scale(1.03);box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.btn-gold:active {
+	transform: scale(.96);
+}
+
+.btn-gold:visited {
+	color: #fff !important;
+}
+/* 金色漸層按鈕短版 */
+
+.btn-gold.btn-short {
+	display: inline-flex;align-items: center;justify-content: space-between;gap: 20px; width: min(100%, 360px);padding: 16px 22px;font-size: 17px;border-radius: 16px;box-sizing: border-box;
+}
+/* 黑金 LINE 客服按鈕（同匯款頁 .support-btn） */
+
+.support-btn {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 22px;
+	border-radius: 16px;
+	font-size: 17px;
+	font-weight: 800;
+	text-decoration: none;
+	background: linear-gradient(135deg,#111,#444);
+	color: #fff;
+	box-shadow: 0 6px 14px rgba(0,0,0,.25);
+	transition: transform .25s;
+	width: min(100%, 360px);
+	box-sizing: border-box;
+}
+
+.support-btn:hover {
+	transform: translateY(-2px);
+	text-decoration: none;
+}
+
+.support-btn .arrow {
+	display: grid;
+	place-items: center;
+	min-width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	border: 2px solid rgba(255,255,255,.6);
+	color: #fff;
+	font-weight: 900;
+}
+
+.flash-gold {
+	background: linear-gradient(
+		90deg,#facc15,#fef3c7,#facc15
+	);
+	background-size: 200% auto;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	animation: shine 3s linear infinite;
+	font-size: 17px;
+}
+
+@keyframes shine {
+	to { background-position: 200% center; }
+}
 </style>
   </main>
 
