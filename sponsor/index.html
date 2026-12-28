@@ -670,10 +670,6 @@ main{overflow-wrap:break-word}
 
 <p class="smd-intro">選一個方便的方式完成贊助，再把截圖傳到 LINE 客服確認就可以囉。</p>
 
-<div class="smd-copy-wrap">
-<button type="button" class="smd-copy-btn" onclick="copySponsorUrl(this)">📋 複製本頁網址</button>
-</div>
-
 <div class="smd-grid">
 <a href="https://trustpay.hitrust.com.tw/TRUSTPAY/EasyPay2?checktoken=6I735" target="_blank" rel="noopener" class="smd-tile">
 <span class="smd-ico smd-ico-card"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="#fff" stroke-width="1.8"/><line x1="2.5" y1="9.5" x2="21.5" y2="9.5" stroke="#fff" stroke-width="1.8"/><line x1="5.5" y1="15" x2="10" y2="15" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -705,8 +701,6 @@ main{overflow-wrap:break-word}
 <strong>Linepay Money（搜尋 ID）</strong>
 </a>
 </div>
-
-<p class="smd-remind">付款頁面會另外開啟；如果中途畫面跳走，回到 LINE 對話再點一次連結，就會回到這一頁。</p>
 
 <div class="smd-note">
 <h3>付款說明</h3>
@@ -750,10 +744,6 @@ main{overflow-wrap:break-word}
 	.smd-name { font-weight:800;font-size:21px;background:linear-gradient(92deg,#f3d27a,#d9a441 55%,#a8742a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#d9a441; }
 	.smd-sub { font-size:13px;color:rgba(255,255,255,.65);margin-top:2px; }
 	.smd-intro { text-align:center;font-size:14px;line-height:1.7;color:#f5ead2;margin:0 0 20px; }
-	.smd-copy-wrap { text-align:center;margin:-6px 0 22px; }
-	.smd-copy-btn { display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(217,164,65,.55);border-radius:14px;color:#f5ead2;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:.2s; }
-	.smd-copy-btn:hover { border-color:#d9a441;background:rgba(255,255,255,.1); }
-	.smd-remind { text-align:center;font-size:13px;line-height:1.7;color:rgba(245,234,210,.72);margin:18px 0 0; }
 	.smd-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:12px; }
 	.smd-tile { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:118px;padding:16px 8px 14px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(217,164,65,.45);border-radius:16px;color:#f5ead2!important;text-decoration:none!important;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:.2s; }
 	.smd-tile:hover { transform:translateY(-2px);border-color:#d9a441;background:rgba(255,255,255,.1);box-shadow:0 10px 20px rgba(0,0,0,.4); }
@@ -932,31 +922,6 @@ function openWeChat() {
 
 function closeWeChat() {
   document.getElementById("wechat-dialog").close();
-}
-
-/* 複製本頁網址 */
-async function copySponsorUrl(btn) {
-  var url = "https://louisliaopiano.com/sponsor/";
-  var original = btn.textContent;
-  function done() {
-    btn.textContent = "已複製 ✓";
-    setTimeout(function () { btn.textContent = original; }, 2000);
-  }
-  try {
-    await navigator.clipboard.writeText(url);
-    done();
-  } catch (error) {
-    var ta = document.createElement("textarea");
-    ta.value = url;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
-    document.body.removeChild(ta);
-    done();
-  }
 }
 </script>
 
