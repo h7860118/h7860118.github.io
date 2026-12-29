@@ -676,6 +676,10 @@ main{overflow-wrap:break-word}
 		}
 		.preview img { display: block;width: 100%;height: auto; }
 		.preview span { display: block;padding: 10px 12px;background: #FFFBF2;color: #6B4E16;font-weight: 700; }
+		.sample-fold { border: 1px solid #e8e2d6;border-radius: 10px;background: #FFFBF2;margin: 8px 0 14px;overflow: hidden; }
+		.sample-fold>summary { list-style: none;cursor: pointer;font-weight: 700;color: #986b30;padding: 12px 14px; }
+		.sample-fold>summary::-webkit-details-marker { display: none; }
+		.sample-fold .preview { border: 0;border-radius: 0;box-shadow: none;margin: 0; }
 
 		/* 內嵌小按鈕（黑金膠囊） */
 		.qa-btn{
@@ -721,10 +725,13 @@ main{overflow-wrap:break-word}
 </p>
 
 <p style="margin:0 0 6px;">範例請參考👇</p>
+<details class="sample-fold">
+<summary>📖 點此展開範例樂譜</summary>
 <a class="ll-preview-link preview" href="/images/預覽-卡農簡譜版.png">
 <img src="/images/預覽-卡農簡譜版.png" alt="簡譜版 首頁預覽">
 <span>樂譜首頁預覽（點我放大）</span>
 </a>
+</details>
 
 <h3 class="title-main" style="font-size:30px;font-weight:900;margin:8px 0 8px;text-align:justify;">訂閱方案 Q&amp;A</h3>
 
