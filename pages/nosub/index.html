@@ -677,28 +677,39 @@ main{overflow-wrap:break-word}
 		.preview img { display: block;width: 100%;height: auto; }
 		.preview span { display: block;padding: 10px 12px;background: #FFFBF2;color: #6B4E16;font-weight: 700; }
 
-		/* 內嵌小按鈕（金色膠囊） */
+		/* 內嵌小按鈕（黑金膠囊） */
 		.qa-btn{
 			display:inline-flex;align-items:center;gap:8px;
-			background:linear-gradient(90deg,#a8742a,#d9a441);
-			color:#fff !important;font-weight:700;font-size:15px;
+			background:linear-gradient(135deg,#111,#444);
+			color:#facc15 !important;font-weight:700;font-size:15px;
 			padding:6px 12px;border-radius:20px;text-decoration:none;
 			box-shadow:0 2px 6px rgba(0,0,0,.15);transition:.25s ease;
 			border:1px solid #8B5E24;
 		}
 		.qa-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 4px 10px rgba(0,0,0,.2);}
 		.qa-btn:active{transform:scale(.96);}
-		.qa-btn:visited{color:#fff !important;} /* 防止變紫 */
+		.qa-btn:visited{color:#facc15 !important;} /* 防止變紫 */
 
-		/* 底部大型 CTA 按鈕 */
-		.cta-btn{
-			text-decoration:none;display:block;border-radius:16px;padding:16px 18px;
-			background:linear-gradient(90deg,#a8742a,#d9a441);border:1px solid #8B5E24;
-			box-shadow:0 4px 12px rgba(0,0,0,0.12);transition:.25s ease;color:#fff !important;
+		/* 黑金 LINE 客服按鈕（同 line-pay 頁 .support-btn） */
+		.support-btn {
+			display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 22px; border-radius: 16px; font-size: 17px; font-weight: 800; text-decoration: none; background: linear-gradient(135deg, #111, #444); color: #fff; box-shadow: 0 6px 14px rgba(0, 0, 0, .25); transition: transform .25s; width: min(100%, 360px); box-sizing: border-box; margin-top: 18px;
 		}
-		.cta-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 18px rgba(0,0,0,.2);}
-		.cta-btn:active{transform:scale(.98);}
-		.cta-btn:visited{color:#fff !important;}
+
+		.support-btn:hover {
+			transform: translateY(-2px); text-decoration: none;
+		}
+
+		.support-btn .arrow {
+			display: grid; place-items: center; min-width: 34px; height: 34px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, .6); color: #fff; font-weight: 900;
+		}
+
+		.flash-gold {
+			background: linear-gradient(90deg, #facc15, #fef3c7, #facc15); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; font-size: 17px;
+		}
+
+		@keyframes shine {
+			to { background-position: 200% center; }
+		}
 	</style>
 
 <h2 class="title-main" style="font-size:30px;font-weight:900;margin:0 0 8px;text-align:justify;">單行簡譜是什麼？</h2>
@@ -718,7 +729,7 @@ main{overflow-wrap:break-word}
 <div class="qa-card norm">
 <p class="q-gold">Ｑ：要如何訂閱？</p>
 <p class="a-txt">Ａ：限定加入 
-<a href="/pages/llcs/" target="_blank" class="qa-btn">🎧 路易斯 LINE 客服 ↗</a> 會員。
+<a href="/pages/llcs/" class="qa-btn">🎧 路易斯 LINE 客服 ↗</a> 會員。
 </p>
 </div>
 
@@ -745,7 +756,7 @@ main{overflow-wrap:break-word}
 <div class="qa-card alt">
 <p class="q-gold">Ｑ：要如何知道我還剩幾首額度？</p>
 <p class="a-txt">Ａ：請透過 
-<a href="/pages/llcs/" target="_blank" class="qa-btn">🎧 路易斯 LINE 客服 ↗</a> 查詢，會保留對話與圖片記錄。參考 
+<a href="/pages/llcs/" class="qa-btn">🎧 路易斯 LINE 客服 ↗</a> 查詢，會保留對話與圖片記錄。參考 
 <a class="ll-preview-link" href="/images/訂閱額度查詢附圖.png" style="font-weight:700;text-decoration:underline;color:#B87333;">附圖</a>。
 </p>
 </div>
@@ -765,11 +776,9 @@ main{overflow-wrap:break-word}
 <p style="margin:0 0 10px;">請直接點擊下方按鈕聯繫客服：</p>
 
 <div style="margin:14px 0 4px;">
-<a href="/pages/llcs/" target="_blank" class="cta-btn">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.25);">🎧 路易斯 LINE 客服</span>
-<span style="font-size:20px;color:#fff;">↗</span>
-</div>
+<a href="/pages/llcs/" class="support-btn">
+<span class="flash-gold">🎧 路易斯 LINE 客服</span>
+<span class="arrow">↗</span>
 </a>
 </div>
 </div>

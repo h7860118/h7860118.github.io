@@ -717,26 +717,34 @@ main{overflow-wrap:break-word}
     ⚠️ 若確認以上三點後仍收不到信，請再與我聯繫，以免浪費彼此時間。
   </div>
 
-  <!-- 客服按鈕：棕黃色 + 動態效果 -->
+  <!-- 客服按鈕：黑金樣式 -->
   <div style="margin:22px 0 10px;">
-    <a href="/pages/llcs/" target="_blank" style="text-decoration:none;display:block;border-radius:16px;padding:16px 18px;
-              background:linear-gradient(180deg,#c98a4b,#b07935);
-              box-shadow:0 4px 10px rgba(0,0,0,0.12);
-              transition:transform .25s ease,box-shadow .25s ease;">
-      <div style="display:flex;align-items:center;justify-content:space-between;color:#fff;font-weight:800;font-size:18px;">
-        <span style="display:flex;align-items:center;gap:10px;">🎧 聯繫路易斯 LINE 客服</span>
-        <span style="font-size:20px;">↗</span>
-      </div>
+    <a href="/pages/llcs/" class="support-btn">
+      <span class="flash-gold">🎧 聯繫路易斯 LINE 客服</span>
+      <span class="arrow">↗</span>
     </a>
   </div>
 
   <style>
-    a[href*="llcs"]:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    /* 黑金 LINE 客服按鈕（同 line-pay 頁 .support-btn） */
+    .support-btn {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 22px; border-radius: 16px; font-size: 17px; font-weight: 800; text-decoration: none; background: linear-gradient(135deg, #111, #444); color: #fff; box-shadow: 0 6px 14px rgba(0, 0, 0, .25); transition: transform .25s; width: min(100%, 360px); box-sizing: border-box; margin-top: 18px;
     }
-    a[href*="llcs"]:active {
-      transform: scale(.97);
+
+    .support-btn:hover {
+      transform: translateY(-2px); text-decoration: none;
+    }
+
+    .support-btn .arrow {
+      display: grid; place-items: center; min-width: 34px; height: 34px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, .6); color: #fff; font-weight: 900;
+    }
+
+    .flash-gold {
+      background: linear-gradient(90deg, #facc15, #fef3c7, #facc15); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; font-size: 17px;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
     }
   </style>
 
