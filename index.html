@@ -315,6 +315,19 @@ button { font: inherit; }
 .ll-btn--gold {
   background: linear-gradient(135deg,#111,#444);
   color: #facc15 !important;
+  justify-content: space-between;
+  padding: 0 9px 0 18px;
+}
+
+.ll-btn--gold .arrow {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,.6);
+  color: #fff;
+  font-weight: 900;
 }
 
 .studio-image {
@@ -694,7 +707,8 @@ summary:focus-visible {
           target="_blank"
           rel="noopener noreferrer"
           class="ll-btn ll-btn--gold">
-          ✦ 路易斯 Line 客服
+          <span>✦ 路易斯 Line 客服</span>
+          <span class="arrow">↗</span>
         </a>
       </div>
 
