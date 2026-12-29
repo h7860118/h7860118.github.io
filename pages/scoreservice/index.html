@@ -676,8 +676,8 @@ main{overflow-wrap:break-word}
 <li>填寫推薦樂曲表單</li>
 </ol>
 <div class="btn-row">
-<a class="btn orange" href="https://lin.ee/aAgocM5" target="_blank" rel="noopener">🎖 點擊我加入會員</a>
-<a class="btn green" href="/pages/pianorecommend/" target="_blank" rel="noopener">🎹 填寫推薦樂曲表單</a>
+<a class="support-btn" href="https://lin.ee/aAgocM5" target="_blank" rel="noopener"><span class="flash-gold">🎖 點擊我加入會員</span><span class="arrow">↗</span></a>
+<a class="btn btn-gold" href="/pages/pianorecommend/">🎹 填寫推薦樂曲表單</a>
 </div>
 </div>
 </div>
@@ -695,8 +695,8 @@ main{overflow-wrap:break-word}
 
 <p>提供多種樂譜版型可選；若有特殊需求，可透過路易斯 <strong>LINE</strong> 客服即時討論。</p>
 <div class="btn-row">
-<a class="btn purple" href="/pages/pianocustscore/" target="_blank" rel="noopener">🎹 填寫客製化表單</a>
-<a class="btn blue" href="https://lin.ee/aAgocM5" target="_blank" rel="noopener">🎺 路易斯 LINE 客服</a>
+<a class="btn btn-gold" href="/pages/pianocustscore/">🎹 填寫客製化表單</a>
+<a class="support-btn" href="https://lin.ee/aAgocM5" target="_blank" rel="noopener"><span class="flash-gold">🎺 路易斯 LINE 客服</span><span class="arrow">↗</span></a>
 </div>
 </div>
 </div>
@@ -761,20 +761,34 @@ main{overflow-wrap:break-word}
 		transform: scale(.98);
 	}
 	
-	.btn.orange {
-		background: linear-gradient(180deg, #f9a825, #ef6c00);
+	.btn-gold {
+		background: linear-gradient(180deg, #d9a441, #a8742a); border: 1px solid #8B5E24;
+	}
+	/* 黑金 LINE 客服按鈕（比照匯款頁 .support-btn 全套） */
+	
+	.support-btn {
+		display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 20px; border-radius: 14px; font-weight: 800; font-size: 16px; text-decoration: none; background: linear-gradient(135deg, #111, #444); color: #fff; box-shadow: 0 6px 14px rgba(0, 0, 0, .25); transition: transform .25s; width: fit-content; min-width: 220px;
 	}
 	
-	.btn.green {
-		background: linear-gradient(180deg, #4caf50, #2e7d32);
+	.support-btn:hover {
+		transform: translateY(-2px); text-decoration: none;
 	}
 	
-	.btn.purple {
-		background: linear-gradient(180deg, #8e24aa, #5e35b1);
+	.support-btn .arrow {
+		display: grid; place-items: center; min-width: 34px; height: 34px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, .6); color: #fff; font-weight: 900;
 	}
 	
-	.btn.blue {
-		background: linear-gradient(180deg, #42a5f5, #1565c0);
+	.flash-gold {
+		background: linear-gradient(90deg, #facc15, #fef3c7, #facc15); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; font-size: 15.5px; text-decoration: none;
+	}
+	
+	@keyframes shine {
+		to { background-position: 200% center; }
+	}
+	
+	@media (prefers-reduced-motion: reduce) {
+		.flash-gold { animation: none; }
+		.support-btn { transition: none; }
 	}
 	/* 手機直排 */
 	
