@@ -1066,6 +1066,12 @@ function formatDate(s) {
   return s;
 }
 
+function formatSlashDate(s) {
+  var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s || "");
+  if (m) return m[1] + "/" + Number(m[2]) + "/" + Number(m[3]);
+  return s;
+}
+
 function el(tag, cls, text) {
   var e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -1094,7 +1100,9 @@ function renderSub(o) {
   box.appendChild(remain);
 
   if (o.pre > 0) {
-    box.appendChild(el("p", "sb-pre", "先前已領 " + o.pre + " 首（明細自建檔後逐筆記錄）"));
+    var preText = "先前已領 " + o.pre + " 首";
+    preText += o.sd ? "（明細自 " + formatSlashDate(o.sd) + " 起逐筆記錄）" : "（明細自建檔後逐筆記錄）";
+    box.appendChild(el("p", "sb-pre", preText));
   }
 
   box.appendChild(el("h3", "sb-records-title", "已領紀錄"));
