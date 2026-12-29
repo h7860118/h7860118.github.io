@@ -708,19 +708,21 @@ main{overflow-wrap:break-word}
     transition: transform 180ms cubic-bezier(.2,.8,.2,1), opacity 160ms ease;
   }
 
-  /* 陰影層（hover/active 只改 opacity） */
+  /* 陰影層（hover/active 只改 opacity；自成合成層、單層陰影省力） */
   .plan-card::after {
     content:""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-    box-shadow: 0 20px 36px rgba(0,0,0,.24), 0 14px 14px rgba(0,0,0,.18);
+    box-shadow: 0 16px 28px rgba(0,0,0,.22);
     opacity: 0; transition: opacity 160ms ease;
+    transform: translateZ(0); will-change: opacity;
   }
 
-  /* 亮邊框光暈 */
+  /* 亮邊框光暈（自成合成層、單層小範圍光暈，亮起來的樣子不變） */
   .plan-card::before {
     content:""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none;
     border: 2px solid rgba(255,255,255,0.9);
-    box-shadow: 0 0 18px rgba(255,255,255,0.7), 0 0 30px rgba(255,255,255,0.4);
+    box-shadow: 0 0 14px rgba(255,255,255,.55);
     opacity: 0; transition: opacity 180ms ease;
+    transform: translateZ(0); will-change: opacity;
   }
 
   /* hover：微放大 + 陰影/光暈顯現 */
@@ -773,11 +775,11 @@ main{overflow-wrap:break-word}
     .plans-grid.mobile-fit {
       max-width: 100%; padding: 8px; gap: 10px;
       grid-template-columns: repeat(2,1fr);
-      height: 100dvh; box-sizing: border-box;
+      height: 100svh; box-sizing: border-box;
     }
     .plans-grid.mobile-fit .plan-card {
       aspect-ratio: auto;
-      height: calc((100dvh - 16px - 10px)/2);
+      height: calc((100svh - 16px - 10px)/2);
       border-radius: 20px;
     }
     .plans-grid.mobile-fit .card-media { height: 58%; }
