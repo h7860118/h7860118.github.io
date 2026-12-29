@@ -580,46 +580,36 @@ main table{max-width:100%}
 main{overflow-wrap:break-word}
 </style>
 <style>
-/* 購買方式雙卡 hover 浮起（2026-12-29 Louis 指定：滑鼠移上去要動一下，讓客人知道可以點；兩卡本身即整張 <a> 連結。box-shadow 寫在行內樣式，故 hover/active 需 !important 才蓋得過；底色與 pill 色不動） */
-main a[href="/pages/mymusicsheetpt/"],
+/* 購買方式雙卡 hover 浮起（2026-12-29 Louis 指定：滑鼠移上去要動一下，讓客人知道可以點；兩卡本身即整張 <a> 連結。第 122 筆修卡頓：transition 只留 transform，陰影改靜態固定值、不進動畫——大面積 box-shadow 每幀重繪是卡頓主因，比照 subscription 第 114 筆修法。基底陰影需蓋過行內樣式，故用 !important；底色與 pill 色不動） */
+main a[href="/pages/mymusicsheetpt/"] {
+  transition: transform .25s ease;
+  box-shadow: 0 12px 28px rgba(239,68,68,.22) !important;
+}
+
 main a[href="/pages/cso/"] {
-  transition: transform .25s ease, box-shadow .25s ease;
+  transition: transform .25s ease;
+  box-shadow: 0 12px 28px rgba(58,42,18,.12) !important;
 }
 
-main a[href="/pages/mymusicsheetpt/"]:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 38px rgba(239,68,68,.32) !important;
-}
-
+main a[href="/pages/mymusicsheetpt/"]:hover,
 main a[href="/pages/cso/"]:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 38px rgba(58,42,18,.18) !important;
 }
 
-main a[href="/pages/mymusicsheetpt/"]:active {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(239,68,68,.22) !important;
-}
-
+main a[href="/pages/mymusicsheetpt/"]:active,
 main a[href="/pages/cso/"]:active {
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(58,42,18,.12) !important;
 }
 
-/* 卡內 pill 按鈕跟著卡片 hover 一起放大 */
+/* 卡內 pill 按鈕跟著卡片 hover 一起放大（只動 transform，不加陰影動畫） */
 main a[href="/pages/mymusicsheetpt/"] > span,
 main a[href="/pages/cso/"] > span {
-  transition: transform .25s ease, box-shadow .25s ease;
+  transition: transform .25s ease;
 }
 
-main a[href="/pages/mymusicsheetpt/"]:hover > span {
-  transform: scale(1.05);
-  box-shadow: 0 8px 18px rgba(0,0,0,.22);
-}
-
+main a[href="/pages/mymusicsheetpt/"]:hover > span,
 main a[href="/pages/cso/"]:hover > span {
   transform: scale(1.05);
-  box-shadow: 0 8px 18px rgba(58,42,18,.28);
 }
 
 @media (prefers-reduced-motion: reduce) {
