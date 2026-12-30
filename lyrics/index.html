@@ -208,6 +208,37 @@
       filter: brightness(.96);
     }
 
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 4px 18px;
+      font-size: 15px;
+    }
+
+    .mode-bar .mode-label {
+      font-weight: 700;
+    }
+
+    .mode-bar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fffaf4;
+      border-radius: 999px;
+      padding: 8px 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(121, 85, 61, 0.18);
+    }
+
+    .mode-bar input[type="radio"] {
+      accent-color: #a4713d;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
     .footer-note {
       margin-top: 18px;
       font-size: 13px;
@@ -394,6 +425,13 @@
       <div class="intro-item">✔ 本工具完全在瀏覽器運算，不會上傳任何資料。</div>
     </div>
 
+    <!-- 換行處理模式 -->
+    <div class="mode-bar">
+      <span class="mode-label">換行處理：</span>
+      <label><input type="radio" name="lineMode" value="merge" checked /> 合併成一段（姚船長式）</label>
+      <label><input type="radio" name="lineMode" value="keep" /> 保留換行</label>
+    </div>
+
     <!-- 主體：左歌詞 / 按鈕 / 右歌詞 -->
     <div class="panel">
       <div>
@@ -520,12 +558,22 @@
       return t;
     }
 
+    // 依「換行處理」模式轉換：merge = 全部合併成一段（換行改空格、空行消失）；keep = 保留換行
+    function convertLyrics(text) {
+      const mode = document.querySelector('input[name="lineMode"]:checked').value;
+      const t = processLyrics(text);
+      if (mode === "merge") {
+        return t.replace(/\s*\n\s*/g, " ").replace(/ {2,}/g, " ").trim();
+      }
+      return t;
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       const inputEl  = document.getElementById("inputLyrics");
       const outputEl = document.getElementById("outputLyrics");
 
       document.getElementById("btnConvert").addEventListener("click", () => {
-        outputEl.value = processLyrics(inputEl.value);
+        outputEl.value = convertLyrics(inputEl.value);
       });
 
       document.getElementById("btnClear").addEventListener("click", () => {
@@ -557,7 +605,7 @@
         try {
           const text = await navigator.clipboard.readText();
           inputEl.value = text;
-          const processed = processLyrics(text);
+          const processed = convertLyrics(text);
           outputEl.value = processed;
           await navigator.clipboard.writeText(processed);
           alert("✔ 已完成：貼上 ➜ 轉換 ➜ 複製！");
