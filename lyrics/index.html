@@ -586,18 +586,16 @@
           const text = await navigator.clipboard.readText();
           inputEl.value = text;
         } catch (err) {
-          alert("⚠️ 無法讀取剪貼簿，請手動貼上。");
+          inputEl.focus();
         }
       });
 
       document.getElementById("btnCopy").addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(outputEl.value);
-          alert("已複製！");
         } catch (err) {
           outputEl.select();
           document.execCommand("copy");
-          alert("已嘗試複製，如未成功請手動複製。");
         }
       });
 
@@ -608,9 +606,8 @@
           const processed = convertLyrics(text);
           outputEl.value = processed;
           await navigator.clipboard.writeText(processed);
-          alert("✔ 已完成：貼上 ➜ 轉換 ➜ 複製！");
         } catch (err) {
-          alert("⚠️ 無法一鍵完成，請分步操作（貼上 → 轉換 → 複製）。");
+          // 讀不到剪貼簿時不跳提示，靜默失敗
         }
       });
 
