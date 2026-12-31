@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="512x512" href="https://louisliaopiano.com/favicon.png">
+<link rel="icon" type="image/x-icon" href="https://louisliaopiano.com/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="https://louisliaopiano.com/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="https://louisliaopiano.com/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="LouisLiao">
+<meta name="description" content="演奏許願牆：許願想聽 LouisLiao Piano 演奏的曲目，越多人許願，越優先做成演奏影片上傳 YouTube。">
+<meta property="og:title" content="演奏許願牆｜LouisLiao Piano 鋼琴編曲">
+<meta property="og:description" content="想聽我彈哪一首歌？在這裡許願，越多人許願越優先做成演奏影片。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://louisliaopiano.com/wishwall/">
+<link rel="canonical" href="https://louisliaopiano.com/wishwall/">
+<meta property="og:image" content="https://louisliaopiano.com/images/%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%B0%81%E9%9D%A2.jpeg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="4032">
+<meta property="og:image:height" content="2268">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="演奏許願牆｜LouisLiao Piano 鋼琴編曲">
+<meta name="twitter:description" content="想聽我彈哪一首歌？在這裡許願，越多人許願越優先做成演奏影片。">
+<meta name="twitter:image" content="https://louisliaopiano.com/images/%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%B0%81%E9%9D%A2.jpeg">
+<title>演奏許願牆｜LouisLiao Piano 鋼琴編曲</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", Arial, sans-serif; }
+button { font: inherit; }
+.site-container { width: 100%; max-width: 1200px; margin: auto; padding: 0 20px; }
+.site-topbar { background: #f3e9d2; }
+.site-topbar-inner { max-width: 1200px; margin: 0 auto; padding: 7px 20px; display: flex; align-items: center; }
+.topbar-search { display: flex; align-items: center; width: 224px; height: 34px; padding: 0 8px 0 6px; background: #fff; border-radius: 999px; box-shadow: 0 1px 4px rgba(58,42,18,.16); }
+.topbar-search button { display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 6px; background: none; border: none; cursor: pointer; }
+.topbar-search input { flex: 1; min-width: 0; margin: 0; padding: 0; border: none; outline: none; background: transparent; font: inherit; font-size: 14px; color: #333; -webkit-appearance: none; appearance: none; }
+.site-banner { display: block; width: 100%; height: auto; margin: 30px auto; }
+.site-nav { border-top: 1px solid #777; border-bottom: 1px solid #777; margin: 28px 0 38px; }
+.nav-list { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 30px; padding: 12px; margin: 0; list-style: none; }
+.nav-list a { display: block; padding: 9px 4px; font-size: 17px; color: #333; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.nav-list a:visited { color: #333; }
+.footer-links a:visited { color: #333; }
+.site-nav .nav-list a:hover { color: #986b30; text-decoration: none; }
+.site-nav .nav-list .has-dropdown:hover > a, .site-nav .nav-list .has-dropdown:focus-within > a, .site-nav .nav-list .has-dropdown.open > a, .site-nav .nav-list .nav-dropdown a:hover { color: #986b30; }
+.nav-list .has-dropdown { position: relative; display: flex; align-items: center; }
+.nav-list .has-dropdown > a { display: inline-block; }
+.nav-toggle { background: none; border: none; margin: 0; padding: 9px 4px 9px 0; font-size: 13px; line-height: 1; color: #333; cursor: pointer; }
+.site-nav .nav-list .nav-toggle:hover, .site-nav .nav-list .nav-toggle:focus-visible { color: #986b30; }
+.nav-list .has-dropdown:hover .nav-dropdown, .nav-list .has-dropdown:focus-within .nav-dropdown, .nav-list .has-dropdown.open .nav-dropdown { display: block; }
+.nav-dropdown { display: none; position: absolute; top: 100%; left: 0; z-index: 20; min-width: 200px; padding: 7px; background: #fff; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.nav-dropdown::before { content: ""; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
+.nav-dropdown a, .nav-dropdown span { display: block; padding: 10px; font-size: 15px; white-space: normal; }
+.nav-dropdown span { color: #888; }
+.site-footer { margin-top: 65px; padding: 0 0 35px; color: #333; }
+.footer-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.footer-heading { font-size: 16px; font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid #999; margin: 0 0 18px; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.footer-links a, .footer-links button { color: #333; text-decoration: none; background: none; border: none; padding: 0; cursor: pointer; font-size: 15px; text-align: left; }
+.footer-links a:hover, .footer-links button:hover { color: #986b30; text-decoration: underline; }
+.footer-social { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.social-icon { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; color: #fff; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,.12); transition: transform .2s ease; }
+.social-icon:hover { transform: translateY(-3px); }
+.social-icon svg { display: block; width: 25px; height: 25px; }
+.social-fb { background: #1877f2; }
+.social-ig { background: linear-gradient(135deg,#f58529 0%,#dd2a7b 45%,#8134af 75%,#515bd4 100%); }
+.social-yt { background: #ff0000; }
+.footer-copyright { text-align: center; color: #777; font-size: 13px; margin-top: 65px; }
+.wechat-dialog { border: none; border-radius: 16px; padding: 24px; width: min(92vw,420px); max-height: 90vh; overflow-y: auto; box-shadow: 0 18px 70px rgba(0,0,0,.25); text-align: center; }
+.wechat-dialog::backdrop { background: rgba(0,0,0,.55); }
+.wechat-dialog h2 { font-size: 20px; margin: 0 0 12px; }
+.wechat-dialog p { font-size: 14px; color: #666; }
+.wechat-dialog img { display: block; width: 100%; max-width: 320px; height: auto; margin: 14px auto; }
+.wechat-close { padding: 10px 26px; border: 1px solid #ccc; background: #f7f7f7; border-radius: 10px; cursor: pointer; }
+.line-float { position: fixed; right: 24px; bottom: 24px; width: 62px; height: 62px; border-radius: 50%; background: #06c755; color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 5px 18px rgba(0,0,0,.20); z-index: 9999; transition: transform .2s ease; animation: linePulse 1.8s ease-out infinite; }
+@keyframes linePulse { 0% { box-shadow: 0 0 0 0 rgba(6,199,85,.45); } 70% { box-shadow: 0 0 0 16px rgba(6,199,85,0); } 100% { box-shadow: 0 0 0 0 rgba(6,199,85,0); } }
+@media (prefers-reduced-motion: reduce) { .line-float { animation: none; } }
+.line-float:hover { transform: scale(1.08); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #173b75; outline-offset: 4px; }
+main img { max-width: 100%; height: auto; }
+main { overflow-wrap: break-word; }
+
+/* ===== 許願牆專用 ===== */
+.ww-card { background: #fffaf3; border: 2px solid #8B5E24; border-radius: 18px; padding: 26px 24px; max-width: 780px; margin: 0 auto 38px; box-shadow: 0 6px 16px rgba(0,0,0,.06); }
+.ww-card h1 { margin: 0 0 14px; font-size: 28px; font-weight: 900; color: #3a2a12; text-align: center; }
+.ww-card h2 { margin: 0 0 16px; font-size: 22px; font-weight: 900; color: #3a2a12; }
+.ww-lead { font-size: 15.5px; line-height: 1.9; color: #3a2a12; margin: 0 0 12px; }
+.ww-lead .em { color: #986b30; font-weight: 800; }
+.ww-diff { background: #fff; border: 1px solid #e8dcc3; border-left: 5px solid #986b30; border-radius: 10px; padding: 13px 16px; font-size: 14.5px; line-height: 1.8; color: #3a2a12; margin: 16px 0 4px; }
+.ww-diff a { color: #986b30; font-weight: 800; }
+.ww-field { margin: 0 0 16px; }
+.ww-field label { display: block; font-weight: 800; color: #3a2a12; margin: 0 0 6px; font-size: 15px; }
+.ww-field .req { color: #b3261e; font-size: 13px; font-weight: 800; margin-left: 6px; }
+.ww-field .opt { color: #8a7a5c; font-size: 13px; font-weight: 600; margin-left: 6px; }
+.ww-field input, .ww-field textarea { width: 100%; padding: 12px 14px; font: inherit; font-size: 15.5px; color: #1f2937; background: #fff; border: 1.5px solid #d8c9a3; border-radius: 10px; -webkit-appearance: none; appearance: none; }
+.ww-field input:focus, .ww-field textarea:focus { outline: 3px solid rgba(217,164,65,.45); outline-offset: 1px; border-color: #986b30; }
+.ww-hint { font-size: 13px; color: #8a7a5c; margin: 5px 0 0; line-height: 1.6; }
+.ww-submit { display: block; width: 100%; padding: 15px 20px; margin-top: 6px; border: none; border-radius: 14px; background: linear-gradient(135deg,#1c1c1c,#3d3d3d); color: #f5c86e; font-size: 17px; font-weight: 900; letter-spacing: .04em; cursor: pointer; box-shadow: 0 6px 14px rgba(0,0,0,.25); transition: transform .2s ease; }
+.ww-submit:hover { transform: translateY(-2px); }
+.ww-spam { background: #fff8e1; border: 1px solid #f0d48a; border-radius: 10px; padding: 12px 16px; font-size: 14px; line-height: 1.8; color: #6b5518; margin: 18px 0 0; }
+.ww-success { display: none; background: #eef7ee; border: 2px solid #4c9a4c; border-radius: 14px; padding: 20px; text-align: center; }
+.ww-success h3 { margin: 0 0 10px; font-size: 19px; color: #256b25; }
+.ww-success p { margin: 0; font-size: 15px; line-height: 1.9; color: #2f4a2f; }
+.ww-rank { list-style: none; margin: 0; padding: 0; }
+.ww-rank li { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #e8dcc3; border-radius: 12px; padding: 12px 16px; margin: 0 0 10px; }
+.ww-no { flex: none; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg,#d9a441,#a8742a); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.ww-song { flex: 1; min-width: 0; }
+.ww-song .t { font-weight: 900; color: #1f2937; font-size: 16px; }
+.ww-song .s { color: #8a7a5c; font-size: 13.5px; }
+.ww-votes { flex: none; font-weight: 900; color: #986b30; font-size: 15px; white-space: nowrap; }
+.ww-done-badge { display: inline-block; background: #256b25; color: #fff; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 10px; margin-left: 8px; vertical-align: 2px; }
+.ww-watch { flex: none; display: inline-block; padding: 8px 14px; border-radius: 999px; background: linear-gradient(135deg,#1c1c1c,#3d3d3d); color: #f5c86e !important; font-size: 13.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.ww-note { font-size: 13px; color: #8a7a5c; line-height: 1.7; margin: 12px 0 0; }
+.preview-tag { max-width: 780px; margin: 0 auto 18px; text-align: center; font-size: 13px; font-weight: 800; color: #986b30; background: #fdf3e0; border: 1px dashed #d9a441; border-radius: 10px; padding: 8px 12px; }
+@media (max-width: 600px) {
+  .site-container { padding: 0 12px; }
+  .site-banner { margin: 15px auto 22px; }
+  .site-nav { margin: 20px 0 28px; }
+  .nav-list { gap: 0 15px; padding: 8px 4px; }
+  .nav-list a { font-size: 14px; }
+  .nav-dropdown { min-width: 170px; }
+  .nav-list li:last-child .nav-dropdown { left: auto; right: 0; }
+  .ww-card { padding: 20px 15px; }
+  .ww-card h1 { font-size: 23px; }
+  .ww-rank li { flex-wrap: wrap; }
+  .site-footer { margin-top: 45px; }
+  .footer-columns { grid-template-columns: 1fr; gap: 35px; }
+  .footer-copyright { margin-top: 45px; }
+  .line-float { right: 16px; bottom: 18px; width: 56px; height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .social-icon, .line-float, .ww-submit { transition: none; } }
+</style>
+</head>
+<body>
+<div class="site-topbar">
+  <div class="site-topbar-inner">
+    <form class="topbar-search" method="GET" action="https://louisliaopiano.com/search/" role="search">
+      <button type="submit" aria-label="搜尋曲目">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+      </button>
+      <input type="search" name="q" placeholder="搜尋" aria-label="搜尋曲目" autocomplete="off">
+    </form>
+  </div>
+</div>
+
+<div class="site-container">
+  <header>
+    <img src="https://louisliaopiano.com/images/%E5%AE%98%E7%B6%B2%E9%A6%96%E9%A0%81%E7%B8%AE%E5%9C%96.webp" alt="LouisLiao Piano 鋼琴編曲品牌橫幅" class="site-banner">
+  </header>
+
+  <nav class="site-nav" aria-label="主要導覽">
+    <ul class="nav-list">
+      <li><a href="https://louisliaopiano.com/">首頁</a></li>
+      <li>
+        <div class="has-dropdown"><a href="https://louisliaopiano.com/pages/scoreservice/">製作樂譜服務</a><button class="nav-toggle" type="button" aria-label="展開製作樂譜服務選單" aria-expanded="false">▾</button>
+          <div class="nav-dropdown">
+            <a href="https://louisliaopiano.com/pages/pianorecommend/">推薦樂曲</a>
+            <a href="https://louisliaopiano.com/pages/pianocustscore/">客製化樂譜</a>
+            <a href="https://louisliaopiano.com/pages/orderstatus/">客製訂單進度查詢</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="https://louisliaopiano.com/pages/yt/">YT頻道</a></li>
+      <li><a href="https://louisliaopiano.com/wishwall/" aria-current="page">演奏許願牆</a></li>
+      <li><a href="https://louisliaopiano.com/search/">鋼琴曲目表</a></li>
+      <li>
+        <div class="has-dropdown"><a href="https://www.mymusic5.com/zh-hant/h7860118" target="_blank" rel="noopener noreferrer">樂譜合作平台</a><button class="nav-toggle" type="button" aria-label="展開樂譜合作平台選單" aria-expanded="false">▾</button>
+          <div class="nav-dropdown">
+            <a href="https://louisliaopiano.com/pages/mymusicsheetpt/">mymusic5購買教學</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="has-dropdown"><a href="https://louisliaopiano.com/lyrics/">實用小工具</a><button class="nav-toggle" type="button" aria-label="展開實用小工具選單" aria-expanded="false">▾</button>
+          <div class="nav-dropdown">
+            <a href="https://louisliaopiano.com/lyrics/">歌詞空格編輯器</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- 說明＋表單 -->
+    <section class="ww-card" aria-label="演奏許願牆">
+      <h1>🎹 演奏許願牆</h1>
+      <p class="ww-lead">想聽我彈哪一首歌？在這裡許願就好。<span class="em">同一首歌許願的人越多，我越優先把它做成演奏影片</span>，上傳到 YouTube 頻道。</p>
+      <p class="ww-lead">許願方式很簡單：填曲名和 Email，送出後到信箱點一下確認連結，這一票才算生效（避免有人灌票，請見諒）。</p>
+      <div class="ww-diff">這裡許的是<strong>演奏影片</strong>，不是樂譜。想要樂譜的話，請改走 <a href="https://louisliaopiano.com/pages/pianorecommend/">推薦樂曲</a> 或 <a href="https://louisliaopiano.com/pages/pianocustscore/">客製化樂譜</a>。</div>
+
+      <form id="wish-form" novalidate style="margin-top:22px;">
+        <div class="ww-field">
+          <label for="f-title">曲名<span class="req">必填</span></label>
+          <input id="f-title" name="title" type="text" placeholder="例：晴天" autocomplete="off">
+        </div>
+        <div class="ww-field">
+          <label for="f-singer">歌手<span class="opt">選填，知道的話請填</span></label>
+          <input id="f-singer" name="singer" type="text" placeholder="例：周杰倫" autocomplete="off">
+          <p class="ww-hint">同名的歌很多，填歌手比較不會認錯首。</p>
+        </div>
+        <div class="ww-field">
+          <label for="f-email">Email<span class="req">必填</span></label>
+          <input id="f-email" name="email" type="email" placeholder="例：music@example.com" autocomplete="email">
+          <p class="ww-hint">確認信會寄到這裡，點信中的連結許願才生效。假信箱收不到信，就不會計票。</p>
+        </div>
+        <div class="ww-field">
+          <label for="f-link">原曲連結<span class="opt">選填</span></label>
+          <input id="f-link" name="link" type="url" placeholder="YouTube 連結（有貼最不會認錯版本）" autocomplete="off">
+        </div>
+        <div class="ww-field">
+          <label for="f-msg">想說的話<span class="opt">選填</span></label>
+          <textarea id="f-msg" name="message" rows="3" placeholder="想對這首歌或對我說的話（只給我看，不會公開）"></textarea>
+        </div>
+        <input type="text" name="website" id="f-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+        <p id="wish-error" role="alert" style="display:none;color:#b3261e;font-weight:700;font-size:14.5px;margin:0 0 12px;"></p>
+        <button class="ww-submit" type="submit" id="wish-submit">送出許願 🎵</button>
+        <div class="ww-spam">📮 送出後請到信箱收確認信，點信中的連結才算完成許願。<strong>沒收到請先看垃圾信件匣</strong>，有時候會被信箱誤丟過去。許願的人很多時，確認信可能隔天才寄出，請耐心等候。</div>
+      </form>
+
+      <div class="ww-success" id="wish-success" role="status">
+        <h3 id="wish-success-title">✅ 已收到你的許願！</h3>
+        <p id="wish-success-text">確認信已寄出。<br>請到信箱點確認連結，你這一票才會生效並計入排行榜。<br>沒看到信的話，請先翻一下<strong>垃圾信件匣</strong>；許願的人很多時，確認信可能隔天才寄出。</p>
+      </div>
+    </section>
+
+    <!-- 排行榜 -->
+    <section class="ww-card" aria-label="許願排行榜">
+      <h2>🏆 許願排行榜</h2>
+      <ol class="ww-rank" id="rank-list">
+        <li><div class="ww-song"><span class="s">排行榜載入中…</span></div></li>
+      </ol>
+      <p class="ww-note">排行榜只計算已完成信箱驗證的許願，每天自動更新。同一人對同一首歌只算一票。</p>
+    </section>
+
+    <!-- 已完成的演奏 -->
+    <section class="ww-card" id="done-card" aria-label="已完成的演奏" style="display:none;">
+      <h2>🎉 已完成的演奏</h2>
+      <ol class="ww-rank" id="done-list"></ol>
+      <p class="ww-note">許願真的會實現——票數越高的曲目，越優先做成演奏影片。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-columns">
+      <section aria-label="快速連結">
+        <h2 class="footer-heading">快速連結</h2>
+        <div class="footer-links">
+          <a href="https://lin.ee/aAgocM5" target="_blank" rel="noopener noreferrer">路易斯Line客服</a>
+          <button type="button" onclick="openWeChat()">WeChat客服</button>
+          <a href="https://louisliaopiano.com/email/">聯繫信箱</a>
+        </div>
+      </section>
+      <section aria-label="關注我們">
+        <h2 class="footer-heading">關注我們</h2>
+        <div class="footer-social">
+          <a class="social-icon social-fb" href="https://www.facebook.com/louis.liaopiano" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.5 21V13.8H16.2L16.6 10.8H13.5V8.9C13.5 8 13.8 7.4 15 7.4H16.7V4.7C16.4 4.7 15.5 4.6 14.4 4.6C12.1 4.6 10.5 6 10.5 8.5V10.8H8V13.8H10.5V21H13.5Z"/></svg>
+          </a>
+          <a class="social-icon social-ig" href="https://www.instagram.com/louisliaopiano/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="4.5" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="3.6" stroke="white" stroke-width="2"/><circle cx="17.2" cy="6.9" r="1.2" fill="white"/></svg>
+          </a>
+          <a class="social-icon social-yt" href="https://www.youtube.com/c/LouisLiaoPiano鋼琴編曲" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5.5" width="20" height="13" rx="4" fill="white"/><path d="M10 9L16 12L10 15Z" fill="#ff0000"/></svg>
+          </a>
+        </div>
+      </section>
+    </div>
+    <div class="footer-copyright">© <span id="copyright-year">2026</span> LouisLiao Piano 鋼琴編曲</div>
+  </footer>
+</div>
+
+<dialog class="wechat-dialog" id="wechat-dialog" aria-label="WeChat 客服 QR Code">
+  <h2>LouisLiao Piano 微信客服</h2>
+  <p>掃描 QR Code，加我為好友</p>
+  <img src="https://louisliaopiano.com/images/%E5%BE%AE%E4%BF%A1%E5%B0%81%E9%9D%A2.JPG" alt="LouisLiao Piano 微信加好友 QR Code">
+  <button type="button" class="wechat-close" onclick="closeWeChat()">關閉</button>
+</dialog>
+
+<a href="https://lin.ee/aAgocM5" class="line-float" target="_blank" rel="noopener noreferrer" aria-label="聯絡路易斯 LINE 客服" title="路易斯 LINE 客服">
+  <svg width="47" height="47" viewBox="0 0 100 100" aria-hidden="true" focusable="false" style="display:block">
+    <path d="M27 13h46a19 19 0 0 1 19 19v22a19 19 0 0 1-19 19H45l-20 15 5-15H27a19 19 0 0 1-19-19V32a19 19 0 0 1 19-19z" fill="#fff"/>
+    <text x="50" y="43" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="900" letter-spacing="1" fill="#06C755">LINE</text>
+  </svg>
+</a>
+
+<script>
+function openWeChat() { document.getElementById("wechat-dialog").showModal(); }
+function closeWeChat() { document.getElementById("wechat-dialog").close(); }
+document.getElementById("copyright-year").textContent = new Date().getFullYear();
+document.querySelectorAll('.nav-toggle').forEach(function (btn) {
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var item = btn.closest('.has-dropdown');
+    var wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.has-dropdown.open').forEach(function (el) {
+      el.classList.remove('open');
+      var b = el.querySelector('.nav-toggle');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+    if (!wasOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+  });
+});
+document.addEventListener('click', function () {
+  document.querySelectorAll('.has-dropdown.open').forEach(function (el) {
+    el.classList.remove('open');
+    var b = el.querySelector('.nav-toggle');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  });
+});
+/* 演奏許願牆：送出許願＋讀取排行榜（Apps Script 後端） */
+var WISH_API = 'https://script.google.com/macros/s/AKfycbyMl1D3Q5uKS5VRwT2LtCXucbb8WBDDmxDVB-OgUXtKwnCzim5wt-_s5nsnq4W_ad7z/exec';
+function wwEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function wwRender(data) {
+  var rank = (data && data.ranking) || [];
+  var done = (data && data.done) || [];
+  var rl = document.getElementById('rank-list');
+  if (!rank.length) {
+    rl.innerHTML = '<li><div class="ww-song"><span class="t">目前還沒有許願</span><br><span class="s">來當第一個許願的人吧！</span></div></li>';
+  } else {
+    rl.innerHTML = rank.map(function (it, i) {
+      return '<li><span class="ww-no">' + (i + 1) + '</span><div class="ww-song"><span class="t">' + wwEsc(it.title) + '</span>' +
+        (it.singer ? '<br><span class="s">' + wwEsc(it.singer) + '</span>' : '') +
+        '</div><span class="ww-votes">' + it.votes + ' 人許願</span></li>';
+    }).join('');
+  }
+  var dc = document.getElementById('done-card');
+  if (done.length) {
+    dc.style.display = '';
+    document.getElementById('done-list').innerHTML = done.map(function (it) {
+      return '<li><div class="ww-song"><span class="t">' + wwEsc(it.title) + '</span><span class="ww-done-badge">已完成演奏</span>' +
+        (it.singer ? '<br><span class="s">' + wwEsc(it.singer) + '</span>' : '') +
+        '</div><span class="ww-votes">' + it.votes + ' 人許願</span>' +
+        (it.youtube ? '<a class="ww-watch" href="' + wwEsc(it.youtube) + '" target="_blank" rel="noopener noreferrer">▶ 看演奏</a>' : '') + '</li>';
+    }).join('');
+  } else { dc.style.display = 'none'; }
+}
+(function loadRank() {
+  var s = document.createElement('script');
+  s.src = WISH_API + '?action=data&cb=wwRender&_=' + Date.now();
+  s.onerror = function () {
+    document.getElementById('rank-list').innerHTML = '<li><div class="ww-song"><span class="s">排行榜暫時載入失敗，請稍後重新整理頁面。</span></div></li>';
+  };
+  document.head.appendChild(s);
+})();
+document.getElementById('wish-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = this;
+  var err = document.getElementById('wish-error');
+  var btn = document.getElementById('wish-submit');
+  var title = document.getElementById('f-title').value.trim();
+  var email = document.getElementById('f-email').value.trim();
+  err.style.display = 'none';
+  if (!title) { err.textContent = '請先填曲名'; err.style.display = 'block'; document.getElementById('f-title').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Email 格式好像不對，請再檢查一次'; err.style.display = 'block'; document.getElementById('f-email').focus(); return; }
+  var data = new FormData(form);
+  btn.disabled = true; btn.textContent = '送出中…';
+  function showSuccess(mode) {
+    form.style.display = 'none';
+    var box = document.getElementById('wish-success');
+    if (mode === 'already') {
+      document.getElementById('wish-success-title').textContent = '🎵 你已經許願過這首囉';
+      document.getElementById('wish-success-text').innerHTML = '同一個信箱對同一首歌只算一票，你的許願已經在排行榜裡了，謝謝你！';
+    } else if (mode === 'resent') {
+      document.getElementById('wish-success-text').innerHTML = '你之前許願過這首但還沒確認，確認信已重新寄出。<br>請到信箱點確認連結，你這一票才會生效。<br>沒看到信的話，請先翻一下<strong>垃圾信件匣</strong>。';
+    }
+    box.style.display = 'block';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  fetch(WISH_API, { method: 'POST', body: data })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j && j.ok) showSuccess(j.already ? 'already' : (j.resent ? 'resent' : ''));
+      else throw new Error('ng');
+    })
+    .catch(function () {
+      /* CORS 讀不到回應時退回 no-cors 送出（比照站上其他表單），畫面顯示一般成功訊息 */
+      fetch(WISH_API, { method: 'POST', mode: 'no-cors', body: data })
+        .then(function () { showSuccess(''); })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = '送出許願 🎵';
+          err.textContent = '送出失敗，請檢查網路後再試一次'; err.style.display = 'block';
+        });
+    });
+});
+</script>
+</body>
+</html>
