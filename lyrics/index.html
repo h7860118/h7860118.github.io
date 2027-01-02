@@ -822,7 +822,7 @@ main{overflow-wrap:break-word}
 
       <ul class="lyrics-intro">
         <li><span class="check" aria-hidden="true">✔</span><span>中文：移除標點，只保留字與空白，自動在相鄰中文字中插入「一字一空格」，方便 Sibelius 輸入。</span></li>
-        <li><span class="check" aria-hidden="true">✔</span><span>英文：保留單字、撇號與音節連字號（如 WHOO-OH-O），不拆字，僅移除其他標點；全形字母、連字（ﬁ）與重音字母（é）都會正確保留、不漏字。</span></li>
+        <li><span class="check" aria-hidden="true">✔</span><span>英文：保留單字與撇號，不拆字；音節連字號會換成空格分開（WHOO-OH-O → WHOO OH O），僅移除其他標點；全形字母、連字（ﬁ）與重音字母（é）都會正確保留、不漏字。</span></li>
         <li><span class="check" aria-hidden="true">✔</span><span>本工具完全在瀏覽器運算，不會上傳任何資料。</span></li>
       </ul>
 
@@ -1040,12 +1040,10 @@ function normalizeEnglishApostrophes(text) {
 //    - 空白（含換行）
 //    - 半形撇號 '
 function removeAllPunctuation(text) {
-  // 先保護「字母或數字之間」的連字號（如 WHOO-OH-O、well-known）：
-  // 在 Sibelius 裡它是分音節符號，刪掉音節會黏成一團；其餘標點照常移除
-  const HYPH = "\uE000";
-  let t = text.replace(/([\p{L}\p{N}])-([\p{L}\p{N}])/gu, "$1" + HYPH + "$2");
-  t = t.replace(/[^\p{L}\p{N}\s'\uE000]/gu, "");
-  return t.split(HYPH).join("-");
+  // 連字號在字母之間是分音節用（WHOO-OH-O）：換成空格把音節分開，
+  // 貼進 Sibelius 才能一個音節對一個音符；其餘標點照常移除
+  let t = text.replace(/([\p{L}\p{N}])-(?=[\p{L}\p{N}])/gu, "$1 ");
+  return t.replace(/[^\p{L}\p{N}\s']/gu, "");
 }
 
 // 3) 只有「中文」之間加空格，英文不動
