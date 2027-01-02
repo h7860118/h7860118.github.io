@@ -1332,12 +1332,12 @@ document.addEventListener('click', function () {
         badgeHtml = `<span class="version-badge badge-solo">鋼琴獨奏</span>`;
       }
 
-      // 其他版本標籤：獨奏譜表用編號對照；聽編樂譜表用歌名備援對照（落單版本）
+      // 其他版本標籤：獨奏譜表用編號對照；聽編樂譜表、鋼琴短曲表用歌名備援對照（落單版本）
       let extraBadges = '';
       if (s.sourceIdx === 0) {
         const m = s.title.match(/^\s*(\d+)[\.、]/);
         extraBadges = badgesFromFlags(m ? versionTags[m[1]] : null);
-      } else if (s.sourceIdx === 6) {
+      } else if (s.sourceIdx === 6 || s.sourceIdx === 8) {
         extraBadges = badgesFromFlags(findOrphanFlags(s.title));
       }
 
